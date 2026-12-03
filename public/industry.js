@@ -12,7 +12,7 @@
    data/industry-<id>.js per industry (EP_INDUSTRY_CONTENT). An industry without a content
    file is shown on the selection page as "in preparation".
 
-   Uses app.js helpers at run time only: $, esc, ic, iconOrSpark, I18N, REDUCED, openModal,
+   Uses flow.js (icons, workflow engine) and app.js helpers at run time only: $, esc, ic, iconOrSpark, I18N, REDUCED, openModal,
    state, askWithContext, renderIndustries.
    ===================================================================== */
 (function () {
@@ -20,8 +20,8 @@
   const VW = 1000, VH = 560; // the architecture diagram is drawn in this box
   const TABS = ['challenges', 'usecases', 'architecture', 'stories', 'outlook'];
   const TAB_ICON = { challenges: 'target', usecases: 'grid', architecture: 'hub', stories: 'award', outlook: 'horizon' };
-  const fresh = () => ({ id: null, tab: 'challenges', open: null, step: 0, playing: false, node: null, story: null });
-  let S = fresh(), timer = 0, bound = null;
+  const fresh = () => ({ id: null, tab: 'challenges', open: null, story: null });
+  let S = fresh(), bound = null, flow = null;
 
   const ar = () => I18N.lang === 'ar';
   const L = o => (o == null ? '' : typeof o === 'string' ? o : Array.isArray(o) ? o : (ar() ? (o.ar || o.en) : o.en));
@@ -37,37 +37,7 @@
     return !m ? String(y) : day ? `${day} ${M[m - 1]} ${y}` : `${M[m - 1]} ${y}`;
   }
 
-  /* icons this page needs beyond the shell's own set (24 × 24, stroked like ic()) */
-  const IC = {
-    passport: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10.5" r="3.2"/><path d="M8.8 10.5h6.4M12 7.3c-1.2 1.6-1.2 4.8 0 6.4M12 7.3c1.2 1.6 1.2 4.8 0 6.4M9 17.5h6"/>',
-    badge: '<path d="M12 2.8l7.5 2.7v5.8c0 4.7-3.2 8.3-7.5 9.9-4.3-1.6-7.5-5.2-7.5-9.9V5.5z"/><path d="M12 8l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/>',
-    pulse: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
-    plane: '<path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7.5 4.5v2L13.5 13v4.6l2.2 1.7V21L12 20l-3.7 1v-1.7l2.2-1.7V13L3 15.5v-2L10.5 9z"/>',
-    flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.2-5.3 3.6-7.1.3 1.6 1 2.7 2.1 3.4C11.4 7.6 12.6 4.9 15 3c-.3 2.8.8 4.7 2.1 6.4 1 1.3 1.4 2.6 1.4 4.4 0 4.4-2.6 7.2-6.5 7.2z"/><path d="M12 21c-1.7 0-2.8-1.2-2.8-2.8 0-1.8 1.4-2.6 2.1-3.9.4 1 1 1.5 1.6 1.8.4-.8.9-1.4 1.6-1.8.3 2.4.3 6.7-2.5 6.7z"/>',
-    antenna: '<path d="M12 10v11M9 21h6M8.5 13.5L12 10l3.5 3.5"/><circle cx="12" cy="8" r="1.6"/><path d="M8.2 4.6a5 5 0 0 0 0 6.8M15.8 4.6a5 5 0 0 1 0 6.8M5.6 2.4a8.5 8.5 0 0 0 0 11.2M18.4 2.4a8.5 8.5 0 0 1 0 11.2"/>',
-    factory: '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M11.5 17h2M16 17h2"/>',
-    gate: '<path d="M4 21V5h4v16M16 21V5h4v16M8 9h8M8 13h3"/><path d="M2.5 21h19"/>',
-    network: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="12" cy="11" r="2"/><path d="M6.8 6.9l3.5 2.9M17.2 6.9l-3.5 2.9M12 13v4"/>',
-    cube: '<path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/>',
-    face: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10.5" r="3"/><path d="M7.8 17a4.8 4.8 0 0 1 8.4 0"/>',
-    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6M9.5 8.5h2.5"/>',
-    list: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-    video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
-    sites: '<rect x="3" y="5" width="7" height="14" rx="1.2"/><rect x="14" y="5" width="7" height="14" rx="1.2"/><path d="M5.5 9h2M5.5 12.5h2M16.5 9h2M16.5 12.5h2M10 12h4"/>',
-    hub: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.6 2.6"/><path d="M12 3.5V9M12 15v5.5M3.5 12H9M15 12h5.5"/>',
-    award: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7 21l5-2.6 5 2.6-1.6-7.6"/><path d="M12 6.4l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/>',
-    horizon: '<path d="M3 17h18M6 13.5a6 6 0 0 1 12 0"/><path d="M12 3.5v3M4.2 6.7l2.1 2.1M19.8 6.7l-2.1 2.1"/><path d="M7 20.5h10"/>',
-    pause: '<path d="M8.5 5v14M15.5 5v14"/>',
-    play: '<path d="M7 4.5v15l12.5-7.5z"/>',
-    prev: '<path d="M15 5l-7 7 7 7"/>',
-    next: '<path d="M9 5l7 7-7 7"/>',
-    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-    camera: '<path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/>',
-    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
-    pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'
-  };
-  const icon = (name, cls = '') => (name === 'aispark' && typeof iconOrSpark === 'function' ? iconOrSpark('aispark') : IC[name] ? `<svg class="ic ic-${name} ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[name]}</svg>` : ic(name, cls));
+  const icon = (name, cls = '') => window.EP_FLOW.icon(name, cls); // shared icon set (flow.js)
   const kindTag = (k, cls = '') => `<span class="ix-kind k-${k} ${cls}">${esc(L(D.kinds[k]))}</span>`;
   const prodName = id => (D.products[id] ? L(D.products[id].name) : id);
   /* a product chip; third-party platforms (brand "other") are named in the visitor's language and marked as not Everpure */
@@ -229,93 +199,30 @@
       <ul class="ix-fit">${items.map(x => `<li>${prodChip(x.p, 'rev')}<small class="ix-rev-t">${esc(U(x.t))}</small><span>${esc(L(x.how))}</span></li>`).join('')}</ul></div>`;
   }
 
-  /* --- 3. Interactive architecture: layered diagram, manual step playback, selectable nodes */
+  /* --- 3. Interactive architecture: the shared workflow engine (flow.js) with the industry's scenario */
   const rtl = () => document.documentElement.dir === 'rtl';
-  const X = x => (rtl() ? VW - x : x);
-  const edgeOf = (A, id) => A.edges.find(e => e.id === id);
-  const hasBack = (A, e) => A.edges.some(o => o.from === e.to && o.to === e.from);
-  /* after layout: route each line from the edge of one component to the edge of the next, and put its label halfway */
-  let ro = null;
-  function layoutEdges() {
-    const stage = bound && bound.querySelector('.ix-ad-stage'), c = content(S.id); if (!stage || !c) return;
-    const sr = stage.getBoundingClientRect(); if (!sr.width) return;
-    const A = c.architecture, k = VW / sr.width, box = {};
-    stage.querySelectorAll('.ix-node').forEach(n => { const r = n.getBoundingClientRect(); box[n.dataset.node] = { x: (r.left + r.width / 2 - sr.left) * k, y: (r.top + r.height / 2 - sr.top) * k, w: r.width / 2 * k + 4, h: r.height / 2 * k + 4 }; });
-    stage.querySelectorAll('.ix-edge').forEach(el => {
-      const e = edgeOf(A, el.dataset.edge), p = e && box[e.from], q = e && box[e.to]; if (!p || !q) return;
-      const o = hasBack(A, e) ? (e.from < e.to ? 7 : -7) : 0, f = v => v.toFixed(1);
-      let d;
-      if (Math.abs(q.y - p.y) > p.h + q.h) { // one above the other: leave and arrive vertically
-        const s = Math.sign(q.y - p.y), x1 = p.x + o, y1 = p.y + s * p.h, x2 = q.x + o, y2 = q.y - s * q.h, my = (y1 + y2) / 2;
-        d = Math.abs(x2 - x1) < 2 ? `M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}` : `M${f(x1)} ${f(y1)} C${f(x1)} ${f(my)} ${f(x2)} ${f(my)} ${f(x2)} ${f(y2)}`;
-      } else { // side by side
-        const s = Math.sign(q.x - p.x) || 1, x1 = p.x + s * p.w, y1 = p.y + o, x2 = q.x - s * q.w, y2 = q.y + o, mx = (x1 + x2) / 2;
-        d = Math.abs(y2 - y1) < 2 ? `M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}` : `M${f(x1)} ${f(y1)} C${f(mx)} ${f(y1)} ${f(mx)} ${f(y2)} ${f(x2)} ${f(y2)}`;
-      }
-      el.setAttribute('d', d);
-      const lb = stage.querySelector(`.ix-elabel[data-elabel="${e.id}"]`);
-      if (lb && el.getTotalLength) { const pt = el.getPointAtLength(el.getTotalLength() / 2); lb.style.left = (pt.x / VW * 100).toFixed(2) + '%'; lb.style.top = (pt.y / VH * 100).toFixed(2) + '%'; }
-    });
-  }
-  function watchStage() {
-    if (ro) { ro.disconnect(); ro = null; }
-    const stage = bound && bound.querySelector('.ix-ad-stage'); if (!stage) return;
-    layoutEdges();
-    if (window.ResizeObserver) { ro = new ResizeObserver(() => layoutEdges()); ro.observe(stage); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutEdges);
-  }
-  /* each architecture is its own scenario: zones group its components (sites, edge, core, protection),
-     edges carry what flows, and each step lights the components and flows it names */
+  const flowText = () => ({ step: U('step'), play: U('play'), pause: U('pause'), prev: U('prev'), next: U('next'), restart: U('restart'), noFlow: U('noFlow') });
+  const flowOpts = A => ({ L, t: flowText(), detailHTML: id => nodeDetailHTML(A, id), isActive: () => typeof state !== 'undefined' && state.view === 'industries' && S.tab === 'architecture' });
   function archHTML(m, c) {
-    const A = c.architecture, steps = A.steps, k = Math.min(S.step, steps.length - 1), st = steps[k];
-    const on = new Set(st.edges), live = new Set(st.nodes);
-    const pct = (v, t) => (v / t * 100).toFixed(2) + '%';
-    const pos = n => `left:${pct(X(n.x), VW)};top:${pct(n.y, VH)}`;
-    const zone = z => `left:${pct(rtl() ? VW - z.x - z.w : z.x, VW)};top:${pct(z.y, VH)};width:${pct(z.w, VW)};height:${pct(z.h, VH)}`;
+    const A = c.architecture;
     return `<div class="ix-ad-head">
         <div><h3>${icon('hub')} ${esc(L(A.title))}</h3><p><b>${esc(U('scenario'))}:</b> ${esc(L(A.scenario))}</p></div>
         ${kindTag(A.kind)}
       </div>
-      <div class="ix-ad">
-        <div class="ix-ad-scroll"><div class="ix-ad-stage">
-          ${(A.zones || []).map(z => `<span class="ix-zone t-${z.tone || 'plain'}" style="${zone(z)}"><small>${esc(L(z.label))}</small></span>`).join('')}
-          <svg class="ix-ad-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="none" aria-hidden="true">
-            <defs><marker id="ixArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5 0 9z" fill="context-stroke"/></marker></defs>
-            ${A.edges.map(e => `<path class="ix-edge${on.has(e.id) ? ' on' : ''}" data-edge="${e.id}" d="" marker-end="url(#ixArr)"/>`).join('')}
-          </svg>
-          ${A.nodes.map(n => `<button class="ix-node k-${n.kind}${live.has(n.id) ? ' live' : ''}${S.node === n.id ? ' sel' : ''}" data-ix-node="${n.id}" data-node="${n.id}" aria-pressed="${S.node === n.id}" style="${pos(n)}">
-            <span class="ix-node-ic">${icon(n.icon)}</span><span class="ix-node-txt"><b>${esc(L(n.name))}</b>${n.sub ? `<small>${esc(L(n.sub))}</small>` : ''}</span></button>`).join('')}
-          ${A.edges.filter(e => e.label).map(e => `<span class="ix-elabel${on.has(e.id) ? ' on' : ''}" data-elabel="${e.id}" aria-hidden="true">${esc(L(e.label))}</span>`).join('')}
-        </div></div>
-        <aside class="ix-ad-side">
-          <div class="ix-ctrl">
-            <div class="ix-ctrl-top"><small class="ix-stepno">${esc(fill(U('step'), { n: k + 1, t: steps.length }))}</small>
-              <div class="ix-dots-nav">${steps.map((_, i) => `<button class="ix-dot${i === k ? ' on' : ''}" data-ix-step="${i}" aria-label="${esc(fill(U('step'), { n: i + 1, t: steps.length }))}"></button>`).join('')}</div></div>
-            <div class="ix-stepmsg" aria-live="polite">${stepMsgHTML(A, st)}</div>
-            <div class="ix-btns">
-              <button class="icon-btn" data-ix-step="restart" aria-label="${esc(U('restart'))}" title="${esc(U('restart'))}">${ic('reset')}</button>
-              <button class="icon-btn" data-ix-step="prev" aria-label="${esc(U('prev'))}">${icon(rtl() ? 'next' : 'prev')}</button>
-              <button class="btn btn-ghost btn-sm ix-play" data-ix-step="play" aria-pressed="${S.playing}">${icon(S.playing ? 'pause' : 'play')}<span>${esc(U(S.playing ? 'pause' : 'play'))}</span></button>
-              <button class="icon-btn" data-ix-step="next" aria-label="${esc(U('next'))}">${icon(rtl() ? 'prev' : 'next')}</button>
-            </div>
-          </div>
-          <div class="ix-detail" aria-live="polite">${nodeDetailHTML(A)}</div>
-        </aside>
-      </div>
+      ${window.EP_FLOW.html(A, { ...flowOpts(A), step: 0 })}
       <div class="ix-limits"><h4>${ic('alert')} ${esc(U('limitations'))}</h4><p>${esc(L(A.limitations))}</p></div>
       <p class="ix-note">${ic('info')}<span>${esc(U('archNote'))}</span></p>`;
   }
-  /* the step's title, its explanation and the flows it lights, named in words for every visitor */
-  function stepMsgHTML(A, st) {
-    const seen = new Set(), flows = st.edges.map(id => edgeOf(A, id)).filter(e => e && e.label && !seen.has(e.label.en) && seen.add(e.label.en));
-    return `<h4 class="ix-step-t">${esc(L(st.title))}</h4><p>${esc(L(st.text))}</p>
-      <p class="ix-flows">${flows.length ? flows.map(e => `<span>${icon('arrow')}${esc(L(e.label))}</span>`).join('') : `<em>${esc(U('noFlow'))}</em>`}</p>`;
+  function mountFlow() {
+    if (flow) { flow.destroy(); flow = null; }
+    const c = content(S.id), p = bound && bound.querySelector('#ixPanel');
+    if (c && p && S.tab === 'architecture') flow = window.EP_FLOW.mount(p, c.architecture, flowOpts(c.architecture));
   }
   function legendHTML() {
     return `<div class="ix-legend-box"><small>${esc(U('archLegend'))}</small>${['source', 'app', 'compute', 'everpure', 'portworx', 'protect', 'human'].map(k => `<span class="lg k-${k}"><i></i>${esc(L(D.ui.layer[k]))}</span>`).join('')}</div>`;
   }
-  function nodeDetailHTML(A) {
-    const n = A.nodes.find(x => x.id === S.node);
+  function nodeDetailHTML(A, id) {
+    const n = A.nodes.find(x => x.id === id);
     if (!n) return `<p class="ix-pick">${esc(U('selectNode'))}</p>${legendHTML()}`;
     const ours = n.kind === 'everpure' || n.kind === 'portworx' || (n.kind === 'protect' && n.products);
     return `<div class="ix-ncard k-${n.kind}">
@@ -376,42 +283,13 @@
     root.innerHTML = c ? pageHTML(m, c) : hubHTML();
     root.querySelectorAll('img').forEach(img => img.addEventListener('error', () => img.closest('.ix-card, .ix-hero') && img.closest('.ix-card, .ix-hero').classList.add('no-photo'), { once: true }));
     requestAnimationFrame(() => root.querySelectorAll('.ix-hero, .ix-grid').forEach(n => n.classList.add('in')));
-    watchStage(); schedule(); context();
+    mountFlow(); context();
   }
   function rerenderPanel() {
     const m = meta(S.id), c = m && content(m.id), p = bound && bound.querySelector('#ixPanel'); if (!c || !p) return bound && render(bound);
-    p.innerHTML = panelHTML(m, c); p.setAttribute('aria-labelledby', 'ixt-' + S.tab); watchStage();
+    p.innerHTML = panelHTML(m, c); p.setAttribute('aria-labelledby', 'ixt-' + S.tab);
     bound.querySelectorAll('.ix-tab').forEach(b => { const on = b.dataset.ixTab === S.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    schedule(); context();
-  }
-  /* move the architecture to step k without rebuilding it */
-  function setStep(k) {
-    const c = content(S.id); if (!c || !bound) return;
-    const A = c.architecture, n = A.steps.length; S.step = ((k % n) + n) % n;
-    const st = A.steps[S.step], on = new Set(st.edges), live = new Set(st.nodes);
-    bound.querySelectorAll('.ix-edge').forEach(e => e.classList.toggle('on', on.has(e.dataset.edge)));
-    bound.querySelectorAll('.ix-elabel').forEach(e => e.classList.toggle('on', on.has(e.dataset.elabel)));
-    bound.querySelectorAll('.ix-node').forEach(e => e.classList.toggle('live', live.has(e.dataset.node)));
-    bound.querySelectorAll('.ix-dot').forEach((e, i) => e.classList.toggle('on', i === S.step));
-    const no = bound.querySelector('.ix-stepno'), msg = bound.querySelector('.ix-stepmsg');
-    if (no) no.textContent = fill(U('step'), { n: S.step + 1, t: n });
-    if (msg) msg.innerHTML = stepMsgHTML(A, st);
-  }
-  function schedule() {
-    clearInterval(timer); timer = 0;
-    if (!S.playing || S.tab !== 'architecture' || !content(S.id)) return;
-    timer = setInterval(() => {
-      const active = bound && bound.isConnected && typeof state !== 'undefined' && state.view === 'industries' && !document.hidden;
-      if (!active || S.tab !== 'architecture') { setPlaying(false); return; }
-      if (S.step >= content(S.id).architecture.steps.length - 1) { setPlaying(false); return; } // plays once through, then waits
-      setStep(S.step + 1);
-    }, reduced() ? 6000 : 4200);
-  }
-  function setPlaying(on) {
-    S.playing = on;
-    const b = bound && bound.querySelector('.ix-play');
-    if (b) { b.setAttribute('aria-pressed', on); b.innerHTML = `${icon(on ? 'pause' : 'play')}<span>${esc(U(on ? 'pause' : 'play'))}</span>`; }
-    schedule();
+    mountFlow(); context();
   }
   /* the AI Copilot always knows which industry and use case the visitor is looking at */
   function current() {
@@ -422,7 +300,7 @@
   function context() { if (typeof setCopilotContext === 'function') setCopilotContext(current()); }
 
   function onClick(e) {
-    const t = e.target.closest('[data-ix-open],[data-ix-hub],[data-ix-tab],[data-ix-uc],[data-ix-node],[data-ix-step],[data-ix-story],[data-ix-src],[data-ix-ask]');
+    const t = e.target.closest('[data-ix-open],[data-ix-hub],[data-ix-tab],[data-ix-uc],[data-ix-story],[data-ix-src],[data-ix-ask]');
     if (!t || !bound.contains(t)) return;
     const d = t.dataset;
     if ('ixSrc' in d) return openSource(d.ixSrc);
@@ -432,23 +310,9 @@
       render(bound); scrollTop(); return;
     }
     if ('ixHub' in d) { S = fresh(); render(bound); scrollTop(); return; }
-    if ('ixTab' in d) { S.tab = d.ixTab; if (S.tab === 'architecture') { S.step = 0; S.playing = false; } rerenderPanel(); showPanel(); return; }
+    if ('ixTab' in d) { S.tab = d.ixTab; rerenderPanel(); showPanel(); return; }
     if ('ixUc' in d) { S.open = S.open === d.ixUc ? null : d.ixUc; rerenderPanel(); if (S.open) { const el = bound.querySelector('#ixuc-' + S.open); if (el) { el.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); el.querySelector('.icon-btn').focus({ preventScroll: true }); } } return; }
     if ('ixAsk' in d) { const ctx = current(); if (typeof askWithContext === 'function') askWithContext(ctx); return; }
-    if ('ixNode' in d) {
-      S.node = S.node === d.ixNode ? null : d.ixNode; setPlaying(false);
-      const c = content(S.id); bound.querySelector('.ix-detail').innerHTML = nodeDetailHTML(c.architecture);
-      bound.querySelectorAll('.ix-node').forEach(n => { const on = n.dataset.ixNode === S.node; n.classList.toggle('sel', on); n.setAttribute('aria-pressed', on); });
-      return;
-    }
-    if ('ixStep' in d) {
-      if (d.ixStep === 'play') { if (!S.playing && S.step >= content(S.id).architecture.steps.length - 1) setStep(0); return setPlaying(!S.playing); }
-      setPlaying(false);
-      if (d.ixStep === 'restart') return setStep(0);
-      if (d.ixStep === 'prev') return setStep(S.step - 1);
-      if (d.ixStep === 'next') return setStep(S.step + 1);
-      return setStep(+d.ixStep);
-    }
     if ('ixStory' in d) { S.story = S.story === d.ixStory ? null : d.ixStory; rerenderPanel(); }
   }
   function showPanel() {
@@ -460,7 +324,7 @@
   window.EP_INDUSTRY = {
     render, current,
     open: id => { if (content(id)) S = { ...fresh(), id }; },
-    reset: () => { S = fresh(); clearInterval(timer); timer = 0; },
+    reset: () => { S = fresh(); if (flow) { flow.destroy(); flow = null; } },
     ready: () => D.industries.filter(m => content(m.id)).map(m => m.id)
   };
 })();

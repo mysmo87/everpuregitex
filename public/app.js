@@ -148,21 +148,11 @@ function openSection(view, card) {
 function renderIndustries() { window.EP_INDUSTRY.render($('#industriesRoot')); }
 
 /* =====================================================================
-   EXPLORE LEARNING PATHS (topics agreed; materials in the learning paths phase)
+   EXPLORE LEARNING PATHS
    ===================================================================== */
-function renderLearning() {
-  const s = byId(DATA.sections, 'learning');
-  $('#learningRoot').innerHTML = `<div class="xp">${pageHead(tr('Learn'), tr(s.title), tr('Structured paths through the technologies behind modern data infrastructure.'))}
-    <div class="xp-grid">${DATA.learningPaths.map((p, i) => `<button class="xp-card is-ph" data-action="open-path" data-id="${p.id}" style="--i:${i}">
-      <span class="xp-ic">${ic(p.icon)}</span><h3>${esc(tr(p.title))}</h3><p>${esc(tr('Learning materials are being prepared.'))}</p>
-      ${p.endorsedBy ? endorsement(p.endorsedBy) : ''}
-      <span class="xp-meta">${placeholderTag()}${ic('arrow')}</span></button>`).join('')}</div></div>`;
-}
-function openPath(id) {
-  const p = byId(DATA.learningPaths, id); if (!p) return;
-  openModal({ icon: p.icon, title: tr(p.title), body: `${p.endorsedBy ? `<div class="modal-endorse">${endorsement(p.endorsedBy)}</div>` : ''}<section><h4>${esc(tr('Coming in the learning paths phase'))}</h4><ul>
-    <li>${esc(tr('Learning modules and levels'))}</li><li>${esc(tr('Key concepts and architectures'))}</li><li>${esc(tr('Links to industry use cases'))}</li></ul></section>` });
-}
+/* the paths page and the four path pages come from one data-driven template (learning.js,
+   content in data/learning.js and data/path-<id>.js) */
+function renderLearning() { window.EP_LEARN.render($('#learningRoot')); }
 
 /* =====================================================================
    ASK AI COPILOT (side panel; the chat itself is a shared component)
@@ -236,22 +226,28 @@ async function sendQuestion(raw, label) {
   state.chat.busy = false; updateSend(); setSuggestions(reply.follow || DATA.copilot.suggestions); scrollChat();
 }
 
-/* the copilot context: the industry and use case on screen, handed to the copilot with every question.
-   Shape: { industryId, industry: {en, ar}, useCaseId, useCase: {en, ar} | null, tab }. The configured
-   copilot backend receives the same object (see copilot.js). */
+/* the copilot context: what is on screen, handed to the copilot with every question. Industries:
+   { industryId, industry: {en, ar}, useCaseId, useCase: {en, ar} | null, tab }. Learning paths:
+   { kind: 'learning', pathId, path: {en, ar}, moduleId, module: {en, ar} | null, section, sectionTitle }.
+   The configured copilot backend receives the same object (see copilot.js). */
 const ctxText = o => (o ? (I18N.lang === 'ar' ? o.ar || o.en : o.en) : '');
 function setCopilotContext(ctx) { state.context = ctx || null; renderChatContext(); }
 function renderChatContext() {
   const el = $('#chatCtx'); if (!el) return;
   const c = state.context;
   el.hidden = !c;
-  el.innerHTML = c ? `${ic('target')}<span><small>${esc(tr('Context'))}</small>${esc(ctxText(c.industry))}${c.useCase ? ` · ${esc(ctxText(c.useCase))}` : ''}</span>
+  const main = c && (c.industry || c.path), sub = c && (c.useCase || c.module || c.sectionTitle);
+  el.innerHTML = c ? `${ic(c.kind === 'learning' ? 'openbook' : 'target')}<span><small>${esc(tr('Context'))}</small>${esc(ctxText(main))}${sub ? ` · ${esc(ctxText(sub))}` : ''}</span>
     <button class="icon-btn" data-action="ctx-clear" aria-label="${esc(tr('Clear context'))}" title="${esc(tr('Clear context'))}">${ic('close')}</button>` : '';
 }
-/* "Ask AI Copilot about this" on an industry page */
+/* "Ask AI Copilot about this" on an industry or learning path page */
 function askWithContext(ctx) {
   if (!ctx) return;
   setCopilotContext(ctx);
+  if (ctx.kind === 'learning') {
+    const what = ctx.module || ctx.sectionTitle;
+    navigate('ask'); sendQuestion('Tell me more about this learning path', what ? tr('Tell me more about “{m}”', { m: ctxText(what) }) : tr('Tell me more about {p}', { p: ctxText(ctx.path) })); return;
+  }
   const q = ctx.useCase ? 'Tell me how Everpure supports this use case' : 'Tell me how Everpure supports this industry';
   const label = ctx.useCase ? tr('How does Everpure support “{u}”?', { u: ctxText(ctx.useCase) }) : tr('How does Everpure support {i}?', { i: ctxText(ctx.industry) });
   navigate('ask'); sendQuestion(q, label);
@@ -288,7 +284,7 @@ function setLang(lang, opts = {}) {
 function resetExperience(silent) {
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
   state = freshState();
-  window.EP_INDUSTRY.reset(); renderChatContext();
+  window.EP_INDUSTRY.reset(); window.EP_LEARN.reset(true); renderChatContext();
   if (I18N.lang !== START_LANG) { setLang(START_LANG, { render: false }); NEWS.html = ''; renderTicker(); }
   renderNav();
   $('#chatInput').value = ''; chatWelcome();
@@ -318,10 +314,9 @@ function confirmDialog({ icon = 'alert', title, text, ok, onOk }) {
   confirmDialog.onOk = onOk; showOverlay('confirm');
 }
 const ACTIONS = {
-  nav: d => { hideOverlay('modal'); if (d.view === 'industries' && state.view === 'industries') window.EP_INDUSTRY.reset(); navigate(d.view); },
-  'open-section': (d, el) => { if (d.view === 'industries') window.EP_INDUSTRY.reset(); openSection(d.view, el); },
+  nav: d => { hideOverlay('modal'); if (d.view === 'industries' && state.view === 'industries') window.EP_INDUSTRY.reset(); if (d.view === 'learning' && state.view === 'learning') window.EP_LEARN.reset(); navigate(d.view); },
+  'open-section': (d, el) => { if (d.view === 'industries') window.EP_INDUSTRY.reset(); if (d.view === 'learning') window.EP_LEARN.reset(); openSection(d.view, el); },
   'ctx-clear': () => setCopilotContext(null),
-  'open-path': d => openPath(d.id),
   'close-modal': () => hideOverlay('modal'),
   ask: d => { const label = d.label || tr(d.q); if (d.inchat) { sendQuestion(d.q, label); return; } hideOverlay('modal'); if (state.view !== 'ask') navigate('ask'); sendQuestion(d.q, label); },
   'chat-clear': () => chatWelcome(),

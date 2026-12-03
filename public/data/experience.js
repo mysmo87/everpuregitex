@@ -4,13 +4,13 @@
    This file defines the structure the experience renders. Every entry marked
    `placeholder: true` is a slot to be filled in a later phase:
      (industries now live in data/industries.js and data/industry-<id>.js)
-     - learningPaths: learning paths phase (topics as agreed in the Phase 1 brief)
+     (learning paths now live in data/learning.js and data/path-<id>.js)
      - copilot:       AI Copilot configuration phase
    Titles and text here are English; Arabic lives in i18n.js (meaning-based, provisional).
    ===================================================================== */
 (function () {
   const EXPERIENCE = {
-    meta: { name: 'Everpure Experience', phase: 3, contentStatus: 'industries ready for review' },
+    meta: { name: 'Everpure Experience', phase: 4, contentStatus: 'industries and learning paths ready for review' },
 
     /* The landing page has exactly three primary sections (card text kept to one short line). */
     sections: [
@@ -28,16 +28,13 @@
     },
 
 
-    /* Learning path topics from the Phase 1 brief; modules and materials come in the learning paths phase.
-       endorsedBy marks the paths where the Portworx endorsement is shown. */
+    /* The four learning paths (content in data/learning.js and data/path-<id>.js; titles here feed the
+       copilot's guidance). endorsedBy marks the path where the Portworx endorsement is shown. */
     learningPaths: [
-      { id: 'enterprise-storage', icon: 'stack', title: 'Enterprise Storage', placeholder: true },
-      { id: 'ai-infrastructure', icon: 'agent', title: 'AI Infrastructure', placeholder: true },
-      { id: 'cloud-native', icon: 'layers', title: 'Cloud-Native Technologies', placeholder: true, endorsedBy: 'portworx' },
-      { id: 'kubernetes', icon: 'grid', title: 'Kubernetes', placeholder: true, endorsedBy: 'portworx' },
-      { id: 'data-protection', icon: 'shield', title: 'Data Protection', placeholder: true, endorsedBy: 'portworx' },
-      { id: 'disaster-recovery', icon: 'reset', title: 'Disaster Recovery', placeholder: true, endorsedBy: 'portworx' },
-      { id: 'business-continuity', icon: 'target', title: 'Business Continuity', placeholder: true }
+      { id: 'modern-data-infrastructure', icon: 'stack', title: 'Modern Data Infrastructure' },
+      { id: 'ai-data-intelligence', icon: 'agent', title: 'AI & Data Intelligence' },
+      { id: 'cloud-native-kubernetes', icon: 'layers', title: 'Cloud-Native & Kubernetes', endorsedBy: 'portworx' },
+      { id: 'cyber-resilience', icon: 'shield', title: 'Cyber Resilience & Data Protection' }
     ],
 
     /* AI Copilot: interface settings only. No knowledge base is connected in Phase 1. */

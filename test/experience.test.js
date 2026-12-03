@@ -17,9 +17,9 @@ test('the landing page has exactly three primary sections', () => {
   for (const s of DATA.sections) assert.ok(views.includes(s.view), s.view);
 });
 
-test('learning paths cover the agreed topics and are still placeholders', () => {
-  assert.deepStrictEqual(DATA.learningPaths.map(p => p.id), ['enterprise-storage', 'ai-infrastructure', 'cloud-native', 'kubernetes', 'data-protection', 'disaster-recovery', 'business-continuity']);
-  assert.ok(DATA.learningPaths.every(x => x.placeholder === true));
+test('the four learning paths are listed and none is a placeholder', () => {
+  assert.deepStrictEqual(DATA.learningPaths.map(p => p.id), ['modern-data-infrastructure', 'ai-data-intelligence', 'cloud-native-kubernetes', 'cyber-resilience']);
+  assert.ok(DATA.learningPaths.every(x => !x.placeholder));
   assert.strictEqual(DATA.industries, undefined); // industries moved to data/industries.js
   assert.strictEqual(DATA.copilot.knowledge, null);
 });
@@ -67,7 +67,7 @@ test('the placeholder copilot guides visitors and never claims product knowledge
 test('Portworx is endorsed only on the relevant learning paths, never on the landing page', () => {
   assert.deepStrictEqual(DATA.subBrands.portworx, { name: 'Portworx', endorsement: 'by Everpure' });
   const endorsed = DATA.learningPaths.filter(p => p.endorsedBy === 'portworx').map(p => p.id);
-  assert.deepStrictEqual(endorsed, ['cloud-native', 'kubernetes', 'data-protection', 'disaster-recovery']);
+  assert.deepStrictEqual(endorsed, ['cloud-native-kubernetes']);
   assert.ok(DATA.sections.every(s => !s.endorsedBy));
   const home = read('index.html').match(/id="view-home"[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(home, /portworx/i);
