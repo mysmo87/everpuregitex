@@ -1,0 +1,46 @@
+# Static preview of the Everpure Experience on GitHub Pages.
+# Pages cannot run the Node server, so the preview has no AI answers (the Copilot shows its
+# offline guide) and no live news. The full experience runs on Railway (npm start).
+# No secrets are used or published here: only the public/ folder is deployed.
+name: GitHub Pages preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test
+        run: npm ci && npm test
+      - name: Build the static site
+        run: |
+          mkdir -p _site
+          cp -R public/. _site/
+          mkdir -p _site/api
+          # tells the page it is a static preview: no server APIs, Copilot in offline mode
+          echo '{"preview":true,"copilot":{"mode":"offline"},"timezone":"Asia/Dubai","defaultLang":"en","idleWarnSeconds":75,"idleResetSeconds":90}' > _site/api/config
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

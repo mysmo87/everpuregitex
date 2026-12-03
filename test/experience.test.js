@@ -86,3 +86,11 @@ test('brand assets are self-hosted so the kiosk renders offline', () => {
   assert.match(html, /<symbol id="ep-logo"/);
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
 });
+
+test('the GitHub Pages preview publishes only public/ with no secrets, and runs without server APIs', () => {
+  const wf = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.match(wf, /cp -R public\/\. _site\//);
+  assert.match(wf, /"preview":true/);
+  assert.doesNotMatch(wf, /secrets\.|ANTHROPIC|COPILOT_|\.env/);
+  assert.match(read('app.js'), /c\.preview === true\) \{ CONFIG\.served = false;/);
+});

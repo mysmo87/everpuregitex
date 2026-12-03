@@ -67,6 +67,10 @@ Then open http://localhost:3000. Add `?lang=ar` to start in Arabic. Opening `pub
 npm test
 ```
 
+## GitHub Pages preview
+
+A static preview is published from `main` by `.github/workflows/pages.yml` to https://mysmo87.github.io/everpuregitex/ (tests run first). It deploys only the `public/` folder plus a static `api/config` that marks it as a preview, so the page makes no server calls. Industries, learning paths, the landing page and Arabic work as on the kiosk; the AI Copilot shows its labelled offline guide (no AI answers: GitHub Pages cannot run the server and no API key is ever published) and the news bar has no headlines. The full experience runs on Railway. One-time setup: repository Settings, Pages, Source: "GitHub Actions"; then re-run the workflow or push.
+
 ## Settings
 
 See `.env.example`: `PORT`, `LOG_LEVEL`, `TRUST_PROXY`, `KIOSK_TIMEZONE`, `KIOSK_DEFAULT_LANG`, `IDLE_WARN_SECONDS`, `IDLE_RESET_SECONDS`, the `NEWS_*` settings below and the Copilot settings (`ANTHROPIC_API_KEY`, `COPILOT_*`).

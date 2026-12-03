@@ -525,6 +525,7 @@ async function loadRuntimeConfig() {
     if (!res.ok) return;
     const c = await res.json();
     ['timezone', 'defaultLang', 'idleWarnSeconds', 'idleResetSeconds', 'copilot'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
+    if (c.preview === true) { CONFIG.served = false; CONFIG.copilot = { mode: 'offline' }; } // static preview (GitHub Pages): no server, so no API calls
   } catch (e) { /* offline: keep defaults */ } finally { clearTimeout(timer); }
 }
 let HOME_FX = null;
