@@ -8,7 +8,7 @@
    ===================================================================== */
 const I18N = window.I18N, tr = I18N.tr, _t = s => s;
 const DATA = window.EP_EXPERIENCE;
-const COPILOT = window.EP_COPILOT.create({ tr, data: DATA });
+const COPILOT = window.EP_COPILOT.create({ tr, data: DATA, pick: o => (o ? (I18N.lang === 'ar' ? o.ar || o.en : o.en) : '') });
 const LOCALE = () => (I18N.lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB');
 /* Runtime settings: defaults work when the page is opened from disk; GET /api/config replaces them when served. */
 const CONFIG = {
@@ -78,7 +78,7 @@ const placeholderTag = () => `<span class="ph-tag">${esc(tr('Placeholder'))}</sp
 /* =====================================================================
    STATE
    ===================================================================== */
-const freshState = () => ({ view: 'home', chat: { busy: false, epoch: 0, follow: [] } });
+const freshState = () => ({ view: 'home', chat: { busy: false, epoch: 0, follow: [] }, context: null });
 let state = freshState();
 
 /* =====================================================================
@@ -141,21 +141,11 @@ function openSection(view, card) {
 }
 
 /* =====================================================================
-   EXPLORE INDUSTRIES (slots for the industry content phase)
+   EXPLORE INDUSTRIES
    ===================================================================== */
-function renderIndustries() {
-  const s = byId(DATA.sections, 'industries');
-  $('#industriesRoot').innerHTML = `<div class="xp">${pageHead(tr('Explore'), tr(s.title), tr(s.text))}
-    <div class="xp-grid">${DATA.industries.map((d, i) => `<button class="xp-card is-ph" data-action="open-industry" data-id="${d.id}" style="--i:${i}">
-      <span class="xp-ic">${ic(d.icon)}</span><h3>${esc(tr('Industry {n}', { n: d.slot }))}</h3><p>${esc(tr('Industry content is being prepared.'))}</p>
-      <span class="xp-meta">${placeholderTag()}${ic('arrow')}</span></button>`).join('')}</div></div>`;
-}
-function openIndustry(id) {
-  const d = byId(DATA.industries, id); if (!d) return;
-  openModal({ icon: d.icon, title: tr('Industry {n}', { n: d.slot }), body: `<section><h4>${esc(tr('Coming in the industry content phase'))}</h4><ul>
-    <li>${esc(tr('Business and infrastructure challenges'))}</li><li>${esc(tr('Mission-critical workloads'))}</li><li>${esc(tr('Relevant Everpure technologies and reference architectures'))}</li></ul></section>
-    <div class="modal-actions"><button class="btn btn-primary" data-action="ask" data-q="Show me the industries" data-label="${esc(tr('Show me the industries'))}">${ic('chat')} ${esc(tr('Ask AI Copilot'))}</button></div>` });
-}
+/* the selection page and every industry page come from one data-driven template (industry.js,
+   content in data/industries.js and data/industry-<id>.js) */
+function renderIndustries() { window.EP_INDUSTRY.render($('#industriesRoot')); }
 
 /* =====================================================================
    EXPLORE LEARNING PATHS (topics agreed; materials in the learning paths phase)
@@ -188,9 +178,9 @@ function renderAskSide() {
 let lastFocus = null;
 function showOverlay(id) { const o = $('#' + id); if (!o.classList.contains('open')) { lastFocus = document.activeElement; o.classList.add('open'); } const f = o.querySelector('.modal-close, [data-autofocus], .btn-primary, .btn'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30); }
 function hideOverlay(id) { const o = $('#' + id); if (!o.classList.contains('open')) return; o.classList.remove('open'); if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
-function openModal({ icon, title, body }) {
+function openModal({ icon, title, body, tag }) {
   $('#modalBox').innerHTML = `<button class="icon-btn modal-close" data-action="close-modal" aria-label="${esc(tr('Close'))}">${ic('close')}</button>
-    <div class="modal-art"><div class="ma-content"><div class="ma-ic">${ic(icon)}</div><div>${placeholderTag()}<h2 id="modalTitle">${esc(title)}</h2></div></div></div>
+    <div class="modal-art"><div class="ma-content"><div class="ma-ic">${ic(icon)}</div><div>${tag === undefined ? placeholderTag() : tag}<h2 id="modalTitle">${esc(title)}</h2></div></div></div>
     <div class="modal-body">${body}</div>`;
   showOverlay('modal');
 }
@@ -237,13 +227,34 @@ async function sendQuestion(raw, label) {
   const u = document.createElement('div'); u.className = 'msg user'; u.textContent = cleanText(label, 240) || q; $('#chatLog').appendChild(u);
   setSuggestions([]);
   const typing = document.createElement('div'); typing.className = 'msg bot typing'; typing.setAttribute('aria-label', tr('The assistant is typing')); typing.innerHTML = '<i></i><i></i><i></i>'; $('#chatLog').appendChild(typing); scrollChat();
-  const reply = COPILOT.answer(q);
+  const reply = COPILOT.answer(q, state.context);
   await wait(REDUCED ? 150 : 700);
   if (epoch !== state.chat.epoch) return;
   typing.remove();
   await appendBot(reply, true, epoch);
   if (epoch !== state.chat.epoch) return;
   state.chat.busy = false; updateSend(); setSuggestions(reply.follow || DATA.copilot.suggestions); scrollChat();
+}
+
+/* the copilot context: the industry and use case on screen, handed to the copilot with every question.
+   Shape: { industryId, industry: {en, ar}, useCaseId, useCase: {en, ar} | null, tab }. The configured
+   copilot backend receives the same object (see copilot.js). */
+const ctxText = o => (o ? (I18N.lang === 'ar' ? o.ar || o.en : o.en) : '');
+function setCopilotContext(ctx) { state.context = ctx || null; renderChatContext(); }
+function renderChatContext() {
+  const el = $('#chatCtx'); if (!el) return;
+  const c = state.context;
+  el.hidden = !c;
+  el.innerHTML = c ? `${ic('target')}<span><small>${esc(tr('Context'))}</small>${esc(ctxText(c.industry))}${c.useCase ? ` · ${esc(ctxText(c.useCase))}` : ''}</span>
+    <button class="icon-btn" data-action="ctx-clear" aria-label="${esc(tr('Clear context'))}" title="${esc(tr('Clear context'))}">${ic('close')}</button>` : '';
+}
+/* "Ask AI Copilot about this" on an industry page */
+function askWithContext(ctx) {
+  if (!ctx) return;
+  setCopilotContext(ctx);
+  const q = ctx.useCase ? 'Tell me how Everpure supports this use case' : 'Tell me how Everpure supports this industry';
+  const label = ctx.useCase ? tr('How does Everpure support “{u}”?', { u: ctxText(ctx.useCase) }) : tr('How does Everpure support {i}?', { i: ctxText(ctx.industry) });
+  navigate('ask'); sendQuestion(q, label);
 }
 
 /* =====================================================================
@@ -266,7 +277,7 @@ function setLang(lang, opts = {}) {
   applyStatic();
   if (changed && HOME_FX) HOME_FX.layout(); // the emblem and honeycomb mirror with the reading direction
   if ((!changed && !opts.force) || opts.render === false) return;
-  renderNav(); RENDER[state.view](); NEWS.html = ''; renderTicker();
+  renderNav(); RENDER[state.view](); NEWS.html = ''; renderTicker(); renderChatContext();
   if (!$('#chatLog .msg.user')) chatWelcome(); else setSuggestions(state.chat.follow);
   tickClock();
 }
@@ -277,6 +288,7 @@ function setLang(lang, opts = {}) {
 function resetExperience(silent) {
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
   state = freshState();
+  window.EP_INDUSTRY.reset(); renderChatContext();
   if (I18N.lang !== START_LANG) { setLang(START_LANG, { render: false }); NEWS.html = ''; renderTicker(); }
   renderNav();
   $('#chatInput').value = ''; chatWelcome();
@@ -306,9 +318,9 @@ function confirmDialog({ icon = 'alert', title, text, ok, onOk }) {
   confirmDialog.onOk = onOk; showOverlay('confirm');
 }
 const ACTIONS = {
-  nav: d => { hideOverlay('modal'); navigate(d.view); },
-  'open-section': (d, el) => openSection(d.view, el),
-  'open-industry': d => openIndustry(d.id),
+  nav: d => { hideOverlay('modal'); if (d.view === 'industries' && state.view === 'industries') window.EP_INDUSTRY.reset(); navigate(d.view); },
+  'open-section': (d, el) => { if (d.view === 'industries') window.EP_INDUSTRY.reset(); openSection(d.view, el); },
+  'ctx-clear': () => setCopilotContext(null),
   'open-path': d => openPath(d.id),
   'close-modal': () => hideOverlay('modal'),
   ask: d => { const label = d.label || tr(d.q); if (d.inchat) { sendQuestion(d.q, label); return; } hideOverlay('modal'); if (state.view !== 'ask') navigate('ask'); sendQuestion(d.q, label); },

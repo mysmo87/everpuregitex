@@ -8,6 +8,13 @@
    customer or industry knowledge. The configuration phase replaces `answer` with a
    knowledge-backed engine (for example a server endpoint) that returns the same shape.
    Questions arrive in English or Arabic; replies use tr() for the current language.
+
+   CONTEXT: answer(question, context) also receives what the visitor is looking at, so the
+   configured copilot can answer about the right industry and use case:
+     { industryId: 'immigration', industry: { en, ar },
+       useCaseId: 'biometric-gates' | null, useCase: { en, ar } | null,
+       tab: 'challenges' | 'usecases' | 'architecture' | 'stories' | 'outlook' }
+   context is null when no industry is open. A backend gets the same object with the question.
    ===================================================================== */
 (function () {
   const norm = s => ' ' + String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9&'\s؀-ۿ-]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
@@ -22,7 +29,7 @@
     help: ['help', 'what can you do', 'who are you', 'how does this work', 'what can you help me with', 'مساعدة', 'ماذا يمكنك', 'من أنت']
   };
 
-  function create({ tr, data }) {
+  function create({ tr, data, pick = o => (o && o.en) || '' }) {
     const welcomeFollow = () => data.copilot.suggestions;
     const R = {
       welcome: () => ({ blocks: [P(tr('Hello, I’m the AI Copilot for the Everpure Experience.')), P(tr('I will answer questions about Everpure technologies, products, architectures and industry applications. My knowledge base is still being prepared, so for now I can guide you around this experience.'))] }),
@@ -30,21 +37,27 @@
       thanks: () => ({ blocks: [P(tr('You’re welcome. Is there anything else I can help you find?'))], follow: welcomeFollow() }),
       help: () => ({ blocks: [P(tr('Here is what I can do today:')), UL([tr('Take you to Explore Industries'), tr('Take you to Explore Learning Paths'), tr('Answer detailed questions once my Everpure knowledge base is connected')])],
         actions: [{ label: tr('Explore Industries'), action: 'nav', view: 'industries' }, { label: tr('Explore Learning Paths'), action: 'nav', view: 'learning' }], follow: welcomeFollow() }),
-      industries: () => ({ blocks: [P(tr('Explore Industries shows how Everpure technologies can support different industries, their business challenges and their mission-critical workloads.')), NOTE(tr('Industry content is being prepared.'))],
+      industries: () => ({ blocks: [P(tr('Explore Industries shows how Everpure technologies can support different industries, their business challenges and their mission-critical workloads.'))],
         actions: [{ label: tr('Explore Industries'), action: 'nav', view: 'industries', gold: true }], follow: welcomeFollow() }),
       learning: () => ({ blocks: [P(tr('The learning paths will cover:')), UL(data.learningPaths.map(p => tr(p.title))), NOTE(tr('Learning materials are being prepared.'))],
         actions: [{ label: tr('Explore Learning Paths'), action: 'nav', view: 'learning', gold: true }], follow: welcomeFollow() }),
+      /* with an industry or use case on screen: say what the copilot will use, without inventing an answer */
+      context: ctx => ({ blocks: [P(ctx.useCase ? tr('You are exploring “{u}” in {i}.', { u: pick(ctx.useCase), i: pick(ctx.industry) }) : tr('You are exploring {i}.', { i: pick(ctx.industry) })),
+        P(tr('Once my Everpure knowledge base is connected, I will answer with this as context: the challenges, the architecture and the relevant Everpure technologies.')),
+        NOTE(tr('Until then, the industry page has the details, with their sources.'))],
+        actions: [{ label: tr('Back to the industry page'), action: 'nav', view: 'industries', gold: true }], follow: welcomeFollow() }),
       fallback: () => ({ blocks: [P(tr('I can’t answer that yet: my Everpure knowledge base has not been connected. Once it is, I will answer questions about technologies, products, architectures and industry applications.')), NOTE(tr('Placeholder assistant: answers are limited until the AI Copilot is configured.'))], follow: welcomeFollow() })
     };
 
-    function answer(q) {
+    function answer(q, ctx) {
       const t = norm(q), words = t.trim().split(' ');
+      if (ctx && ctx.industry && /^tell me how everpure supports this (use case|industry)$/i.test(String(q).trim())) return R.context(ctx);
       if (has(t, WORDS.greet) && words.length <= 4) return R.greet();
       if (has(t, WORDS.thanks)) return R.thanks();
       if (has(t, WORDS.help)) return R.help();
       if (has(t, WORDS.industries)) return R.industries();
       if (has(t, WORDS.learning)) return R.learning();
-      return R.fallback();
+      return ctx && ctx.industry ? R.context(ctx) : R.fallback();
     }
     return { answer, welcome: R.welcome, mode: 'placeholder' };
   }

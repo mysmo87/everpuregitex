@@ -1,16 +1,16 @@
 'use strict';
 /* =====================================================================
-   EVERPURE EXPERIENCE: CONTENT MODEL (Phase 1 placeholders)
+   EVERPURE EXPERIENCE: CONTENT MODEL
    This file defines the structure the experience renders. Every entry marked
    `placeholder: true` is a slot to be filled in a later phase:
-     - industries:    industry content phase
+     (industries now live in data/industries.js and data/industry-<id>.js)
      - learningPaths: learning paths phase (topics as agreed in the Phase 1 brief)
      - copilot:       AI Copilot configuration phase
    Titles and text here are English; Arabic lives in i18n.js (meaning-based, provisional).
    ===================================================================== */
 (function () {
   const EXPERIENCE = {
-    meta: { name: 'Everpure Experience', phase: 2, contentStatus: 'placeholder' },
+    meta: { name: 'Everpure Experience', phase: 3, contentStatus: 'industries in progress' },
 
     /* The landing page has exactly three primary sections (card text kept to one short line). */
     sections: [
@@ -27,8 +27,6 @@
       portworx: { name: 'Portworx', endorsement: 'by Everpure' }
     },
 
-    /* Industry slots: names, challenges, workloads and architectures are defined in the industry content phase. */
-    industries: [1, 2, 3, 4, 5, 6].map(n => ({ id: 'industry-' + n, slot: n, icon: 'briefcase', placeholder: true })),
 
     /* Learning path topics from the Phase 1 brief; modules and materials come in the learning paths phase.
        endorsedBy marks the paths where the Portworx endorsement is shown. */

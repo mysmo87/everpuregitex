@@ -45,12 +45,15 @@
 
     // industries
     "Explore": "استكشف",
-    "Industry {n}": "القطاع {n}",
-    "Industry content is being prepared.": "محتوى القطاعات قيد الإعداد.",
-    "Coming in the industry content phase": "يُضاف في مرحلة محتوى القطاعات",
-    "Business and infrastructure challenges": "تحديات الأعمال والبنية التحتية",
-    "Mission-critical workloads": "الأعمال الحيوية",
-    "Relevant Everpure technologies and reference architectures": "تقنيات Everpure ذات الصلة والبنى المعمارية المرجعية",
+    "Context": "السياق",
+    "Clear context": "مسح السياق",
+    "How does Everpure support “{u}”?": "كيف تدعم Everpure «{u}»؟",
+    "How does Everpure support {i}?": "كيف تدعم Everpure قطاع {i}؟",
+    "You are exploring “{u}” in {i}.": "أنت تستكشف «{u}» في قطاع {i}.",
+    "You are exploring {i}.": "أنت تستكشف قطاع {i}.",
+    "Once my Everpure knowledge base is connected, I will answer with this as context: the challenges, the architecture and the relevant Everpure technologies.": "عند ربط قاعدة معرفة Everpure، سأجيب انطلاقاً من هذا السياق: التحديات والبنية وتقنيات Everpure ذات الصلة.",
+    "Until then, the industry page has the details, with their sources.": "إلى ذلك الحين، تجد التفاصيل في صفحة القطاع مع مصادرها.",
+    "Back to the industry page": "العودة إلى صفحة القطاع",
 
     // learning paths
     "Learn": "تعلّم",

@@ -17,9 +17,10 @@ test('the landing page has exactly three primary sections', () => {
   for (const s of DATA.sections) assert.ok(views.includes(s.view), s.view);
 });
 
-test('learning paths cover the agreed topics; industry and path content are still placeholders', () => {
+test('learning paths cover the agreed topics and are still placeholders', () => {
   assert.deepStrictEqual(DATA.learningPaths.map(p => p.id), ['enterprise-storage', 'ai-infrastructure', 'cloud-native', 'kubernetes', 'data-protection', 'disaster-recovery', 'business-continuity']);
-  assert.ok([...DATA.industries, ...DATA.learningPaths].every(x => x.placeholder === true));
+  assert.ok(DATA.learningPaths.every(x => x.placeholder === true));
+  assert.strictEqual(DATA.industries, undefined); // industries moved to data/industries.js
   assert.strictEqual(DATA.copilot.knowledge, null);
 });
 

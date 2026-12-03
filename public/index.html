@@ -10,6 +10,7 @@
      Inter stands in for Pure Sans until the official files are supplied; IBM Plex Sans Arabic for Arabic. -->
 <link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="industry.css">
 </head>
 <body data-view="home">
 <!-- Everpure logo, official artwork from everpuredata.com; the wordmark uses currentColor so it can be reversed on dark grounds.
@@ -94,6 +95,7 @@
       <span class="spacer"></span>
       <button class="icon-btn" data-action="chat-clear" aria-label="Start a new conversation" title="New conversation" data-i18n-aria="Start a new conversation" data-i18n-title="New conversation" data-icon="reset"></button>
     </div>
+    <div class="chat-ctx" id="chatCtx" hidden></div>
     <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Conversation" data-i18n-aria="Conversation"></div>
     <div class="chat-suggest" id="chatSuggest" aria-label="Suggested questions" data-i18n-aria="Suggested questions"></div>
     <form class="chat-input" id="chatForm" autocomplete="off">
@@ -125,9 +127,13 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/experience.js"></script>
+<script src="data/industries.js"></script>
+<script src="data/industry-immigration.js"></script>
 <script src="i18n.js"></script>
 <script src="copilot.js"></script>
 <script src="home-fx.js"></script>
+<script src="qr.js"></script>
+<script src="industry.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
