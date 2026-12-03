@@ -387,3 +387,44 @@ html[dir="rtl"] .xp-card:hover .xp-meta>.ic{transform:scaleX(-1) translateX(3px)
   .ep-card-text{font-size:1rem;min-height:0;margin-top:.2rem}
 }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* ---------------------------------------------------------- AI Copilot answers (Phase 5) */
+.chat-btn{min-height:3rem;padding:.55rem 1rem;gap:.45rem;font-size:.92rem}
+.chat-btn .ic{width:1.1rem;height:1.1rem}
+.msg.bot.cp{max-width:min(56rem,90%)}
+.cp-body p+p,.cp-body p+ul,.cp-body ul+p{margin-top:.5rem}
+.cp-body ul,.cp-more-body ul{margin:.4rem 0 0;padding-inline-start:1.2rem}
+.cp-body li,.cp-more-body li{margin:.2rem 0}
+.cp-body b{font-weight:650;color:var(--text)}
+.cp-more{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.6rem}
+.cp-more summary{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.4rem .9rem;border-radius:.6rem;cursor:pointer;list-style:none;font-size:.92rem;font-weight:600;color:var(--accent-400);border:1px solid var(--line-2)}
+.cp-more summary::-webkit-details-marker{display:none}
+.cp-more summary .ic{width:1rem;height:1rem}
+.cp-more[open] summary{color:var(--text);border-color:var(--accent)}
+.cp-more-body{margin-top:.7rem;font-size:.97rem;line-height:1.6;color:var(--text-2)}
+.cp-more-body p+p{margin-top:.45rem}
+.cp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.6rem;margin-top:.9rem}
+.cp-cards:empty{display:none}
+.cp-card{display:flex;align-items:center;gap:.75rem;min-height:4.2rem;padding:.7rem .9rem;border-radius:.8rem;text-align:start;color:var(--text);border:1px solid var(--line-2);background:var(--surface-2);transition:border-color .2s}
+.cp-card:hover,.cp-card:focus-visible{border-color:var(--accent)}
+.cp-card-ic{width:2.5rem;height:2.5rem;flex:none;border-radius:.65rem;display:grid;place-items:center;color:var(--accent-ink);background:var(--accent)}
+.cp-card-ic .ic{width:1.2rem;height:1.2rem}
+.cp-card-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.cp-card-txt small{font-size:.74rem;color:var(--text-3);line-height:1.3}
+.cp-card-txt b{font-size:.95rem;font-weight:650;line-height:1.3}
+.cp-go{width:1.1rem;height:1.1rem;flex:none;color:var(--accent)}
+html[dir="rtl"] .cp-go{transform:scaleX(-1)}
+.cp-srcs{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.9rem}
+.cp-srcs small{font-size:.74rem;color:var(--text-3);margin-inline-end:.2rem}
+.cp-src{display:inline-flex;align-items:center;gap:.35rem;min-height:2.6rem;padding:.3rem .8rem;border-radius:2rem;font-size:.8rem;color:var(--text-2);border:1px solid var(--line-2);max-width:20rem}
+.cp-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-src .ic{width:.9rem;height:.9rem;flex:none;color:var(--accent)}
+.cp-ai{display:flex;align-items:flex-start;gap:.4rem;margin-top:.8rem;font-size:.74rem;line-height:1.45;color:var(--text-3)}
+.cp-ai .ic{width:.9rem;height:.9rem;flex:none;margin-top:.15rem}
+.cp-offline-tag{display:inline-flex;align-items:center;gap:.4rem;margin-bottom:.4rem;padding:.25rem .7rem;border-radius:2rem;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px solid currentColor}
+html[lang="ar"] .cp-offline-tag{letter-spacing:0}
+.cp-offline-tag .ic{width:.9rem;height:.9rem}
+.cp-qr{display:flex;gap:1.4rem;align-items:center}
+.cp-qr canvas{width:12rem;height:12rem;border-radius:.6rem;flex:none}
+.cp-qr p+p{margin-top:.5rem;word-break:break-all}
+.chat-suggest .chip{min-height:2.9rem}

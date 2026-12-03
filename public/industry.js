@@ -324,6 +324,14 @@
   window.EP_INDUSTRY = {
     render, current,
     open: id => { if (content(id)) S = { ...fresh(), id }; },
+    /* a deep link from the AI Copilot: industry, tab, use case or story, checked against the content */
+    goto: ({ id, tab = 'challenges', open = null, story = null }) => {
+      const c = content(id); if (!c || !['challenges', 'usecases', 'architecture', 'stories', 'outlook'].includes(tab)) return false;
+      S = { ...fresh(), id, tab, open: open && c.useCases.some(u => u.id === open) ? open : null, story: story && (c.stories || []).some(x => x.id === story) ? story : null };
+      return true;
+    },
+    /* after rendering: bring the opened use case or story, or the tabs, into view */
+    focus: () => { if (!bound) return; const el = (S.open && bound.querySelector('#ixuc-' + S.open)) || (S.story && bound.querySelector(`[data-ix-story="${S.story}"]`)) || (S.tab !== 'challenges' && bound.querySelector('.ix-tabs')); if (el) setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'auto' }), 60); },
     reset: () => { S = fresh(); if (flow) { flow.destroy(); flow = null; } },
     ready: () => D.industries.filter(m => content(m.id)).map(m => m.id)
   };

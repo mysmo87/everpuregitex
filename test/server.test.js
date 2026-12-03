@@ -24,7 +24,7 @@ test('health check answers ok', async () => {
 test('config exposes only browser settings', async () => {
   const c = await (await fetch(base + '/api/config')).json();
   assert.deepStrictEqual(Object.keys(c).sort(), ['copilot', 'defaultLang', 'idleResetSeconds', 'idleWarnSeconds', 'timezone']);
-  assert.strictEqual(c.copilot.mode, 'placeholder');
+  assert.deepStrictEqual(c.copilot, { mode: 'offline' }); // no copilot service passed in: never claims to be live
 });
 test('serves the experience with security headers', async () => {
   const res = await fetch(base + '/');

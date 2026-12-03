@@ -91,10 +91,11 @@
       <div class="chat-ava" data-icon="radar"></div>
       <div>
         <h3 data-i18n="AI Copilot">AI Copilot</h3>
-        <p><i class="dot"></i><span data-i18n="In setup · guides you around this experience">In setup · guides you around this experience</span></p>
+        <p><i class="dot"></i><span id="chatStatus"></span></p>
       </div>
       <span class="spacer"></span>
-      <button class="icon-btn" data-action="chat-clear" aria-label="Start a new conversation" title="New conversation" data-i18n-aria="Start a new conversation" data-i18n-title="New conversation" data-icon="reset"></button>
+      <button class="btn btn-ghost chat-btn" data-action="chat-clear" data-icon="reset"><span data-i18n="New conversation">New conversation</span></button>
+      <button class="btn btn-ghost chat-btn" data-action="nav" data-view="home" data-icon="home"><span data-i18n="Home">Home</span></button>
     </div>
     <div class="chat-ctx" id="chatCtx" hidden></div>
     <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Conversation" data-i18n-aria="Conversation"></div>

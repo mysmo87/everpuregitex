@@ -223,15 +223,11 @@ test('photography is licensed and attributed', () => {
 });
 
 test('the copilot receives the industry and use case as context', { skip: !CONTENT.immigration }, () => {
-  I18N.setLang('en');
-  const c = COPILOT.create({ tr: I18N.tr, data: EXP });
-  const ctx = { industryId: 'immigration', industry: D.industries[0].title, useCaseId: 'immigration-01', useCase: CONTENT.immigration.useCases[0].title, tab: 'usecases' };
-  const r = c.answer('Tell me how Everpure supports this use case', ctx);
-  assert.match(r.blocks[0][1], /Smart Gates & Automated Border Control/);
-  assert.match(r.blocks[0][1], /Immigration & Border Management/);
-  assert.strictEqual(r.actions[0].view, 'industries');
-  assert.match(c.answer('What is the throughput?', ctx).blocks[0][1], /You are exploring/); // never an invented answer
-  assert.match(c.answer('What is the throughput?', null).blocks[0][1], /knowledge base has not been connected/);
+  // the browser sends ids only; the server resolves them against the content (see test/copilot.test.js)
+  const app = fs.readFileSync(path.join(PUBLIC, 'app.js'), 'utf8'), ind = fs.readFileSync(path.join(PUBLIC, 'industry.js'), 'utf8');
+  assert.match(app, /context: state\.context/);
+  assert.match(ind, /industryId/);
+  assert.match(ind, /useCaseId/);
 });
 
 test('the page loads the template and both data files before the shell', () => {

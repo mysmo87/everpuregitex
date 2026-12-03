@@ -4,13 +4,16 @@
      GET  /api/config   runtime settings for the browser (no secrets)
      GET  /api/news     live headlines for the news bar (see server/news.js)
      GET  /api/news/sources  which news sources are working, cached or need configuration
+     POST /api/copilot/chat  AI Copilot answer, streamed as Server-Sent Events (see server/copilot.js)
    Reused from the GDRFA project's server/app.js (static serving, security headers,
    gzip, path-traversal guard), without its passport, proposal, avatar and
-   recommender endpoints. No framework: Node's http module keeps dependencies at zero. */
+   recommender endpoints. No framework: Node's http module; the only dependency is the
+   official Anthropic SDK, used server-side by the copilot. */
 
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { MAX_BODY } = require('./copilot');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -48,7 +51,22 @@ function sendJson(res, status, body, extraHeaders = {}) {
   res.end(data);
 }
 
-function createApp({ config, logger, news = null, publicDir, version }) {
+/* read a small JSON body; anything larger than `max` bytes is refused */
+function readJson(req, max) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    let over = false;
+    req.on('data', c => { if (over) return; size += c.length; if (size > max) { over = true; chunks.length = 0; reject(Object.assign(new Error('too large'), { status: 413 })); } else chunks.push(c); }); // drained, not stored, so the 413 reaches the visitor
+    req.on('end', () => { if (over) return; try { const v = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('not an object'); resolve(v); } catch { reject(Object.assign(new Error('bad json'), { status: 400 })); } });
+    req.on('error', reject);
+  });
+}
+function clientKey(req, trustProxy) {
+  const fwd = trustProxy && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return fwd || req.socket.remoteAddress || 'unknown';
+}
+
+function createApp({ config, logger, news = null, copilot = null, publicDir, version }) {
   const root = path.resolve(publicDir);
 
   function notFound(res) { sendJson(res, 404, { error: 'Not found' }); }
@@ -96,8 +114,17 @@ function createApp({ config, logger, news = null, publicDir, version }) {
         return sendJson(res, 200, {
           timezone: k.timezone, defaultLang: k.defaultLang,
           idleWarnSeconds: k.idleWarnSeconds, idleResetSeconds: k.idleResetSeconds,
-          copilot: { mode: config.copilot.mode }
+          copilot: { mode: copilot ? copilot.mode : 'offline' }
         });
+      }
+      if (pathname === '/api/copilot/chat') {
+        if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'POST' });
+        if (!copilot) return sendJson(res, 503, { error: 'Copilot not available' });
+        if (!/^application\/json\b/i.test(String(req.headers['content-type'] || ''))) return sendJson(res, 415, { error: 'JSON expected' });
+        return readJson(req, MAX_BODY)
+          .then(body => copilot.chat(req, res, body, clientKey(req, config.trustProxy)))
+          .then(r => { if (r && !res.headersSent) sendJson(res, r.status, { error: r.error }); })
+          .catch(err => { if (!res.headersSent) sendJson(res, err.status || 500, { error: err.status === 413 ? 'Request too large' : err.status === 400 ? 'Bad request' : 'Internal error' }); else res.end(); if (!err.status) logger.error('copilot_unhandled', { detail: String(err && err.name) }); });
       }
       if (pathname.startsWith('/api/')) return notFound(res);
       if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, HEAD' });

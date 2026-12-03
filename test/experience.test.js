@@ -21,7 +21,8 @@ test('the four learning paths are listed and none is a placeholder', () => {
   assert.deepStrictEqual(DATA.learningPaths.map(p => p.id), ['modern-data-infrastructure', 'ai-data-intelligence', 'cloud-native-kubernetes', 'cyber-resilience']);
   assert.ok(DATA.learningPaths.every(x => !x.placeholder));
   assert.strictEqual(DATA.industries, undefined); // industries moved to data/industries.js
-  assert.strictEqual(DATA.copilot.knowledge, null);
+  assert.strictEqual(DATA.copilot.knowledge, 'experience-content'); // the server's knowledge index reads the content files directly
+  assert.deepStrictEqual(DATA.copilot.suggestions, ['Explore My Industry', 'Discover Technologies', 'Solve a Business Challenge', 'Learn Something New']);
 });
 
 test('no GDRFA, SAS, passport, aviation or journey concepts remain in the experience', () => {
@@ -50,17 +51,22 @@ test('every interface string has an Arabic entry', () => {
   assert.deepStrictEqual(missing, []);
 });
 
-test('the placeholder copilot guides visitors and never claims product knowledge', () => {
+test('the browser fallback guide is labelled offline and never imitates an AI answer', () => {
   I18N.setLang('en');
   const c = COPILOT.create({ tr: I18N.tr, data: DATA });
+  const live = c.welcome('live'), off = c.welcome('offline');
+  assert.match(live.blocks[0][1], /Hello/);
+  assert.ok(live.blocks.every(b => b[0] !== 'note'));
+  assert.match(off.blocks.at(-1)[1], /^Offline guide/);
+  assert.deepStrictEqual(off.follow, DATA.copilot.suggestions);
   assert.strictEqual(c.answer('Show me the industries').actions[0].view, 'industries');
   assert.strictEqual(c.answer('Tell me about Kubernetes').actions[0].view, 'learning');
-  assert.match(c.answer('hello').blocks[0][1], /Hello/);
   const fb = c.answer('What is the throughput of your flagship array?');
-  assert.match(fb.blocks[0][1], /knowledge base has not been connected/);
+  assert.ok(fb.blocks.some(b => b[0] === 'note' && /AI answers are not available/.test(b[1])));
+  assert.doesNotMatch(JSON.stringify(fb), /throughput|GB\/s|IOPS/);
   I18N.setLang('ar');
   assert.strictEqual(c.answer('اعرض لي القطاعات').actions[0].view, 'industries');
-  assert.match(c.answer('مرحبا').blocks[0][1], /أهلاً/);
+  assert.match(c.welcome('live').blocks[0][1], /مرحباً/);
   I18N.setLang('en');
 });
 

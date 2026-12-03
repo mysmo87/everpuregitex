@@ -10,7 +10,7 @@
    ===================================================================== */
 (function () {
   const EXPERIENCE = {
-    meta: { name: 'Everpure Experience', phase: 4, contentStatus: 'industries and learning paths ready for review' },
+    meta: { name: 'Everpure Experience', phase: 5, contentStatus: 'industries, learning paths and AI Copilot ready for review' },
 
     /* The landing page has exactly three primary sections (card text kept to one short line). */
     sections: [
@@ -37,11 +37,12 @@
       { id: 'cyber-resilience', icon: 'shield', title: 'Cyber Resilience & Data Protection' }
     ],
 
-    /* AI Copilot: interface settings only. No knowledge base is connected in Phase 1. */
+    /* AI Copilot: the four conversation starters. Answers come from server/copilot.js, grounded
+       in this experience's own content (server/knowledge.js reads the data files). */
     copilot: {
       name: 'AI Copilot',
-      knowledge: null,
-      suggestions: ['What can you help me with?', 'Show me the industries', 'Show me the learning paths']
+      knowledge: 'experience-content',
+      suggestions: ['Explore My Industry', 'Discover Technologies', 'Solve a Business Challenge', 'Learn Something New']
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = EXPERIENCE; else window.EP_EXPERIENCE = EXPERIENCE;

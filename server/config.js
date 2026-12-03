@@ -37,6 +37,7 @@ function timezone(env, name, def) {
 }
 
 function loadConfig(env = process.env) {
+  const copilotEnabled = bool(env, 'COPILOT_ENABLED', true);
   const onRailway = !!(env.RAILWAY_ENVIRONMENT_NAME || env.RAILWAY_ENVIRONMENT || env.RAILWAY_PROJECT_ID);
   const cfg = {
     port: int(env, 'PORT', 3000, 1, 65535),
@@ -60,11 +61,22 @@ function loadConfig(env = process.env) {
       sourcesFile: str(env, 'NEWS_SOURCES_FILE', null),
       excludeTerms: list(env, 'NEWS_EXCLUDE_TERMS') // extra competitor or brand-safety terms, comma separated
     },
-    // The AI Copilot runs on a local placeholder engine in Phase 1. A model-backed
-    // copilot is configured in a later phase; this flag only reports that state.
-    copilot: { mode: 'placeholder' }
+    // AI Copilot (server/copilot.js). Without ANTHROPIC_API_KEY it runs in offline mode:
+    // it says so and offers matching pages of the experience. The key never reaches the browser.
+    copilot: {
+      apiKey: copilotEnabled ? str(env, 'ANTHROPIC_API_KEY', null) : null,
+      model: str(env, 'COPILOT_MODEL', 'claude-opus-5-5'),
+      effort: oneOf(env, 'COPILOT_EFFORT', 'low', ['low', 'medium', 'high', 'xhigh', 'max']),
+      maxTokens: int(env, 'COPILOT_MAX_TOKENS', 4096, 512, 64000),
+      timeoutMs: int(env, 'COPILOT_TIMEOUT_MS', 60000, 5000, 300000),
+      fallbacks: bool(env, 'COPILOT_FALLBACKS', true),
+      maxConcurrent: int(env, 'COPILOT_MAX_CONCURRENT', 6, 1, 100),
+      ratePerMinute: int(env, 'COPILOT_RATE_PER_MINUTE', 30, 1, 1000),
+      ratePerHour: int(env, 'COPILOT_RATE_PER_HOUR', 600, 1, 100000)
+    }
   };
   if (cfg.kiosk.idleResetSeconds <= cfg.kiosk.idleWarnSeconds) throw new Error('IDLE_RESET_SECONDS must be greater than IDLE_WARN_SECONDS');
+  if (!/^[a-z0-9][a-z0-9.-]{2,80}$/.test(cfg.copilot.model)) throw new Error('COPILOT_MODEL must be a model id such as claude-opus-5-5');
   return cfg;
 }
 

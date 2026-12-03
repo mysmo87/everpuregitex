@@ -14,7 +14,7 @@ const LOCALE = () => (I18N.lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB');
 const CONFIG = {
   served: /^https?:$/.test(location.protocol),
   timezone: 'Asia/Dubai', defaultLang: 'en', idleWarnSeconds: 75, idleResetSeconds: 90,
-  copilot: { mode: 'placeholder' }
+  copilot: { mode: 'offline' }
 };
 
 /* =====================================================================
@@ -78,7 +78,7 @@ const placeholderTag = () => `<span class="ph-tag">${esc(tr('Placeholder'))}</sp
 /* =====================================================================
    STATE
    ===================================================================== */
-const freshState = () => ({ view: 'home', chat: { busy: false, epoch: 0, follow: [] }, context: null });
+const freshState = () => ({ view: 'home', chat: { busy: false, epoch: 0, follow: [], history: [], sources: [], ctrl: null }, context: null });
 let state = freshState();
 
 /* =====================================================================
@@ -158,8 +158,8 @@ function renderLearning() { window.EP_LEARN.render($('#learningRoot')); }
    ASK AI COPILOT (side panel; the chat itself is a shared component)
    ===================================================================== */
 function renderAskSide() {
-  $('#askSide').innerHTML = `<div class="glass topic-group"><h4>${ic('spark')}${esc(tr('Try asking'))}</h4>${DATA.copilot.suggestions.map(q => `<button class="topic-q" data-action="ask" data-q="${esc(q)}">${esc(tr(q))}</button>`).join('')}</div>
-    <div class="glass topic-group"><h4>${ic('info')}${esc(tr('How this assistant works'))}</h4><p class="small">${esc(tr('The AI Copilot is in setup. It can guide you around this experience; its Everpure knowledge base is connected in a later phase. No conversation is stored.'))}</p></div>`;
+  $('#askSide').innerHTML = `<div class="glass topic-group"><h4>${ic('spark')}${esc(tr('Start here'))}</h4>${DATA.copilot.suggestions.map(q => `<button class="topic-q" data-action="ask" data-q="${esc(q)}">${esc(tr(q))}</button>`).join('')}</div>
+    <div class="glass topic-group"><h4>${ic('info')}${esc(tr('How this assistant works'))}</h4><p class="small">${esc(tr(LIVE() ? 'The AI Copilot answers from the content of this experience: the industries, use cases, architectures, customer stories and learning paths. It is AI-generated, so please confirm important details with the Everpure team. Please do not share personal or confidential information. Nothing is stored.' : 'The AI Copilot is offline. It shows the pages of this experience that match your question, without AI-generated answers. Nothing is stored.'))}</p></div>`;
 }
 
 /* =====================================================================
@@ -184,10 +184,18 @@ function chatInit() {
   $('#chatInput').addEventListener('input', updateSend);
   chatWelcome();
 }
+const LIVE = () => CONFIG.served && CONFIG.copilot && CONFIG.copilot.mode === 'live';
+function chatStatus() { const el = $('#chatStatus'); if (el) el.textContent = tr(LIVE() ? 'Grounded in the Everpure Experience content' : 'Offline guide · AI answers are not available'); }
 function updateSend() { $('#chatSend').disabled = state.chat.busy || !$('#chatInput').value.trim(); }
 function scrollChat() { const l = $('#chatLog'); if (l) l.scrollTop = l.scrollHeight; }
-function chatWelcome() { state.chat.epoch++; state.chat.busy = false; $('#chatLog').innerHTML = ''; appendBot(COPILOT.welcome(), false, state.chat.epoch); setSuggestions(DATA.copilot.suggestions); updateSend(); }
-/* a suggestion is an English question shown in the current language */
+/* New conversation (and the kiosk reset): stop any answer in progress and forget the conversation */
+function chatWelcome() {
+  if (state.chat.ctrl) { state.chat.ctrl.abort(); state.chat.ctrl = null; }
+  state.chat.epoch++; state.chat.busy = false; state.chat.history = []; state.chat.sources = [];
+  $('#chatLog').innerHTML = ''; chatStatus();
+  appendBot(COPILOT.welcome(LIVE() ? 'live' : 'offline'), false, state.chat.epoch); setSuggestions(DATA.copilot.suggestions); updateSend();
+}
+/* suggestions: the four starters (English keys shown in the current language) or the copilot's own follow-up questions */
 function setSuggestions(list) { state.chat.follow = list || []; $('#chatSuggest').innerHTML = state.chat.follow.map(q => `<button class="chip" data-action="ask" data-q="${esc(q)}" data-label="${esc(tr(q))}" data-inchat="1">${esc(tr(q))}</button>`).join(''); }
 async function streamInto(el, text, animate, epoch) {
   if (!animate || REDUCED) { el.textContent = text; return; }
@@ -209,21 +217,130 @@ async function appendBot(reply, animate, epoch) {
   }
   scrollChat();
 }
+
+/* the copilot's short markdown: paragraphs, "- " bullets and **bold**, always escaped */
+function mdHTML(text) {
+  const inline = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const out = []; let list = null;
+  for (const raw of String(text).split('\n')) {
+    const line = raw.trim(); if (!line) { list = null; continue; }
+    const m = line.match(/^[-•*]\s+(.*)$/) || line.match(/^\d+[.)]\s+(.*)$/);
+    if (m) { if (!list) { list = []; out.push(list); } list.push(inline(m[1])); }
+    else { list = null; out.push(`<p>${inline(line.replace(/^#+\s*/, ''))}</p>`); }
+  }
+  return out.map(x => (Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join('')}</ul>` : x)).join('');
+}
+/* navigation cards: what kind of page it is, and where it opens */
+const CARD = {
+  industry: { icon: 'globe', label: _t('Explore Industry') }, usecase: { icon: 'target', label: _t('View Use Case') },
+  architecture: { icon: 'hub', label: _t('Explore Interactive Architecture') }, story: { icon: 'award', label: _t('View Customer Success Story') },
+  path: { icon: 'book', label: _t('Open Learning Path') }, module: { icon: 'openbook', label: _t('Open Learning Module') }, scenario: { icon: 'hub', label: _t('Explore Learning Scenario') }
+};
+const KIND = { proposed: _t('Proposed use case'), documented: _t('Documented customer story'), illustrative: _t('Illustrative scenario') };
+function cardHTML(c) {
+  const k = CARD[c.type]; if (!k) return '';
+  const icon = window.EP_FLOW ? window.EP_FLOW.icon(k.icon) : ic(k.icon);
+  return `<button class="cp-card" data-action="go" data-nav="${esc(JSON.stringify(c.nav))}"><span class="cp-card-ic">${icon}</span><span class="cp-card-txt"><small>${esc(tr(k.label))}${KIND[c.kind] ? ` · ${esc(tr(KIND[c.kind]))}` : ''}</small><b>${esc(ctxText(c.title))}</b></span>${ic('arrow', 'cp-go')}</button>`;
+}
+function sourcesHTML(list) {
+  if (!list || !list.length) return '';
+  return `<div class="cp-srcs"><small>${esc(tr('Sources'))}</small>${list.map(s => { state.chat.sources.push(s); return `<button class="cp-src" data-action="cp-src" data-i="${state.chat.sources.length - 1}">${ic('link')}<span>${esc(ctxText(s.title) || ctxText(s.publisher))}</span></button>`; }).join('')}</div>`;
+}
+function openSourceQR(s) {
+  openModal({ icon: 'link', tag: `<span class="ph-tag">${esc(ctxText(s.publisher))}</span>`, title: ctxText(s.title),
+    body: `<div class="cp-qr"><canvas id="cpQr" width="300" height="300" aria-hidden="true"></canvas><div><p>${esc(tr('Scan to open the source on your phone'))}</p><p class="small" dir="ltr">${esc(s.url)}</p></div></div>` });
+  try { const x = $('#cpQr').getContext('2d'); x.fillStyle = '#FFF5E3'; x.fillRect(0, 0, 300, 300); window.EP_QR.draw(x, window.EP_QR.encode(s.url), 0, 0, 300, '#0F0E0D'); } catch (e) { const c = $('#cpQr'); if (c) c.remove(); }
+}
+const CP_ERR = {
+  rate_limited: _t('The AI service is busy right now. Please try again in a moment.'), timeout: _t('The answer took too long. Please try again.'),
+  unreachable: _t('The AI service cannot be reached right now.'), not_authorised: _t('The AI service is not available right now.'), api_error: _t('The AI service is not available right now.'),
+  error: _t('Something went wrong. Please try again.'), interrupted: _t('The answer was interrupted. Please ask again.'), declined: _t('I can’t help with that here. Please ask about Everpure, data infrastructure, the industries or the learning paths.'),
+  busy: _t('Many visitors are asking at once. Please try again in a moment.'), limit: _t('You have asked many questions in a short time. Please wait a moment.')
+};
+const OFFLINE_NOTE = { not_configured: _t('AI answers are not available right now. These pages of the experience match your question.') };
+
+/* one question: streamed from POST /api/copilot/chat (Server-Sent Events); the local guide if the server is unreachable */
 async function sendQuestion(raw, label) {
-  const q = cleanText(raw, 240);
+  const q = cleanText(raw, 600);
   if (!q) return;
   if (state.chat.busy) { toast(tr('One moment, the assistant is still answering.')); return; }
   const epoch = state.chat.epoch; state.chat.busy = true; updateSend();
-  const u = document.createElement('div'); u.className = 'msg user'; u.textContent = cleanText(label, 240) || q; $('#chatLog').appendChild(u);
+  const u = document.createElement('div'); u.className = 'msg user'; u.textContent = cleanText(label, 600) || q; $('#chatLog').appendChild(u);
   setSuggestions([]);
   const typing = document.createElement('div'); typing.className = 'msg bot typing'; typing.setAttribute('aria-label', tr('The assistant is typing')); typing.innerHTML = '<i></i><i></i><i></i>'; $('#chatLog').appendChild(typing); scrollChat();
-  const reply = COPILOT.answer(q, state.context);
-  await wait(REDUCED ? 150 : 700);
+  const finish = follow => { if (epoch !== state.chat.epoch) return; state.chat.busy = false; state.chat.ctrl = null; updateSend(); setSuggestions(follow && follow.length ? follow : DATA.copilot.suggestions); scrollChat(); };
+  const local = async () => { typing.remove(); const reply = COPILOT.answer(q); await appendBot(reply, true, epoch); finish(reply.follow); };
+  if (!CONFIG.served) { await wait(REDUCED ? 100 : 500); if (epoch === state.chat.epoch) await local(); return; }
+
+  const ctrl = new AbortController(); state.chat.ctrl = ctrl;
+  const history = state.chat.history.slice(-8);
+  let res;
+  try {
+    res = await fetch('api/copilot/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal, cache: 'no-store',
+      body: JSON.stringify({ message: q, history, context: state.context, lang: I18N.lang }) });
+  } catch (e) { if (epoch === state.chat.epoch) await local(); return; }
   if (epoch !== state.chat.epoch) return;
-  typing.remove();
-  await appendBot(reply, true, epoch);
+  if (!res.ok || !res.body) {
+    typing.remove();
+    const code = res.status === 429 ? 'limit' : res.status === 503 ? 'busy' : 'error';
+    await appendBot({ blocks: [['p', tr(CP_ERR[code])]] }, false, epoch); finish(); return;
+  }
+
+  /* the answer bubble, filled as the text arrives */
+  const b = document.createElement('div'); b.className = 'msg bot cp';
+  b.innerHTML = `<div class="cp-body"></div><details class="cp-more" hidden><summary>${ic('info')}<span>${esc(tr('Technical detail'))}</span></summary><div class="cp-more-body"></div></details><div class="cp-cards"></div><div class="cp-foot"></div>`;
+  const text = { answer: '', details: '' }; let shown = false, raf = 0, offline = false;
+  const paint = () => { raf = 0; if (epoch !== state.chat.epoch) return; b.querySelector('.cp-body').innerHTML = mdHTML(text.answer); if (text.details.trim()) { const d = b.querySelector('.cp-more'); d.hidden = false; d.querySelector('.cp-more-body').innerHTML = mdHTML(text.details); } scrollChat(); };
+  const show = () => { if (shown) return; shown = true; typing.remove(); $('#chatLog').appendChild(b); };
+  let follow = [];
+  const handle = (event, data) => {
+    if (epoch !== state.chat.epoch) return;
+    if (event === 'delta' && (data.section === 'answer' || data.section === 'details')) { show(); text[data.section] += data.text; if (!raf) raf = requestAnimationFrame(paint); }
+    else if (event === 'meta') {
+      show(); paint();
+      b.querySelector('.cp-cards').innerHTML = (data.actions || []).map(cardHTML).join('');
+      b.querySelector('.cp-foot').innerHTML = sourcesHTML(data.sources) + `<p class="cp-ai">${ic('info')}<span>${esc(tr('AI-generated from Everpure Experience content. Please confirm important details with the Everpure team.'))}</span></p>`;
+      follow = data.follow || [];
+    } else if (event === 'offline') {
+      offline = true; show(); b.classList.add('cp-offline');
+      const why = data.reason === 'not_configured' ? OFFLINE_NOTE.not_configured : CP_ERR[data.reason] || CP_ERR.error;
+      b.querySelector('.cp-body').innerHTML = `<p class="cp-offline-tag">${ic('alert')}<span>${esc(tr('Offline guide'))}</span></p><p>${esc(tr(why))}</p>${data.reason !== 'not_configured' ? `<p>${esc(tr('These pages of the experience match your question.'))}</p>` : ''}`;
+      b.querySelector('.cp-cards').innerHTML = (data.items || []).map(cardHTML).join('') || `<p class="small">${esc(tr('Please explore the industries or the learning paths, or ask the Everpure team at the stand.'))}</p>`;
+    } else if (event === 'error') {
+      show(); const n = document.createElement('div'); n.className = 'note'; n.textContent = tr(CP_ERR[data.code] || CP_ERR.error); b.querySelector('.cp-foot').appendChild(n);
+    }
+    scrollChat();
+  };
+  try {
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf('\n\n')) >= 0) {
+        const block = buf.slice(0, i); buf = buf.slice(i + 2);
+        const ev = (block.match(/^event: (.*)$/m) || [])[1], dl = (block.match(/^data: (.*)$/m) || [])[1];
+        if (ev && dl) { try { handle(ev, JSON.parse(dl)); } catch (e) { /* ignore a malformed event */ } }
+      }
+    }
+  } catch (e) { if (epoch !== state.chat.epoch) return; handle('error', { code: 'interrupted' }); }
   if (epoch !== state.chat.epoch) return;
-  state.chat.busy = false; updateSend(); setSuggestions(reply.follow || DATA.copilot.suggestions); scrollChat();
+  if (!shown) { typing.remove(); await appendBot({ blocks: [['p', tr(CP_ERR.error)]] }, false, epoch); }
+  if (raf) { cancelAnimationFrame(raf); paint(); }
+  if (!offline && text.answer.trim()) state.chat.history.push({ role: 'user', text: q }, { role: 'assistant', text: (text.answer + (text.details.trim() ? '\n\n' + text.details : '')).slice(0, 2400) });
+  finish(follow);
+}
+/* a navigation card from the copilot: open the page, checked against the content that is loaded */
+function goTo(nav) {
+  if (!nav || typeof nav !== 'object') return;
+  if (['industry', 'usecase', 'architecture', 'story'].includes(nav.type)) {
+    if (!window.EP_INDUSTRY.ready().includes(nav.industry)) return;
+    const tab = { industry: 'challenges', usecase: 'usecases', architecture: 'architecture', story: 'stories' }[nav.type];
+    if (!window.EP_INDUSTRY.goto({ id: nav.industry, tab, open: nav.useCase || null, story: nav.story || null })) return;
+    navigate('industries'); window.EP_INDUSTRY.focus();
+  } else if (['path', 'module', 'scenario'].includes(nav.type)) {
+    if (!window.EP_LEARN.goto({ id: nav.path, sec: nav.section || 'm0' })) return;
+    navigate('learning'); window.EP_LEARN.focus();
+  }
 }
 
 /* the copilot context: what is on screen, handed to the copilot with every question. Industries:
@@ -273,7 +390,7 @@ function setLang(lang, opts = {}) {
   applyStatic();
   if (changed && HOME_FX) HOME_FX.layout(); // the emblem and honeycomb mirror with the reading direction
   if ((!changed && !opts.force) || opts.render === false) return;
-  renderNav(); RENDER[state.view](); NEWS.html = ''; renderTicker(); renderChatContext();
+  renderNav(); RENDER[state.view](); NEWS.html = ''; renderTicker(); renderChatContext(); chatStatus();
   if (!$('#chatLog .msg.user')) chatWelcome(); else setSuggestions(state.chat.follow);
   tickClock();
 }
@@ -283,6 +400,7 @@ function setLang(lang, opts = {}) {
    ===================================================================== */
 function resetExperience(silent) {
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
+  if (state.chat.ctrl) state.chat.ctrl.abort(); // stop an answer in progress
   state = freshState();
   window.EP_INDUSTRY.reset(); window.EP_LEARN.reset(true); renderChatContext();
   if (I18N.lang !== START_LANG) { setLang(START_LANG, { render: false }); NEWS.html = ''; renderTicker(); }
@@ -320,6 +438,8 @@ const ACTIONS = {
   'close-modal': () => hideOverlay('modal'),
   ask: d => { const label = d.label || tr(d.q); if (d.inchat) { sendQuestion(d.q, label); return; } hideOverlay('modal'); if (state.view !== 'ask') navigate('ask'); sendQuestion(d.q, label); },
   'chat-clear': () => chatWelcome(),
+  go: d => { let nav = null; try { nav = JSON.parse(d.nav); } catch (e) { return; } goTo(nav); },
+  'cp-src': d => { const s = state.chat.sources[+d.i]; if (s) openSourceQR(s); },
   lang: () => setLang(I18N.lang === 'ar' ? 'en' : 'ar'),
   mic: () => toast(tr('Voice input is not enabled yet. Please type your question or tap a suggestion.')),
   reset: () => confirmDialog({ icon: 'reset', title: tr('Reset the experience?'), text: tr('This clears the conversation and returns to the start screen.'), ok: tr('Reset'), onOk: () => resetExperience(false) }),

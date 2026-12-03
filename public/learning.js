@@ -286,6 +286,9 @@
   window.EP_LEARN = {
     render, current,
     open: id => { if (content(id)) S = { ...fresh(), id }; },
+    /* a deep link from the AI Copilot: a path and a section (m0..m3, scenario, quiz, resources) */
+    goto: ({ id, sec = 'm0' }) => { const c = content(id); if (!c || !sections(c).includes(sec)) return false; S = { ...fresh(), id, sec }; if (sec[0] === 'm') prog(id).seen.add(sec); return true; },
+    focus: () => { const t = bound && bound.querySelector('.lp-tabs'); if (t && S.sec !== 'm0') setTimeout(() => t.scrollIntoView({ block: 'start', behavior: 'auto' }), 60); },
     /* back to the paths page; `all` also clears the session progress (kiosk reset) */
     reset: all => { S = fresh(); if (flow) { flow.destroy(); flow = null; } if (all) P = {}; },
     progress,
