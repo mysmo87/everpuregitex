@@ -180,6 +180,11 @@ html[dir="rtl"] .ep-light,html[dir="rtl"] .ep-emblem{left:33.5%}
 
 .ep-top{position:absolute;z-index:5;inset-inline:4.2cqw;top:3.2cqw;display:flex;align-items:center;justify-content:space-between}
 .ep-logo{height:1.75cqw;width:auto;aspect-ratio:177/31;color:var(--text);display:block}
+/* product lockup: Everpure | Industry Navigator (the name stays in Latin script in Arabic too) */
+.ep-brand{display:flex;align-items:center;gap:1.15cqw}
+.ep-product{display:flex;align-items:center;gap:1.15cqw;font:500 1.32cqw/1 var(--f-display);letter-spacing:-.005em;color:var(--text-2);white-space:nowrap}
+.ep-product::before{content:"";width:1px;height:1.7cqw;background:rgba(255,245,227,.28)}
+html[dir="rtl"] .ep-brand{flex-direction:row-reverse}
 .ep-top-end{display:flex;align-items:center;gap:1.3cqw}
 .ep-clock{margin:0 .4cqw 0 0;text-align:end}
 .ep-clock .clock-time{font-size:1.75cqw}
@@ -386,6 +391,7 @@ html[dir="rtl"] .xp-card:hover .xp-meta>.ic{transform:scaleX(-1) translateX(3px)
   .ep-light,.ep-emblem{display:none}
   .ep-top,.ep-copy,.ep-cards{position:relative;inset:auto;width:auto;z-index:4}
   .ep-logo{height:1.6rem}
+  .ep-brand,html[dir="rtl"] .ep-brand{flex-direction:column;align-items:flex-start;gap:.35rem}.ep-product{font-size:.95rem}.ep-product::before{display:none}
   .ep-lang{font-size:1rem;padding:.6rem 1.1rem}
   .ep-top-end{gap:.6rem}.ep-clock{display:none}
   .ep-top .gitex-badge{font-size:.72rem;padding:.5rem .75rem}
