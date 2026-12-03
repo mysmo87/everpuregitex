@@ -179,7 +179,7 @@ function openModal({ icon, title, body, tag }) {
    AI COPILOT CHAT (GDRFA chat framework; engine from copilot.js)
    ===================================================================== */
 function chatInit() {
-  const node = $('#chatTpl').content.firstElementChild.cloneNode(true); hydrateIcons(node); $('#chatLarge').appendChild(node);
+  const node = $('#chatTpl').content.firstElementChild.cloneNode(true); hydrateIcons(node); $('#chatLarge').appendChild(node); applyStatic(node);
   $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#chatInput').value; if (state.chat.busy) { toast(tr('One moment, the assistant is still answering.')); return; } $('#chatInput').value = ''; updateSend(); sendQuestion(v); });
   $('#chatInput').addEventListener('input', updateSend);
   chatWelcome();
