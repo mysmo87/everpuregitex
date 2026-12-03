@@ -30,7 +30,7 @@ test('serves the experience with security headers', async () => {
   const res = await fetch(base + '/');
   assert.strictEqual(res.status, 200);
   assert.match(res.headers.get('content-security-policy'), /default-src 'self'/);
-  assert.match(await res.text(), /<title>Everpure Experience<\/title>/);
+  assert.match(await res.text(), /<title>Everpure Industry Navigator<\/title>/);
 });
 test('blocks path traversal, dotfiles and unknown API routes', async () => {
   for (const p of ['/../package.json', '/%2e%2e/package.json', '/.env', '/api/passports', '/api/recommend']) {

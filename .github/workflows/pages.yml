@@ -1,4 +1,4 @@
-# Static preview of the Everpure Experience on GitHub Pages.
+# Static preview of the Everpure Industry Navigator on GitHub Pages.
 # Pages cannot run the Node server, so the preview has no AI answers (the Copilot shows its
 # offline guide) and no live news. The full experience runs on Railway (npm start).
 # No secrets are used or published here: only the public/ folder is deployed.

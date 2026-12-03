@@ -1,8 +1,8 @@
 {
-  "name": "everpure-experience",
+  "name": "everpure-industry-navigator",
   "version": "0.1.0",
   "private": true,
-  "description": "Everpure Experience: an industry-focused technology advisory kiosk (Phase 1 foundation).",
+  "description": "Everpure Industry Navigator: an industry-focused technology advisory kiosk.",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",

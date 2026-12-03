@@ -185,7 +185,7 @@ function chatInit() {
   chatWelcome();
 }
 const LIVE = () => CONFIG.served && CONFIG.copilot && CONFIG.copilot.mode === 'live';
-function chatStatus() { const el = $('#chatStatus'); if (el) el.textContent = tr(LIVE() ? 'Grounded in the Everpure Experience content' : 'Offline guide · AI answers are not available'); }
+function chatStatus() { const el = $('#chatStatus'); if (el) el.textContent = tr(LIVE() ? 'Grounded in the Everpure Industry Navigator content' : 'Offline guide · AI answers are not available'); }
 function updateSend() { $('#chatSend').disabled = state.chat.busy || !$('#chatInput').value.trim(); }
 function scrollChat() { const l = $('#chatLog'); if (l) l.scrollTop = l.scrollHeight; }
 /* New conversation (and the kiosk reset): stop any answer in progress and forget the conversation */
@@ -299,7 +299,7 @@ async function sendQuestion(raw, label) {
     else if (event === 'meta') {
       show(); paint();
       b.querySelector('.cp-cards').innerHTML = (data.actions || []).map(cardHTML).join('');
-      b.querySelector('.cp-foot').innerHTML = sourcesHTML(data.sources) + `<p class="cp-ai">${ic('info')}<span>${esc(tr('AI-generated from Everpure Experience content. Please confirm important details with the Everpure team.'))}</span></p>`;
+      b.querySelector('.cp-foot').innerHTML = sourcesHTML(data.sources) + `<p class="cp-ai">${ic('info')}<span>${esc(tr('AI-generated from Everpure Industry Navigator content. Please confirm important details with the Everpure team.'))}</span></p>`;
       follow = data.follow || [];
     } else if (event === 'offline') {
       offline = true; show(); b.classList.add('cp-offline');

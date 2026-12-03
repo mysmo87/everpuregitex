@@ -1,4 +1,4 @@
-# Everpure Experience
+# Everpure Industry Navigator
 
 An interactive, industry-focused technology advisory experience. It shows how Everpure's technology portfolio supports different industries, business challenges and mission-critical workloads. It is not a storage product catalogue.
 

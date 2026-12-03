@@ -10,7 +10,7 @@
    ===================================================================== */
 (function () {
   const EXPERIENCE = {
-    meta: { name: 'Everpure Experience', phase: 5, contentStatus: 'industries, learning paths and AI Copilot ready for review' },
+    meta: { name: 'Everpure Industry Navigator', phase: 5, contentStatus: 'industries, learning paths and AI Copilot ready for review' },
 
     /* The landing page has exactly three primary sections (card text kept to one short line). */
     sections: [
