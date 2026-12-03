@@ -1,16 +1,22 @@
 /* =====================================================================
    EVERPURE EXPERIENCE: IMMIGRATION & BORDER MANAGEMENT (reference industry)
 
-   Content for the industry template (industry.js). Every item declares its kind (see KINDS in
-   data/industries.js): proposed applications, documented customer implementations and
-   illustrative architecture are always labelled as such.
+   Content for the industry template (industry.js), reconciled on 3 December 2026 with the
+   client-approved Everpure Industry Content Master v1 (CM): the overview, the four key
+   challenges, the eight use cases (ids, titles, order and technology baseline), the
+   architecture scenario (immigration-07, two-site continuity and recovery) and the three
+   outlook horizons follow the CM. Supporting analysis comes from our own verified research.
+   Every item declares its kind (see KINDS in data/industries.js).
 
-   - Industry figures in the hero are published by third parties (IATA, the European
-     Commission, Singapore's Immigration & Checkpoints Authority) and link to their source.
-   - No published Everpure or Portworx implementation at a border or immigration agency was
-     found (searched 3 December 2026). The stories are published Everpure implementations at
-     adjacent government organisations, labelled as such; their results are quoted from
-     Everpure's own customer pages and case-study PDFs.
+   - Hero figures are published by third parties (IATA, the European Commission, Singapore's
+     Immigration & Checkpoints Authority), each re-checked on its source page on 3 December 2026.
+   - Stories: no published Everpure or Portworx implementation at a border or immigration
+     agency was found. The three stories are published Everpure implementations at adjacent
+     government organisations (a Singapore ministry, a justice department, a citizen-services
+     agency), all scoped 'adjacent'. Results are quoted from Everpure's customer pages and
+     case-study PDFs; products are named as the source names them (family ids where the source
+     says only "FlashBlade"). The pages show no publication date, so dates are null.
+   - Technologies beyond the CM baseline are flagged `add: true` and shown for technical review.
    - Agencies and their solution partners own the applications, AI models and decisions.
      Everpure provides the data infrastructure underneath them.
    ===================================================================== */
@@ -25,17 +31,17 @@
     'iata-gps-2026': {
       title: 'Global Passenger Survey (GPS): 2026 results',
       publisher: { en: 'International Air Transport Association (IATA)', ar: 'الاتحاد الدولي للنقل الجوي (إياتا)' },
-      url: 'https://www.iata.org/en/publications/manuals/global-passenger-survey/', date: '2026', checked: '2026-12-02'
+      url: 'https://www.iata.org/en/publications/manuals/global-passenger-survey/', date: '2026', checked: '2026-12-03'
     },
     'ec-ees-2026': {
       title: 'Entry/Exit System (EES)',
       publisher: { en: 'European Commission, Migration and Home Affairs', ar: 'المفوضية الأوروبية، الهجرة والشؤون الداخلية' },
-      url: 'https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en', date: '2026-04-10', checked: '2026-12-02'
+      url: 'https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en', date: '2026-04-10', checked: '2026-12-03'
     },
     'ica-ncc-2026': {
       title: 'Advancing the Next Chapter of the New Clearance Concept (NCC)',
       publisher: { en: 'Immigration & Checkpoints Authority (ICA), Singapore', ar: 'هيئة الهجرة ونقاط التفتيش (ICA)، سنغافورة' },
-      url: 'https://www.ica.gov.sg/about-ica/news-and-publications/media-room/advancing-the-next-chapter-of-the-new-clearance-concept-(ncc)', date: '2026-05-08', checked: '2026-12-02'
+      url: 'https://www.ica.gov.sg/about-ica/news-and-publications/media-room/advancing-the-next-chapter-of-the-new-clearance-concept-(ncc)', date: '2026-05-08', checked: '2026-12-03'
     },
     'icao-dtc-2025': {
       title: 'Guidance document: Digital Travel Credentials (state implementation guide)',
@@ -45,7 +51,7 @@
     'ec-dtc-2024': {
       title: 'Commission proposes to digitalise passports and ID cards for easier and safer travel in the Schengen area',
       publisher: { en: 'European Commission, Migration and Home Affairs', ar: 'المفوضية الأوروبية، الهجرة والشؤون الداخلية' },
-      url: 'https://home-affairs.ec.europa.eu/news/commission-proposes-digitalise-passports-and-id-cards-easier-and-safer-travel-schengen-area-2024-10-08_en', date: '2024-10-08', checked: '2026-12-02'
+      url: 'https://home-affairs.ec.europa.eu/news/commission-proposes-digitalise-passports-and-id-cards-easier-and-safer-travel-schengen-area-2024-10-08_en', date: '2024-10-08', checked: '2026-12-03'
     },
     'ep-citizen-services': {
       title: 'Modernizing Citizen Services for a Digital Society',
@@ -74,13 +80,13 @@
     }
   };
 
-  /* ------------------------------------------------------------------ hero: third-party industry context */
+  /* ------------------------------------------------------------------ hero: third-party industry context (re-checked 3 December 2026) */
   const STATS = [
     { id: 'iata-bio', viz: 'ring', value: 58, unit: { en: '%', ar: '%' }, kind: 'context',
-      label: { en: 'of air passengers worldwide used biometrics on their airport journey in the past 12 months', ar: 'من المسافرين جواً حول العالم استخدموا القياسات الحيوية خلال رحلتهم في المطار في الأشهر الاثني عشر الماضية' },
+      label: { en: 'of air passengers surveyed worldwide used biometric identification on their airport journey in the past 12 months', ar: 'من المسافرين جواً المشاركين في الاستطلاع حول العالم استخدموا التحقق بالقياسات الحيوية خلال رحلتهم في المطار في الأشهر الاثني عشر الماضية' },
       src: ['iata-gps-2026'] },
     { id: 'eu-ees', viz: 'dots', value: 29, kind: 'context',
-      label: { en: 'European countries register non-EU travellers digitally, with fingerprints and facial images, in the Entry/Exit System', ar: 'دولة أوروبية تسجّل المسافرين من خارج الاتحاد رقمياً، بالبصمات وصور الوجه، في نظام الدخول والخروج' },
+      label: { en: 'European countries register non-EU short-stay travellers digitally, with fingerprints and facial images, in the Entry/Exit System', ar: 'دولة أوروبية تسجّل رقمياً المسافرين من خارج الاتحاد للإقامات القصيرة، ببصماتهم وصور وجوههم، في نظام الدخول والخروج' },
       src: ['ec-ees-2026'] },
     { id: 'sg-ppl', viz: 'count', value: 127, approx: true, unit: { en: 'million', ar: 'مليون' }, kind: 'context',
       label: { en: 'travellers cleared Singapore immigration without producing a passport in 2025', ar: 'مسافر أنجزوا إجراءات الهجرة في سنغافورة دون إبراز جواز السفر في 2025' },
@@ -89,29 +95,40 @@
 
   /* ------------------------------------------------------------------ tab 1: industry challenges */
   const CHALLENGES = {
+    /* the Content Master's four challenges, in order: the visible framework */
+    key: [
+      { icon: 'clock', title: { en: 'Continuous border service availability', ar: 'استمرارية إتاحة خدمات الحدود' },
+        text: { en: 'Gates, counters and online services run around the clock, and when systems stop, crossings slow or stop. Maintenance, upgrades and incidents have to be planned around live operations.', ar: 'تعمل البوابات والكاونترات والخدمات الرقمية على مدار الساعة، وأي توقف للأنظمة يبطئ العبور أو يوقفه. لذا يجب التخطيط للصيانة والترقيات والحوادث بما لا يعطّل العمليات الجارية.' } },
+      { icon: 'face', title: { en: 'Growing biometric and document repositories', ar: 'تنامي مستودعات القياسات الحيوية والوثائق' },
+        text: { en: 'Face images, fingerprints and document scans grow with every enrolment and crossing, and must stay retrievable for years. Systems such as the EU Entry/Exit System now record biometrics for each short-stay visitor.', ar: 'تتنامى صور الوجوه والبصمات والوثائق الممسوحة مع كل تسجيل وكل عبور، ويجب أن تبقى قابلة للاسترجاع لسنوات. وباتت أنظمة مثل نظام الدخول والخروج الأوروبي تسجّل القياسات الحيوية لكل زائر لإقامة قصيرة.' } },
+      { icon: 'shield', title: { en: 'Sensitive data governance and residency', ar: 'حوكمة البيانات الحساسة وتوطينها' },
+        text: { en: 'Biometric and identity data is among the most sensitive a state holds. National regulation decides where it is stored, who may access it and how long it is kept.', ar: 'بيانات الهوية والقياسات الحيوية من أكثر ما تحتفظ به الدولة حساسية. وتحدد التشريعات الوطنية مكان تخزينها ومن يحق له الوصول إليها ومدة الاحتفاظ بها.' } },
+      { icon: 'pulse', title: { en: 'Peak passenger volumes and recovery readiness', ar: 'ذروة أعداد المسافرين والجاهزية للتعافي' },
+        text: { en: 'Holiday peaks test capacity, while ransomware and site failures test recovery plans. Recovery copies and procedures need to be in place, and rehearsed, before they are needed.', ar: 'تختبر مواسم الذروة السعة، وتختبر برامج الفدية وأعطال المواقع خطط التعافي. لذا يجب أن تكون نسخ التعافي وإجراءاته جاهزة ومُجرَّبة قبل الحاجة إليها.' } }
+    ],
     priorities: [
       { icon: 'gate', title: { en: 'Faster, contactless clearance', ar: 'عبور أسرع ودون تلامس' },
-        text: { en: 'Clear most travellers through automated lanes in seconds, so officers can focus on the cases that need judgement.', ar: 'إنجاز عبور معظم المسافرين عبر المسارات الآلية في ثوانٍ، ليتفرغ الضباط للحالات التي تتطلب تقديراً.' } },
-      { icon: 'radar', title: { en: 'Risk assessment before arrival', ar: 'تقييم المخاطر قبل الوصول' },
-        text: { en: 'Use passenger data shared before departure to assess risk while the traveller is still in the air.', ar: 'استخدام بيانات المسافرين المرسلة قبل المغادرة لتقييم المخاطر والمسافر لا يزال في الجو.' } },
+        text: { en: 'Clear most travellers through automated lanes, so officers can focus on the cases that need judgement.', ar: 'إنجاز عبور معظم المسافرين عبر المسارات الآلية، ليتفرغ الضباط للحالات التي تتطلب تقديراً.' } },
+      { icon: 'analytics', title: { en: 'Planning for passenger demand', ar: 'التخطيط لحجم الطلب من المسافرين' },
+        text: { en: 'Forecast passenger flows and plan staffing and lanes ahead of peaks, using authorised analytics.', ar: 'استشراف حركة المسافرين وتخطيط الكوادر والمسارات قبل مواسم الذروة، عبر تحليلات مُصرَّح بها.' } },
       { icon: 'passport', title: { en: 'Digital visa and residency services', ar: 'خدمات رقمية للتأشيرات والإقامة' },
         text: { en: 'Move applications, renewals and permits online, with services that change as policy changes.', ar: 'نقل الطلبات والتجديدات والتصاريح إلى القنوات الرقمية، بخدمات تتغير مع تغير السياسات.' } },
       { icon: 'shield', title: { en: 'Trust in how personal data is protected', ar: 'الثقة في حماية البيانات الشخصية' },
-        text: { en: 'Biometric and identity data is among the most sensitive a state holds, and is governed by national regulation.', ar: 'بيانات الهوية والقياسات الحيوية من أكثر البيانات حساسية لدى الدولة، وتخضع لتشريعات وطنية.' } },
+        text: { en: 'Travellers and residents expect their identity data to be held securely, under national rules.', ar: 'يتوقع المسافرون والمقيمون أن تُحفظ بيانات هوياتهم بأمان ووفق الأنظمة الوطنية.' } },
       { icon: 'network', title: { en: 'Working with partners', ar: 'العمل مع الشركاء' },
         text: { en: 'Exchange data with airlines, airports, other agencies and international systems.', ar: 'تبادل البيانات مع شركات الطيران والمطارات والجهات الأخرى والأنظمة الدولية.' } }
     ],
     infra: [
-      { icon: 'clock', title: { en: 'No room for downtime', ar: 'لا مجال للتوقف' },
-        text: { en: 'Gates and counters work around the clock; when systems stop, crossings stop. Maintenance and upgrades cannot interrupt them.', ar: 'تعمل البوابات والكاونترات على مدار الساعة؛ وإذا توقفت الأنظمة توقف العبور. ولا يجوز أن تقطعها الصيانة أو الترقيات.' } },
+      { icon: 'clock', title: { en: 'Little tolerance for disruption', ar: 'هامش ضيق لأي انقطاع' },
+        text: { en: 'Gates and counters work around the clock; maintenance and hardware refreshes have to fit around live operations.', ar: 'تعمل البوابات والكاونترات على مدار الساعة، ويجب أن تتم الصيانة وتحديث الأجهزة دون المساس بالعمليات الجارية.' } },
       { icon: 'pulse', title: { en: 'Predictable response at peak', ar: 'استجابة ثابتة في أوقات الذروة' },
         text: { en: 'An identity check has to finish while the traveller stands at the gate, on the busiest holiday morning as on a quiet night.', ar: 'يجب أن ينتهي التحقق من الهوية والمسافر واقف أمام البوابة، في أكثر صباحات العطلات ازدحاماً كما في ليلة هادئة.' } },
       { icon: 'stack', title: { en: 'Fast-growing unstructured data', ar: 'نمو سريع للبيانات غير المهيكلة' },
-        text: { en: 'Face images, document scans, video and sensor feeds grow every year and must stay retrievable for years.', ar: 'صور الوجوه ومسح الوثائق والفيديو وبيانات الحساسات تنمو كل عام، ويجب أن تبقى قابلة للاسترجاع لسنوات.' } },
+        text: { en: 'Face images, document scans and historical records grow every year and must stay retrievable for years.', ar: 'صور الوجوه والوثائق الممسوحة والسجلات التاريخية تنمو كل عام، ويجب أن تبقى قابلة للاسترجاع لسنوات.' } },
       { icon: 'alert', title: { en: 'Ransomware and cyber attacks', ar: 'برامج الفدية والهجمات السيبرانية' },
-        text: { en: 'Border systems are critical national infrastructure, and a target. Recovery has to be fast and from data an attacker could not change.', ar: 'أنظمة الحدود بنية تحتية وطنية حيوية وهدف للهجمات. ويجب أن يكون التعافي سريعاً ومن بيانات لم يتمكن المهاجم من تغييرها.' } },
-      { icon: 'layers', title: { en: 'Silos and disruptive refresh cycles', ar: 'جزر بيانات ودورات تحديث مُربكة' },
-        text: { en: 'Systems built over decades sit on separate storage, and each hardware refresh means a planned migration.', ar: 'أنظمة بُنيت على مدى عقود تعمل على وحدات تخزين منفصلة، وكل تحديث للأجهزة يعني ترحيلاً مخططاً.' } },
+        text: { en: 'Border systems are critical national infrastructure, and a target. Recovery depends on protected copies that are kept apart from production and tested.', ar: 'أنظمة الحدود بنية تحتية وطنية حيوية وهدف للهجمات. ويعتمد التعافي على نسخ محمية منفصلة عن بيئة الإنتاج ومُختبَرة.' } },
+      { icon: 'sites', title: { en: 'Site failure and recovery', ar: 'تعطل المواقع والتعافي منه' },
+        text: { en: 'Recovering at a second site needs replicated data, plus secondary compute, networking and a rehearsed plan.', ar: 'يتطلب التعافي في موقع ثانٍ بيانات منسوخة، إلى جانب حوسبة وشبكات احتياطية وخطة مُجرَّبة.' } },
       { icon: 'cube', title: { en: 'Moving to cloud-native services', ar: 'الانتقال إلى الخدمات السحابية الأصلية' },
         text: { en: 'New services are built on containers and Kubernetes, and still need persistent, protected data that stays in the country.', ar: 'تُبنى الخدمات الجديدة على الحاويات وKubernetes، وتظل بحاجة إلى بيانات دائمة ومحمية تبقى داخل الدولة.' } }
     ],
@@ -125,276 +142,305 @@
       ],
       rows: [
         { icon: 'face', label: { en: 'Biometric records', ar: 'سجلات القياسات الحيوية' }, v: [3, 2, 3, 3] },
-        { icon: 'doc', label: { en: 'Document scans and images', ar: 'مسح الوثائق والصور' }, v: [2, 3, 3, 3] },
-        { icon: 'plane', label: { en: 'Advance passenger data', ar: 'بيانات المسافرين المسبقة' }, v: [3, 2, 2, 3] },
-        { icon: 'list', label: { en: 'Entry/exit records', ar: 'سجلات الدخول والخروج' }, v: [3, 2, 3, 3] },
-        { icon: 'video', label: { en: 'Video and sensor feeds', ar: 'الفيديو وبيانات الحساسات' }, v: [2, 3, 2, 2] },
-        { icon: 'aispark', label: { en: 'AI training data', ar: 'بيانات تدريب الذكاء الاصطناعي' }, v: [3, 3, 2, 3] }
+        { icon: 'doc', label: { en: 'Document scans and images', ar: 'الوثائق الممسوحة والصور' }, v: [2, 3, 3, 3] },
+        { icon: 'list', label: { en: 'Crossing records', ar: 'سجلات العبور' }, v: [3, 2, 3, 3] },
+        { icon: 'passport', label: { en: 'Visa and residency case data', ar: 'بيانات طلبات التأشيرات والإقامة' }, v: [2, 2, 3, 3] },
+        { icon: 'aispark', label: { en: 'Analytics and AI data', ar: 'بيانات التحليل والذكاء الاصطناعي' }, v: [3, 3, 2, 3] }
       ]
     }
   };
 
-  /* ------------------------------------------------------------------ tab 2: eight use cases (proposed applications) */
+  /* ------------------------------------------------------------------ tab 2: the Content Master's eight use cases (proposed applications) */
   const USE_CASES = [
-    { id: 'biometric-gates', icon: 'face', kind: 'proposed', products: ['flasharray-x', 'evergreen-forever', 'pure1'],
-      title: { en: 'Biometric identity verification at automated gates', ar: 'التحقق من الهوية بالقياسات الحيوية عند البوابات الآلية' },
-      summary: { en: 'The data behind every face and fingerprint match, available in the seconds a traveller stands at the gate.', ar: 'البيانات التي تقف خلف كل مطابقة للوجه والبصمة، متاحة خلال الثواني التي يقف فيها المسافر أمام البوابة.' },
-      challenge: { en: 'Automated gates must match each traveller against enrolled records within seconds, at every terminal and every hour. A slow or unavailable database turns into queues.', ar: 'يجب أن تطابق البوابات الآلية كل مسافر مع السجلات المسجلة خلال ثوانٍ، في كل مبنى وفي كل ساعة. وأي بطء أو انقطاع في قاعدة البيانات يتحول إلى طوابير.' },
+    { id: 'immigration-01', kind: 'proposed', icon: 'gate', products: ['flasharray', 'activecluster', 'evergreen'],
+      title: { en: 'Smart Gates & Automated Border Control', ar: 'البوابات الذكية والتحكم الآلي في الحدود' },
+      summary: { en: 'Responsive transactions behind every automated gate, with improved storage availability.', ar: 'معاملات سريعة الاستجابة خلف كل بوابة آلية، مع إتاحة أعلى لطبقة التخزين.' },
+      challenge: { en: 'Keep passenger processing available during peaks. Automated gates match each traveller against enrolled records while the traveller waits, at every terminal and every hour, so a slow or unavailable database quickly turns into queues.', ar: 'الحفاظ على استمرارية معالجة المسافرين في أوقات الذروة. فالبوابات الآلية تطابق كل مسافر مع السجلات المسجلة وهو ينتظر، في كل مبنى وفي كل ساعة، وأي بطء أو انقطاع في قاعدة البيانات يتحول سريعاً إلى طوابير.' },
       requirements: [
-        { en: 'Consistently low latency for the identity and matching databases, including at peak hours', ar: 'زمن استجابة منخفض وثابت لقواعد بيانات الهوية والمطابقة، بما في ذلك أوقات الذروة' },
-        { en: 'Continuous availability, with replication between two sites', ar: 'إتاحة مستمرة مع النسخ المتماثل بين موقعين' },
-        { en: 'Upgrades and expansion without taking gates offline', ar: 'ترقيات وتوسعات دون إيقاف البوابات' }
+        { en: 'Low-latency operational databases for identity matching and crossing records', ar: 'قواعد بيانات تشغيلية منخفضة زمن الاستجابة لمطابقة الهوية وسجلات العبور' },
+        { en: 'Redundant application and network paths', ar: 'مسارات احتياطية للتطبيقات والشبكات' },
+        { en: 'Upgrades and expansion planned without taking gates offline', ar: 'ترقيات وتوسعات مخططة دون إيقاف البوابات' }
       ],
       fit: [
-        { p: 'flasharray-x', how: { en: 'Hosts the identity and matching databases on all-flash block storage, with synchronous replication between two sites.', ar: 'يستضيف قواعد بيانات الهوية والمطابقة على تخزين كتل بالفلاش بالكامل، مع نسخ متماثل متزامن بين موقعين.' } },
-        { p: 'evergreen-forever', how: { en: 'Keeps the arrays current with non-disruptive upgrades, so refreshes do not need a migration window.', ar: 'يُبقي المصفوفات محدّثة بترقيات دون انقطاع، فلا تحتاج عمليات التحديث إلى نافذة ترحيل.' } },
-        { p: 'pure1', how: { en: 'Shows capacity and performance trends ahead of seasonal peaks.', ar: 'يعرض اتجاهات السعة والأداء قبل مواسم الذروة.' } }
+        { p: 'flasharray', how: { en: 'Hosts the identity and crossing databases on all-flash block storage; the FlashArray model is chosen by sizing.', ar: 'يستضيف قواعد بيانات الهوية والعبور على تخزين كتل بالفلاش بالكامل، ويُحدَّد طراز FlashArray وفق دراسة التحجيم.' } },
+        { p: 'activecluster', how: { en: 'Replicates the gate databases synchronously between two sites for storage-layer availability; application continuity also depends on compute and network design.', ar: 'ينسخ قواعد بيانات البوابات بشكل متزامن بين موقعين لإتاحة طبقة التخزين، وتعتمد استمرارية التطبيقات أيضاً على تصميم الحوسبة والشبكة.' } },
+        { p: 'evergreen', how: { en: 'Keeps the arrays current through planned, non-disruptive upgrades, under the chosen contract terms.', ar: 'يُبقي المصفوفات محدّثة عبر ترقيات مخططة دون انقطاع، وفق شروط العقد المختار.' } }
       ],
       value: [
-        { en: 'The agency’s matching software gets a predictable response from its data, at peak as at night', ar: 'يحصل برنامج المطابقة لدى الجهة على استجابة ثابتة من بياناته، في الذروة كما في الليل' },
-        { en: 'Gates stay in service through maintenance and upgrades', ar: 'تبقى البوابات في الخدمة أثناء الصيانة والترقيات' }
+        { en: 'A predictable response from the data behind the agency’s matching software, at peak as at night', ar: 'استجابة ثابتة من البيانات التي يعتمد عليها برنامج المطابقة لدى الجهة، في الذروة كما في الليل' },
+        { en: 'Improved storage availability through maintenance, upgrades and a site outage', ar: 'إتاحة أعلى للتخزين أثناء الصيانة والترقيات وتعطل أحد المواقع' }
       ] },
 
-    { id: 'advance-passenger', icon: 'radar', kind: 'proposed', products: ['flashblade-s', 'flasharray-x', 'pure1'],
-      title: { en: 'Advance passenger information and risk assessment', ar: 'معلومات المسافرين المسبقة وتقييم المخاطر' },
-      summary: { en: 'Fast analytics on passenger data received before departure, so risk is assessed before landing.', ar: 'تحليلات سريعة لبيانات المسافرين المستلمة قبل المغادرة، لتقييم المخاطر قبل الهبوط.' },
-      challenge: { en: 'Airlines send passenger data before each flight departs. The agency’s risk applications have to analyse it against many data sources before the aircraft lands.', ar: 'ترسل شركات الطيران بيانات المسافرين قبل إقلاع كل رحلة. وعلى تطبيقات تقييم المخاطر لدى الجهة تحليلها مقابل مصادر بيانات عديدة قبل هبوط الطائرة.' },
+    { id: 'immigration-02', kind: 'proposed', icon: 'face', products: ['flasharray', 'flashblade-s', 'flashblade-e'],
+      title: { en: 'National Biometric Data Infrastructure', ar: 'البنية الوطنية لبيانات القياسات الحيوية' },
+      summary: { en: 'Scalable repositories and responsive retrieval for national identity data.', ar: 'مستودعات قابلة للتوسع واسترجاع سريع الاستجابة لبيانات الهوية الوطنية.' },
+      challenge: { en: 'Store growing image, fingerprint and identity datasets. Every enrolment, renewal and crossing adds face images and fingerprints, and new systems such as the EU Entry/Exit System register biometrics for each visitor. The repository has to grow for years, stay searchable and follow national retention and access rules.', ar: 'تخزين مجموعات متنامية من الصور والبصمات وبيانات الهوية. فكل تسجيل وتجديد وعبور يضيف صوراً للوجه وبصمات، وتسجّل أنظمة جديدة مثل نظام الدخول والخروج الأوروبي القياسات الحيوية لكل زائر. ويجب أن ينمو المستودع لسنوات، وأن يبقى قابلاً للبحث، وأن يلتزم بقواعد الاحتفاظ والوصول الوطنية.' },
       requirements: [
-        { en: 'High throughput for many analytics jobs running at once', ar: 'إنتاجية عالية لعدد كبير من مهام التحليل في الوقت نفسه' },
-        { en: 'One place for structured and unstructured data, in file and object form', ar: 'مكان واحد للبيانات المهيكلة وغير المهيكلة، بصيغتي الملفات والكائنات' },
-        { en: 'Secure retention under the agency’s policies', ar: 'احتفاظ آمن وفق سياسات الجهة' }
+        { en: 'Indexed identity databases', ar: 'قواعد بيانات هوية مفهرسة' },
+        { en: 'High-throughput file and object repositories for images and templates', ar: 'مستودعات ملفات وكائنات عالية الإنتاجية للصور والقوالب الحيوية' },
+        { en: 'Retention policies set by the agency', ar: 'سياسات احتفاظ تحددها الجهة' },
+        { en: 'Access governed by the agency’s own applications and roles', ar: 'وصول تحكمه تطبيقات الجهة وأدوارها' }
       ],
       fit: [
-        { p: 'flashblade-s', how: { en: 'Holds the analytics data on unified, high-performance file and object storage shared by the analytics tools.', ar: 'يحتفظ ببيانات التحليل على تخزين موحد عالي الأداء للملفات والكائنات تتشاركه أدوات التحليل.' } },
-        { p: 'flasharray-x', how: { en: 'Runs the transactional databases that receive and track passenger messages.', ar: 'يشغّل قواعد البيانات التشغيلية التي تستقبل رسائل المسافرين وتتابعها.' } },
-        { p: 'pure1', how: { en: 'Monitors performance and capacity across both platforms.', ar: 'يراقب الأداء والسعة عبر المنصتين.' } }
+        { p: 'flasharray', how: { en: 'Runs the indexed identity databases that link each record to its images; the model is chosen by sizing.', ar: 'يشغّل قواعد بيانات الهوية المفهرسة التي تربط كل سجل بصوره، ويُحدَّد الطراز وفق دراسة التحجيم.' } },
+        { p: 'flashblade-s', how: { en: 'Holds the active image and template repository, where matching and enrolment need high throughput.', ar: 'يحتفظ بمستودع الصور والقوالب النشط، حيث تتطلب المطابقة والتسجيل إنتاجية عالية.' } },
+        { p: 'flashblade-e', how: { en: 'Holds older images and records for their retention period on capacity-oriented flash.', ar: 'يحتفظ بالصور والسجلات الأقدم طوال مدة الاحتفاظ على فلاش موجّه للسعة.' } }
       ],
       value: [
-        { en: 'Analytics have the throughput to finish within the window before arrival', ar: 'توفر للتحليلات الإنتاجية اللازمة لإنجازها ضمن الفترة السابقة للوصول' },
+        { en: 'Repositories that scale with enrolment, without redesign', ar: 'مستودعات تتوسع مع التسجيل دون إعادة تصميم' },
+        { en: 'Responsive retrieval for matching, investigations and appeals', ar: 'استرجاع سريع للمطابقة والتحقيقات والتظلمات' }
+      ] },
+
+    { id: 'immigration-03', kind: 'proposed', icon: 'analytics', products: ['flashblade-s', 'flashblade-exa', 'airi', 'portworx'],
+      title: { en: 'Passenger Analytics & AI Infrastructure', ar: 'تحليلات المسافرين وبنية الذكاء الاصطناعي' },
+      summary: { en: 'Scalable analytical pipelines for authorised forecasting and planning.', ar: 'مسارات تحليل قابلة للتوسع للاستشراف والتخطيط المُصرَّح بهما.' },
+      challenge: { en: 'Support passenger forecasting, resource planning and authorised analytics. Agencies plan lanes, staffing and services from historical and scheduled passenger data. The analytics and AI applications are the agency’s own, and any decision about a traveller stays with authorised officers.', ar: 'دعم استشراف حركة المسافرين وتخطيط الموارد والتحليلات المُصرَّح بها. إذ تخطط الجهات للمسارات والكوادر والخدمات بالاستناد إلى بيانات المسافرين التاريخية والمجدولة. وتطبيقات التحليل والذكاء الاصطناعي ملك للجهة، ويبقى أي قرار يخص المسافر بيد الضباط المخوّلين.' },
+      requirements: [
+        { en: 'Parallel data access for many analytics jobs at once', ar: 'وصول متوازٍ إلى البيانات لعدد كبير من مهام التحليل في آن واحد' },
+        { en: 'GPU compute integration', ar: 'تكامل مع حوسبة GPU' },
+        { en: 'Persistent storage for AI workloads on Kubernetes', ar: 'تخزين دائم لأحمال الذكاء الاصطناعي على Kubernetes' },
+        { en: 'Data access limited to approved datasets and roles', ar: 'وصول مقصور على مجموعات بيانات وأدوار معتمدة' }
+      ],
+      fit: [
+        { p: 'flashblade-s', how: { en: 'Holds the analytics data on unified file and object storage shared by the agency’s analytics tools.', ar: 'يحتفظ ببيانات التحليل على تخزين موحد للملفات والكائنات تتشاركه أدوات التحليل لدى الجهة.' } },
+        { p: 'flashblade-exa', how: { en: 'Only for extreme-scale AI programmes; not the default for ordinary analytics.', ar: 'للبرامج واسعة النطاق جداً فقط، وليس الخيار الافتراضي للتحليلات المعتادة.' } },
+        { p: 'airi', how: { en: 'An integrated option combining supported GPU compute with Everpure storage, configured per project.', ar: 'خيار متكامل يجمع حوسبة GPU مدعومة مع تخزين Everpure، ويُهيّأ لكل مشروع.' } },
+        { p: 'portworx', how: { en: 'Provides persistent data services for the analytics and machine learning platforms on Kubernetes.', ar: 'يوفر خدمات بيانات دائمة لمنصات التحليل وتعلم الآلة على Kubernetes.' } }
+      ],
+      value: [
+        { en: 'Analytical pipelines that scale with data and users', ar: 'مسارات تحليل تتوسع مع البيانات والمستخدمين' },
         { en: 'Fewer copies of data between separate analytics silos', ar: 'نسخ أقل من البيانات بين جزر التحليل المنفصلة' }
-      ] },
+      ],
+      note: { en: 'The analytics, models and decisions are the agency’s; Everpure provides the data infrastructure.', ar: 'التحليلات والنماذج والقرارات تعود إلى الجهة؛ وتوفر Everpure بنية البيانات.' } },
 
-    { id: 'digital-visa', icon: 'passport', kind: 'proposed', portworx: true, products: ['portworx', 'flasharray-x', 'evergreen-one'],
-      title: { en: 'Digital visa, residency and permit services', ar: 'خدمات رقمية للتأشيرات والإقامة والتصاريح' },
-      summary: { en: 'Persistent, protected data for cloud-native citizen and visitor services on Kubernetes.', ar: 'بيانات دائمة ومحمية للخدمات السحابية الأصلية المقدمة للمواطنين والزوار على Kubernetes.' },
-      challenge: { en: 'Online services must scale with demand and change quickly as policy changes. New services are built as containerized microservices, which still hold application forms, documents and case data.', ar: 'يجب أن تتوسع الخدمات الرقمية مع الطلب وأن تتغير بسرعة مع تغير السياسات. وتُبنى الخدمات الجديدة كخدمات مصغّرة في حاويات، لكنها تظل تحتفظ بالطلبات والوثائق وبيانات الملفات.' },
+    { id: 'immigration-04', kind: 'proposed', icon: 'passport', products: ['flasharray', 'portworx-enterprise', 'portworx-backup'],
+      title: { en: 'Digital Immigration Services', ar: 'خدمات الهجرة الرقمية' },
+      summary: { en: 'Simpler application modernisation, with recoverable data for visa and residency services.', ar: 'تحديث أبسط للتطبيقات، مع بيانات قابلة للاستعادة لخدمات التأشيرات والإقامة.' },
+      challenge: { en: 'Modernise visa and residency applications without disrupting users. New services are built as containerised microservices that must scale with demand and change with policy, while still holding application forms, documents and case data.', ar: 'تحديث تطبيقات التأشيرات والإقامة دون إرباك المستخدمين. فالخدمات الجديدة تُبنى كخدمات مصغّرة في حاويات يجب أن تتوسع مع الطلب وتتغير مع السياسات، وتظل تحتفظ بالطلبات والوثائق وبيانات الملفات.' },
       requirements: [
-        { en: 'Persistent storage for stateful applications on Kubernetes', ar: 'تخزين دائم للتطبيقات ذات الحالة على Kubernetes' },
-        { en: 'Backup and disaster recovery for containerized applications with their data', ar: 'نسخ احتياطي وتعافٍ من الكوارث للتطبيقات المعبأة في حاويات مع بياناتها' },
-        { en: 'Self-service for development teams, consistent across on-premises and cloud', ar: 'خدمة ذاتية لفرق التطوير، بشكل موحد بين البيئة المحلية والسحابة' }
+        { en: 'Database storage for case and application data', ar: 'تخزين لقواعد بيانات الملفات والطلبات' },
+        { en: 'Kubernetes persistent volumes', ar: 'وحدات تخزين دائمة على Kubernetes' },
+        { en: 'Application-consistent backup', ar: 'نسخ احتياطي متسق على مستوى التطبيق' },
+        { en: 'Self-service storage for development teams', ar: 'تخزين بالخدمة الذاتية لفرق التطوير' }
       ],
       fit: [
-        { p: 'portworx', how: { en: 'Provides the Kubernetes data services: persistent volumes, backup, disaster recovery and data mobility across clusters.', ar: 'يوفر خدمات بيانات Kubernetes: وحدات تخزين دائمة ونسخاً احتياطياً وتعافياً من الكوارث وتنقلاً للبيانات بين المجموعات.' } },
-        { p: 'flasharray-x', how: { en: 'Provides the all-flash storage underneath the Kubernetes clusters.', ar: 'يوفر تخزين الفلاش بالكامل الذي تعمل عليه مجموعات Kubernetes.' } },
-        { p: 'evergreen-one', how: { en: 'Lets capacity follow demand as a subscription, paying for what is used.', ar: 'يتيح للسعة أن تتبع الطلب كاشتراك، مع الدفع مقابل ما يُستخدم.' } }
+        { p: 'flasharray', how: { en: 'Provides the all-flash storage for the case databases and under the Kubernetes clusters; the model is chosen by sizing.', ar: 'يوفر تخزين الفلاش بالكامل لقواعد بيانات الملفات وتحت مجموعات Kubernetes، ويُحدَّد الطراز وفق دراسة التحجيم.' } },
+        { p: 'portworx-enterprise', how: { en: 'Provides persistent volumes and data services for the containerised services.', ar: 'يوفر وحدات التخزين الدائمة وخدمات البيانات للخدمات المعبأة في حاويات.' } },
+        { p: 'portworx-backup', how: { en: 'Backs up and restores Kubernetes applications together with their data.', ar: 'ينسخ تطبيقات Kubernetes احتياطياً ويستعيدها مع بياناتها.' } }
       ],
       value: [
         { en: 'Development teams release services without waiting for storage requests', ar: 'تطلق فرق التطوير الخدمات دون انتظار طلبات التخزين' },
-        { en: 'Containerized services recover with their data, not only their code', ar: 'تتعافى الخدمات المعبأة في حاويات مع بياناتها، وليس مع شيفرتها فقط' }
+        { en: 'Containerised services can be restored with their data, not only their code', ar: 'يمكن استعادة الخدمات المعبأة في حاويات مع بياناتها، وليس مع شيفرتها فقط' }
       ] },
 
-    { id: 'document-archive', icon: 'doc', kind: 'proposed', products: ['flashblade-e', 'flasharray-c', 'safemode'],
-      title: { en: 'Travel document and image archives', ar: 'أرشيف وثائق السفر والصور' },
-      summary: { en: 'Years of scans and photographs kept online, searchable and protected.', ar: 'سنوات من الوثائق الممسوحة والصور، متاحة وقابلة للبحث ومحمية.' },
-      challenge: { en: 'Every application and crossing adds scans and photographs that must be kept for years and retrieved quickly when a case is reviewed.', ar: 'يضيف كل طلب وكل عبور وثائق ممسوحة وصوراً يجب الاحتفاظ بها لسنوات واسترجاعها بسرعة عند مراجعة أي ملف.' },
+    { id: 'immigration-05', kind: 'proposed', icon: 'aispark', products: ['flasharray', 'flashblade', 'portworx', 'airi', 'fusion'],
+      title: { en: 'Sovereign AI & Private Cloud', ar: 'الذكاء الاصطناعي السيادي والسحابة الخاصة' },
+      summary: { en: 'Infrastructure for locally governed AI, on national infrastructure.', ar: 'بنية تحتية لذكاء اصطناعي محكوم محلياً، على بنية وطنية.' },
+      challenge: { en: 'Host AI services while retaining control over sensitive data. Agencies and their partners train and evaluate models, for example for document checks or matching quality, on data that has to stay on national infrastructure under the agency’s own controls.', ar: 'استضافة خدمات الذكاء الاصطناعي مع الاحتفاظ بالسيطرة على البيانات الحساسة. إذ تدرّب الجهات وشركاؤها النماذج وتقيّمها، مثل نماذج فحص الوثائق أو جودة المطابقة، على بيانات يجب أن تبقى على بنية وطنية وتحت ضوابط الجهة.' },
       requirements: [
-        { en: 'Large, efficient capacity for unstructured data', ar: 'سعة كبيرة وفعالة للبيانات غير المهيكلة' },
-        { en: 'Fast retrieval for investigations and appeals', ar: 'استرجاع سريع للتحقيقات والتظلمات' },
-        { en: 'Recovery points that cannot be altered', ar: 'نقاط استعادة لا يمكن تعديلها' }
+        { en: 'Locally deployed compute and storage', ar: 'حوسبة وتخزين منشوران محلياً' },
+        { en: 'Access controls', ar: 'ضوابط للوصول' },
+        { en: 'Approved data pipelines', ar: 'مسارات بيانات معتمدة' },
+        { en: 'Controlled, versioned copies of training data', ar: 'نسخ مضبوطة ومرقّمة من بيانات التدريب' }
       ],
       fit: [
-        { p: 'flashblade-e', how: { en: 'Stores document and image archives at scale on all-flash capacity.', ar: 'يخزّن أرشيف الوثائق والصور على نطاق واسع بسعة فلاش بالكامل.' } },
-        { p: 'flasharray-c', how: { en: 'Serves capacity-heavy case data that still needs flash response.', ar: 'يخدم بيانات الملفات كبيرة الحجم التي تحتاج إلى استجابة الفلاش.' } },
-        { p: 'safemode', how: { en: 'Keeps immutable snapshots of the archive.', ar: 'يحتفظ بلقطات غير قابلة للتغيير من الأرشيف.' } }
-      ],
-      value: [
-        { en: 'Archives stay online rather than on slow, separate tiers', ar: 'يبقى الأرشيف متاحاً بدلاً من طبقات تخزين بطيئة ومنفصلة' },
-        { en: 'Lower power and floor space than spinning disk for the same data', ar: 'استهلاك أقل للطاقة والمساحة مقارنة بالأقراص الدوارة للبيانات نفسها' }
-      ] },
-
-    { id: 'entry-exit', icon: 'list', kind: 'proposed', products: ['flasharray-x', 'safemode', 'fusion'],
-      title: { en: 'Entry/exit records and traveller history', ar: 'سجلات الدخول والخروج وتاريخ المسافر' },
-      summary: { en: 'The system of record for every crossing, replicated and protected.', ar: 'سجل النظام لكل عملية عبور، منسوخ ومحمي.' },
-      challenge: { en: 'The record of every crossing is used to calculate permitted stays and detect overstays. It cannot lose a transaction and must be available to every checkpoint.', ar: 'يُستخدم سجل كل عملية عبور لحساب مدد الإقامة المسموح بها ورصد تجاوزها. ولا يجوز أن يفقد أي معاملة، ويجب أن يكون متاحاً لكل منفذ.' },
-      requirements: [
-        { en: 'No data loss if a site fails', ar: 'عدم فقدان أي بيانات عند تعطل أحد المواقع' },
-        { en: 'Long retention with audit', ar: 'احتفاظ طويل مع إمكانية التدقيق' },
-        { en: 'Consistent policies across sites', ar: 'سياسات موحدة عبر المواقع' }
-      ],
-      fit: [
-        { p: 'flasharray-x', how: { en: 'Runs the records database with synchronous replication between two sites.', ar: 'يشغّل قاعدة بيانات السجلات مع نسخ متماثل متزامن بين موقعين.' } },
-        { p: 'safemode', how: { en: 'Keeps immutable recovery points of the records.', ar: 'يحتفظ بنقاط استعادة غير قابلة للتغيير للسجلات.' } },
-        { p: 'fusion', how: { en: 'Applies the same protection and placement policies across arrays and sites.', ar: 'يطبق سياسات الحماية والتوزيع نفسها عبر المصفوفات والمواقع.' } }
-      ],
-      value: [
-        { en: 'The record stays available to every checkpoint, even when a site is lost', ar: 'يبقى السجل متاحاً لكل منفذ حتى عند فقدان أحد المواقع' },
-        { en: 'Recovery points the agency controls, under its own retention rules', ar: 'نقاط استعادة تتحكم بها الجهة وفق قواعد الاحتفاظ الخاصة بها' }
-      ] },
-
-    { id: 'surveillance', icon: 'video', kind: 'proposed', products: ['flashblade-s', 'flasharray-e'],
-      title: { en: 'Border surveillance video and sensor data', ar: 'فيديو المراقبة الحدودية وبيانات الحساسات' },
-      summary: { en: 'Continuous ingest of video and sensor feeds, ready for analytics.', ar: 'استقبال مستمر لبث الفيديو وبيانات الحساسات، جاهزة للتحليل.' },
-      challenge: { en: 'Land and sea borders produce continuous video, radar and sensor feeds that analysts and their tools review, often long after capture.', ar: 'تنتج الحدود البرية والبحرية بثاً مستمراً من الفيديو والرادار والحساسات يراجعه المحللون وأدواتهم، وغالباً بعد وقت طويل من التقاطه.' },
-      requirements: [
-        { en: 'Sustained ingest from many cameras and sensors', ar: 'استقبال متواصل من عدد كبير من الكاميرات والحساسات' },
-        { en: 'Analytics reading the same data while it is written', ar: 'قراءة أدوات التحليل للبيانات نفسها أثناء كتابتها' },
-        { en: 'Retention policies by site and data type', ar: 'سياسات احتفاظ حسب الموقع ونوع البيانات' }
-      ],
-      fit: [
-        { p: 'flashblade-s', how: { en: 'Takes in the feeds and serves the analytics tools from the same file and object platform.', ar: 'يستقبل البث ويخدم أدوات التحليل من منصة الملفات والكائنات نفسها.' } },
-        { p: 'flasharray-e', how: { en: 'Keeps older footage for its retention period on all-flash capacity.', ar: 'يحتفظ بالتسجيلات الأقدم طوال مدة الاحتفاظ بسعة فلاش بالكامل.' } }
-      ],
-      value: [
-        { en: 'Footage is available to analysts without copying it between systems', ar: 'تتاح التسجيلات للمحللين دون نسخها بين الأنظمة' },
-        { en: 'Capacity grows with new cameras and sensors without a redesign', ar: 'تنمو السعة مع إضافة الكاميرات والحساسات دون إعادة تصميم' }
-      ] },
-
-    { id: 'ai-models', icon: 'aispark', kind: 'proposed', portworx: true, products: ['flashblade-s', 'portworx', 'flasharray-x'],
-      title: { en: 'AI-ready data for identity and risk models', ar: 'بيانات جاهزة للذكاء الاصطناعي لنماذج الهوية والمخاطر' },
-      summary: { en: 'The data pipelines behind the agency’s own AI models, on national infrastructure.', ar: 'مسارات البيانات التي تعتمد عليها نماذج الذكاء الاصطناعي الخاصة بالجهة، على بنية تحتية وطنية.' },
-      challenge: { en: 'Agencies and their partners train and evaluate models, for example for matching quality, document fraud or risk, on sensitive data that has to stay on national infrastructure.', ar: 'تدرّب الجهات وشركاؤها النماذج وتقيّمها، مثل نماذج جودة المطابقة أو احتيال الوثائق أو المخاطر، على بيانات حساسة يجب أن تبقى على بنية تحتية وطنية.' },
-      requirements: [
-        { en: 'Throughput that keeps GPUs busy during training', ar: 'إنتاجية تُبقي وحدات معالجة الرسوميات مشغولة أثناء التدريب' },
-        { en: 'Controlled, versioned copies of training data', ar: 'نسخ مضبوطة ومرقّمة من بيانات التدريب' },
-        { en: 'Data services for the machine learning platform on Kubernetes', ar: 'خدمات بيانات لمنصة تعلم الآلة على Kubernetes' }
-      ],
-      fit: [
-        { p: 'flashblade-s', how: { en: 'Feeds training and evaluation data to the GPU servers.', ar: 'يغذي خوادم وحدات معالجة الرسوميات ببيانات التدريب والتقييم.' } },
+        { p: 'flasharray', how: { en: 'Provides space-efficient copies of production databases for model testing, and storage for private cloud services.', ar: 'يوفر نسخاً موفرة للمساحة من قواعد البيانات التشغيلية لاختبار النماذج، وتخزيناً لخدمات السحابة الخاصة.' } },
+        { p: 'flashblade', how: { en: 'Feeds training and evaluation data to the GPU servers; the model is chosen by sizing.', ar: 'يغذي خوادم GPU ببيانات التدريب والتقييم، ويُحدَّد الطراز وفق دراسة التحجيم.' } },
         { p: 'portworx', how: { en: 'Provides persistent data, backup and recovery for the machine learning platform on Kubernetes.', ar: 'يوفر البيانات الدائمة والنسخ الاحتياطي والتعافي لمنصة تعلم الآلة على Kubernetes.' } },
-        { p: 'flasharray-x', how: { en: 'Provides instant, space-efficient copies of production databases for model testing.', ar: 'يوفر نسخاً فورية وموفرة للمساحة من قواعد البيانات التشغيلية لاختبار النماذج.' } }
+        { p: 'airi', how: { en: 'An integrated AI infrastructure option, with supported compute selected for the project.', ar: 'خيار متكامل لبنية الذكاء الاصطناعي، مع حوسبة مدعومة تُختار للمشروع.' } },
+        { p: 'fusion', how: { en: 'Applies storage policies consistently across the private cloud fleet.', ar: 'يطبق سياسات التخزين بشكل موحد عبر أسطول السحابة الخاصة.' } }
+      ],
+      extensions: [
+        { p: 'data-intelligence', how: { en: 'Discover and classify sensitive data in supported sources.', ar: 'اكتشاف البيانات الحساسة وتصنيفها في المصادر المدعومة.' } }
       ],
       value: [
-        { en: 'Models are trained where the data is, without moving it to a public cloud', ar: 'تُدرَّب النماذج حيث توجد البيانات، دون نقلها إلى سحابة عامة' },
-        { en: 'Training runs are not held back by data access', ar: 'لا يتأخر التدريب بسبب الوصول إلى البيانات' }
+        { en: 'Models trained where the data is, without moving it to a public cloud', ar: 'تُدرَّب النماذج حيث توجد البيانات، دون نقلها إلى سحابة عامة' },
+        { en: 'Infrastructure the agency governs under its own policies', ar: 'بنية تحتية تحكمها الجهة وفق سياساتها' }
       ],
       note: { en: 'The models and their use are the agency’s; Everpure provides the data infrastructure.', ar: 'النماذج واستخدامها تعود إلى الجهة؛ وتوفر Everpure بنية البيانات.' } },
 
-    { id: 'cyber-resilience', icon: 'shield', kind: 'proposed', portworx: true, products: ['safemode', 'portworx', 'pure1'],
-      title: { en: 'Cyber resilience and continuity of border systems', ar: 'المرونة السيبرانية واستمرارية أنظمة الحدود' },
-      summary: { en: 'Recovery points an attacker cannot change, for every border system.', ar: 'نقاط استعادة لا يستطيع المهاجم تغييرها، لكل أنظمة الحدود.' },
-      challenge: { en: 'If ransomware reaches border systems, the agency must keep crossings running and restore quickly, from data it can trust.', ar: 'إذا وصلت برامج الفدية إلى أنظمة الحدود، يجب أن تحافظ الجهة على استمرار العبور وأن تتعافى بسرعة، من بيانات يمكنها الوثوق بها.' },
+    { id: 'immigration-06', kind: 'proposed', icon: 'shield', products: ['safemode', 'flashblade', 'portworx-backup'],
+      title: { en: 'Cyber Resilience & Ransomware Recovery', ar: 'المرونة السيبرانية والتعافي من برامج الفدية' },
+      summary: { en: 'More robust recovery readiness for critical immigration records.', ar: 'جاهزية أقوى للتعافي لسجلات الهجرة الحيوية.' },
+      challenge: { en: 'Protect critical immigration records from destructive incidents. If ransomware reaches border systems, the agency has to restore services from copies it can trust, and know in advance that restoration works.', ar: 'حماية سجلات الهجرة الحيوية من الحوادث المدمّرة. فإذا وصلت برامج الفدية إلى أنظمة الحدود، يجب أن تستعيد الجهة خدماتها من نسخ يمكنها الوثوق بها، وأن تتأكد مسبقاً من نجاح الاستعادة.' },
       requirements: [
-        { en: 'Immutable recovery points for every critical data set', ar: 'نقاط استعادة غير قابلة للتغيير لكل مجموعة بيانات حيوية' },
-        { en: 'Fast restore at scale', ar: 'استعادة سريعة على نطاق واسع' },
-        { en: 'The same protection for containerized services', ar: 'الحماية نفسها للخدمات المعبأة في حاويات' }
+        { en: 'Protected snapshots', ar: 'لقطات محمية' },
+        { en: 'Separated recovery copies', ar: 'نسخ تعافٍ منفصلة' },
+        { en: 'Tested restoration', ar: 'استعادة مُختبَرة' },
+        { en: 'The same protection for containerised services', ar: 'الحماية نفسها للخدمات المعبأة في حاويات' }
       ],
       fit: [
-        { p: 'safemode', how: { en: 'Takes snapshots that cannot be erased, altered or encrypted, and restores from them at scale.', ar: 'يلتقط لقطات لا يمكن محوها أو تعديلها أو تشفيرها، ويستعيد منها على نطاق واسع.' } },
-        { p: 'portworx', how: { en: 'Backs up and recovers Kubernetes applications together with their data.', ar: 'ينسخ تطبيقات Kubernetes احتياطياً ويستعيدها مع بياناتها.' } },
-        { p: 'pure1', how: { en: 'Gives the operations team one view of the storage estate during an incident.', ar: 'يمنح فريق العمليات رؤية موحدة لبيئة التخزين أثناء الحادث.' } }
+        { p: 'safemode', how: { en: 'Keeps protected snapshots that, as configured, resist deletion and alteration; used alongside independent backups.', ar: 'يحتفظ بلقطات محمية تقاوم الحذف والتعديل وفق تكوينها، وتُستخدم إلى جانب نسخ احتياطية مستقلة.' } },
+        { p: 'flashblade', how: { en: 'Holds separate backup copies on scale-out storage, for restoring at scale.', ar: 'يحتفظ بنسخ احتياطية منفصلة على تخزين قابل للتوسع، للاستعادة على نطاق واسع.' } },
+        { p: 'portworx-backup', how: { en: 'Backs up and restores Kubernetes applications together with their data.', ar: 'ينسخ تطبيقات Kubernetes احتياطياً ويستعيدها مع بياناتها.' } }
+      ],
+      extensions: [
+        { p: 'everpure-resilience', how: { en: 'Orchestrated cyber recovery where VMware and FlashArray prerequisites are met.', ar: 'تعافٍ سيبراني منسّق حيث تتوفر المتطلبات المسبقة لـ VMware وFlashArray.' } }
       ],
       value: [
-        { en: 'A clean copy is always available, whatever the attacker changed', ar: 'تتوفر دائماً نسخة سليمة، مهما غيّر المهاجم' },
-        { en: 'Shorter disruption to crossings after an incident', ar: 'تعطل أقصر لعمليات العبور بعد أي حادث' }
+        { en: 'Recovery copies the agency controls, under its own retention rules', ar: 'نسخ تعافٍ تتحكم بها الجهة وفق قواعد الاحتفاظ الخاصة بها' },
+        { en: 'Restoration rehearsed before an incident, not during one', ar: 'استعادة تُجرَّب قبل وقوع الحادث، لا أثناءه' }
+      ] },
+
+    { id: 'immigration-07', kind: 'proposed', icon: 'sites', products: ['activecluster', 'activedr', 'portworx-dr'],
+      title: { en: 'National Business Continuity & Disaster Recovery', ar: 'استمرارية الأعمال الوطنية والتعافي من الكوارث' },
+      summary: { en: 'Improved service recoverability and reduced disruption after a site failure.', ar: 'قدرة أعلى على استعادة الخدمات وتقليل الانقطاع بعد تعطل أحد المواقع.' },
+      challenge: { en: 'Restore border services after a site failure. Gates, visa services and identity systems depend on one another, so recovery is a planned sequence: replicated data, secondary compute and networks, the applications brought up in order, and checks before travellers are routed back.', ar: 'استعادة خدمات الحدود بعد تعطل أحد المواقع. فالبوابات وخدمات التأشيرات وأنظمة الهوية مترابطة، لذا يكون التعافي تسلسلاً مخططاً: بيانات منسوخة، وحوسبة وشبكات احتياطية، وتشغيل التطبيقات بالترتيب، ثم فحوص قبل إعادة توجيه المسافرين.' },
+      requirements: [
+        { en: 'Paired arrays or remote replication', ar: 'مصفوفات مقترنة أو نسخ متماثل عن بُعد' },
+        { en: 'Secondary compute and networking', ar: 'حوسبة وشبكات احتياطية' },
+        { en: 'An application recovery plan, rehearsed regularly', ar: 'خطة لاستعادة التطبيقات تُجرَّب بانتظام' }
+      ],
+      fit: [
+        { p: 'activecluster', how: { en: 'Synchronous replication between two nearby FlashArray sites, for workloads that need both sites current.', ar: 'نسخ متزامن بين موقعين متقاربين من FlashArray، للأحمال التي تتطلب تحديث الموقعين معاً.' } },
+        { p: 'activedr', how: { en: 'Continuous asynchronous replication to a distant recovery site; recovery points depend on the deployment.', ar: 'نسخ غير متزامن مستمر إلى موقع تعافٍ بعيد، وتعتمد نقاط التعافي على طريقة النشر.' } },
+        { p: 'portworx-dr', how: { en: 'Configured recovery of eligible Kubernetes workloads across clusters, subject to mode and prerequisites.', ar: 'تعافٍ مُهيّأ لأحمال Kubernetes المؤهلة عبر المجموعات، وفق النمط والمتطلبات المسبقة.' } },
+        { p: 'flasharray', add: true, how: { en: 'ActiveCluster and ActiveDR are FlashArray replication features, so both sites need FlashArray arrays sized for the recovered workload.', ar: 'ActiveCluster وActiveDR من ميزات النسخ في FlashArray، لذا يحتاج الموقعان إلى مصفوفات FlashArray مُحجَّمة للأحمال المستعادة.' } }
+      ],
+      value: [
+        { en: 'Improved service recoverability after a site failure', ar: 'قدرة أعلى على استعادة الخدمات بعد تعطل أحد المواقع' },
+        { en: 'Reduced disruption, with recovery steps the agency has rehearsed', ar: 'انقطاع أقل، بخطوات تعافٍ سبق أن جرّبتها الجهة' }
+      ] },
+
+    { id: 'immigration-08', kind: 'proposed', icon: 'doc', products: ['flashblade-e', 'flashblade-s'],
+      title: { en: 'Digital Document & Records Management', ar: 'الإدارة الرقمية للوثائق والسجلات' },
+      summary: { en: 'Scalable retention and responsive access to scanned documents and records.', ar: 'احتفاظ قابل للتوسع ووصول سريع إلى الوثائق الممسوحة والسجلات.' },
+      challenge: { en: 'Retain historical records and scanned documents at scale. Every application and crossing adds scans and photographs that must be kept for years and retrieved quickly when a case is reviewed or appealed.', ar: 'الاحتفاظ بالسجلات التاريخية والوثائق الممسوحة على نطاق واسع. فكل طلب وكل عبور يضيف وثائق ممسوحة وصوراً يجب الاحتفاظ بها لسنوات واسترجاعها بسرعة عند مراجعة أي ملف أو التظلم منه.' },
+      requirements: [
+        { en: 'Capacity-oriented file and object storage', ar: 'تخزين ملفات وكائنات موجّه للسعة' },
+        { en: 'Retention and retrieval policies', ar: 'سياسات للاحتفاظ والاسترجاع' },
+        { en: 'Fast retrieval for case reviews and appeals', ar: 'استرجاع سريع لمراجعة الملفات والتظلمات' }
+      ],
+      fit: [
+        { p: 'flashblade-e', how: { en: 'Stores document and image archives at scale on capacity-oriented flash.', ar: 'يخزّن أرشيف الوثائق والصور على نطاق واسع بفلاش موجّه للسعة.' } },
+        { p: 'flashblade-s', how: { en: 'Serves the active records that case workers open most often.', ar: 'يخدم السجلات النشطة التي يفتحها موظفو الملفات أكثر من غيرها.' } },
+        { p: 'safemode', add: true, how: { en: 'Records held for years are a ransomware target; protected snapshots of the archive add a recovery point alongside independent backups.', ar: 'السجلات المحفوظة لسنوات هدف لبرامج الفدية، وتضيف اللقطات المحمية للأرشيف نقطة استعادة إلى جانب النسخ الاحتياطية المستقلة.' } }
+      ],
+      extensions: [
+        { p: 'data-stream', how: { en: 'Prepare approved unstructured documents for search and AI consumption.', ar: 'تجهيز الوثائق غير المهيكلة المعتمدة للبحث والاستخدام في الذكاء الاصطناعي.' } }
+      ],
+      value: [
+        { en: 'Archives stay online rather than on slow, separate tiers', ar: 'يبقى الأرشيف متاحاً بدلاً من طبقات تخزين بطيئة ومنفصلة' },
+        { en: 'Responsive document access for case workers', ar: 'وصول سريع إلى الوثائق لموظفي الملفات' }
       ] }
   ];
 
-  /* ------------------------------------------------------------------ tab 3: illustrative architecture (one flagship scenario)
-     Coordinates are in a 1000 × 560 box (mirrored in Arabic). Kinds: source, app (organisation or partner),
-     everpure, portworx, protect, human. Steps light edges [from, to]; nothing moves unless a step is played. */
+  /* ------------------------------------------------------------------ tab 3: illustrative architecture (CM immigration-07)
+     Two sites side by side: the primary site (left column, with its protected copies below) and the
+     recovery site (right column). Border services sit top left, the authorised operator top right, so
+     the flows read as a loop: down the primary side, across by replication, up the recovery side, and
+     back to the services only after validation. Coordinates in a 1000 × 560 box, mirrored in Arabic. */
   const ARCHITECTURE = {
-    kind: 'illustrative',
-    title: { en: 'Arrival clearance: the data path behind an automated gate', ar: 'إنجاز إجراءات الوصول: مسار البيانات خلف البوابة الآلية' },
-    scenario: { en: 'A traveller arrives on an international flight and uses an automated gate. Follow the data from the gate to the records, and how it is protected.', ar: 'يصل مسافر على رحلة دولية ويستخدم بوابة آلية. تابع البيانات من البوابة إلى السجلات، وكيف تُحمى.' },
+    kind: 'illustrative', useCase: 'immigration-07',
+    title: { en: 'National Business Continuity & Disaster Recovery', ar: 'استمرارية الأعمال الوطنية والتعافي من الكوارث' },
+    scenario: { en: 'The primary data centre behind gates, visa and identity services becomes unavailable. Follow how protected copies and replication prepare the recovery site, and how an authorised operator validates services before traffic returns.', ar: 'يتعذر الوصول إلى مركز البيانات الرئيسي الذي تعمل عليه البوابات وخدمات التأشيرات والهوية. تابع كيف تُهيّئ النسخ المحمية والنسخ المتماثل موقع التعافي، وكيف يتحقق مشغّل مخوّل من الخدمات قبل إعادة توجيه الحركة.' },
+    zones: [
+      { label: { en: 'Border services', ar: 'خدمات الحدود' }, tone: 'plain', x: 50, y: 12, w: 330, h: 156 },
+      { label: { en: 'Authorised operations', ar: 'العمليات المخوّلة' }, tone: 'human', x: 620, y: 12, w: 330, h: 156 },
+      { label: { en: 'Primary site', ar: 'الموقع الرئيسي' }, tone: 'site', x: 50, y: 192, w: 330, h: 150 },
+      { label: { en: 'Protected copies', ar: 'النسخ المحمية' }, tone: 'protect', x: 50, y: 366, w: 330, h: 166 },
+      { label: { en: 'Recovery site', ar: 'موقع التعافي' }, tone: 'site', x: 620, y: 192, w: 330, h: 340 }
+    ],
     nodes: [
-      { id: 'gate', kind: 'source', x: 150, y: 70, icon: 'gate', name: { en: 'Automated gate', ar: 'البوابة الآلية' },
-        role: { en: 'Reads the passport chip and captures the traveller’s face image.', ar: 'تقرأ شريحة جواز السفر وتلتقط صورة وجه المسافر.' },
-        holds: { en: 'Live capture, passport chip data', ar: 'الالتقاط المباشر وبيانات شريحة الجواز' } },
-      { id: 'api', kind: 'source', x: 500, y: 70, icon: 'plane', name: { en: 'Advance passenger data', ar: 'بيانات المسافرين المسبقة' },
-        role: { en: 'Passenger information sent by airlines before departure.', ar: 'معلومات المسافرين التي ترسلها شركات الطيران قبل المغادرة.' },
-        holds: { en: 'Passenger and flight details', ar: 'بيانات المسافرين والرحلات' } },
-      { id: 'apply', kind: 'source', x: 850, y: 70, icon: 'passport', name: { en: 'Online applications', ar: 'الطلبات الإلكترونية' },
-        role: { en: 'Visa, residency and permit applications submitted online.', ar: 'طلبات التأشيرات والإقامة والتصاريح المقدمة إلكترونياً.' },
-        holds: { en: 'Forms, documents, photographs', ar: 'النماذج والوثائق والصور' } },
-      { id: 'identity', kind: 'app', x: 150, y: 215, icon: 'face', name: { en: 'Identity verification', ar: 'التحقق من الهوية' },
-        role: { en: 'The agency’s matching application compares the live capture with enrolled records and applies the clearance rules.', ar: 'يقارن تطبيق المطابقة لدى الجهة الالتقاط المباشر بالسجلات المسجلة ويطبق قواعد العبور.' },
-        holds: { en: 'Reads biometric records, writes crossing records', ar: 'يقرأ سجلات القياسات الحيوية ويكتب سجلات العبور' } },
-      { id: 'risk', kind: 'app', x: 500, y: 215, icon: 'radar', name: { en: 'Risk assessment', ar: 'تقييم المخاطر' },
-        role: { en: 'The agency’s analytics assess passenger data before arrival.', ar: 'تقيّم تحليلات الجهة بيانات المسافرين قبل الوصول.' },
-        holds: { en: 'Reads analytics data, writes risk results', ar: 'تقرأ بيانات التحليل وتكتب نتائج تقييم المخاطر' } },
-      { id: 'visa', kind: 'app', x: 850, y: 215, icon: 'cube', name: { en: 'Visa and permit services', ar: 'خدمات التأشيرات والتصاريح' },
-        role: { en: 'Cloud-native services running on Kubernetes.', ar: 'خدمات سحابية أصلية تعمل على Kubernetes.' },
-        holds: { en: 'Application and case data', ar: 'بيانات الطلبات والملفات' } },
-      { id: 'officer', kind: 'human', x: 325, y: 140, icon: 'user', name: { en: 'Border officer', ar: 'ضابط الحدود' },
-        role: { en: 'Reviews every referral and makes the decision.', ar: 'يراجع كل إحالة ويتخذ القرار.' },
-        holds: { en: 'Sees the case the applications present', ar: 'يطّلع على الحالة كما تعرضها التطبيقات' } },
-      { id: 'fa', kind: 'everpure', x: 150, y: 365, icon: 'stack', name: { en: 'FlashArray//X', ar: 'FlashArray//X' }, products: ['flasharray-x'],
-        sub: { en: 'Identity and border records', ar: 'سجلات الهوية والحدود' },
-        role: { en: 'Low-latency block storage for the identity databases and the entry/exit record, replicated synchronously to a second site.', ar: 'تخزين كتل منخفض زمن الاستجابة لقواعد بيانات الهوية وسجل الدخول والخروج، مع نسخ متماثل متزامن إلى موقع ثانٍ.' },
-        holds: { en: 'Biometric records, travel history, crossing records', ar: 'سجلات القياسات الحيوية وتاريخ السفر وسجلات العبور' } },
-      { id: 'fb', kind: 'everpure', x: 500, y: 365, icon: 'layers', name: { en: 'FlashBlade//S', ar: 'FlashBlade//S' }, products: ['flashblade-s'],
-        sub: { en: 'Analytics and AI data', ar: 'بيانات التحليل والذكاء الاصطناعي' },
-        role: { en: 'Unified file and object storage for analytics, document images and AI training data.', ar: 'تخزين موحد للملفات والكائنات للتحليلات وصور الوثائق وبيانات تدريب الذكاء الاصطناعي.' },
-        holds: { en: 'Passenger analytics, images, training data, backups', ar: 'تحليلات المسافرين والصور وبيانات التدريب والنسخ الاحتياطية' } },
-      { id: 'px', kind: 'portworx', x: 850, y: 365, icon: 'cube', name: { en: 'Portworx', ar: 'Portworx' }, products: ['portworx'],
-        sub: { en: 'Kubernetes data services', ar: 'خدمات بيانات Kubernetes' },
-        role: { en: 'Persistent volumes, backup and disaster recovery for the services on Kubernetes.', ar: 'وحدات تخزين دائمة ونسخ احتياطي وتعافٍ من الكوارث للخدمات العاملة على Kubernetes.' },
-        holds: { en: 'Container volumes and their backups', ar: 'وحدات تخزين الحاويات ونسخها الاحتياطية' } },
-      { id: 'safemode', kind: 'protect', x: 500, y: 490, icon: 'shield', name: { en: 'SafeMode snapshots', ar: 'لقطات SafeMode' }, products: ['safemode'],
-        role: { en: 'Immutable recovery points that cannot be erased, altered or encrypted.', ar: 'نقاط استعادة غير قابلة للتغيير لا يمكن محوها أو تعديلها أو تشفيرها.' },
-        holds: { en: 'Point-in-time copies of every protected data set', ar: 'نسخ لحظية من كل مجموعة بيانات محمية' } },
-      { id: 'dr', kind: 'protect', x: 150, y: 490, icon: 'sites', name: { en: 'Second site', ar: 'الموقع الثاني' }, products: ['flasharray-x', 'fusion'],
-        role: { en: 'A synchronous replica, so no crossing record is lost if the first site fails.', ar: 'نسخة متماثلة متزامنة، فلا يُفقد أي سجل عبور إذا تعطل الموقع الأول.' },
-        holds: { en: 'Replica of the border records', ar: 'نسخة متماثلة من سجلات الحدود' } }
+      { id: 'apps', kind: 'app', icon: 'gate', x: 215, y: 100,
+        name: { en: 'Border applications', ar: 'تطبيقات الحدود' }, sub: { en: 'Gates, visa, identity', ar: 'البوابات والتأشيرات والهوية' },
+        role: { en: 'Smart gates, visa and identity services: the agency’s own applications, which read and write the border data.', ar: 'البوابات الذكية وخدمات التأشيرات والهوية: تطبيقات الجهة نفسها، التي تقرأ بيانات الحدود وتكتبها.' },
+        holds: { en: 'Crossing transactions, applications, identity lookups', ar: 'معاملات العبور والطلبات واستعلامات الهوية' } },
+      { id: 'primary', kind: 'everpure', icon: 'stack', x: 215, y: 275, products: ['flasharray'],
+        name: { en: 'Primary site', ar: 'الموقع الرئيسي' }, sub: { en: 'Compute and FlashArray', ar: 'الحوسبة وFlashArray' },
+        role: { en: 'The agency’s application compute with FlashArray storage, serving the border applications in normal operations.', ar: 'حوسبة التطبيقات لدى الجهة مع تخزين FlashArray، تخدم تطبيقات الحدود في الأحوال الاعتيادية.' },
+        holds: { en: 'Production databases and service data', ar: 'قواعد البيانات التشغيلية وبيانات الخدمات' } },
+      { id: 'protect', kind: 'protect', icon: 'shield', x: 215, y: 450, products: ['safemode'],
+        name: { en: 'Protected copies', ar: 'النسخ المحمية' }, sub: { en: 'SafeMode and backup', ar: 'SafeMode والنسخ الاحتياطي' },
+        role: { en: 'SafeMode snapshots on the array, plus a separate backup, taken on a schedule the agency sets.', ar: 'لقطات SafeMode على المصفوفة، إضافة إلى نسخ احتياطي منفصل، وفق جدول تحدده الجهة.' },
+        holds: { en: 'Point-in-time recovery copies', ar: 'نسخ تعافٍ لحظية' } },
+      { id: 'dr', kind: 'everpure', icon: 'sites', x: 785, y: 450, products: ['flasharray', 'activecluster', 'activedr'],
+        name: { en: 'Recovery site', ar: 'موقع التعافي' }, sub: { en: 'Secondary storage and compute', ar: 'تخزين وحوسبة احتياطيان' },
+        role: { en: 'Secondary FlashArray storage receiving the configured replication (ActiveCluster or ActiveDR, chosen per workload), with secondary compute provided by the agency.', ar: 'تخزين FlashArray احتياطي يستقبل النسخ المتماثل المُهيّأ (ActiveCluster أو ActiveDR بحسب كل حمل)، مع حوسبة احتياطية توفرها الجهة.' },
+        holds: { en: 'Replicas of the production data', ar: 'نسخ متماثلة من بيانات الإنتاج' } },
+      { id: 'px', kind: 'portworx', icon: 'cube', x: 785, y: 275, products: ['portworx-dr'],
+        name: { en: 'Recovery orchestration', ar: 'تنسيق التعافي' }, sub: { en: 'Portworx DR and runbooks', ar: 'Portworx DR وأدلة التشغيل' },
+        role: { en: 'Portworx Disaster Recovery for eligible Kubernetes workloads; separate tools and runbooks bring up the other applications.', ar: 'Portworx Disaster Recovery لأحمال Kubernetes المؤهلة، بينما تُشغَّل التطبيقات الأخرى بأدوات وأدلة تشغيل منفصلة.' },
+        holds: { en: 'Recovered volumes and application state', ar: 'وحدات التخزين المستعادة وحالة التطبيقات' } },
+      { id: 'validate', kind: 'human', icon: 'user', x: 785, y: 100,
+        name: { en: 'Service validation', ar: 'التحقق من الخدمات' }, sub: { en: 'Authorised operator', ar: 'مشغّل مخوّل' },
+        role: { en: 'An authorised operator confirms application consistency, data readiness, network access and service health, then decides when traffic returns.', ar: 'يتأكد مشغّل مخوّل من اتساق التطبيقات وجاهزية البيانات والوصول الشبكي وسلامة الخدمات، ثم يقرر موعد إعادة الحركة.' },
+        holds: { en: 'Validation checklist and results', ar: 'قائمة التحقق ونتائجها' } }
+    ],
+    edges: [
+      { id: 'e1', from: 'apps', to: 'primary', label: { en: 'Transactional data', ar: 'بيانات المعاملات' } },
+      { id: 'e2', from: 'primary', to: 'protect', label: { en: 'Scheduled protection', ar: 'حماية مجدولة' } },
+      { id: 'e3', from: 'primary', to: 'dr', label: { en: 'Configured replication', ar: 'نسخ متماثل مُهيّأ' } },
+      { id: 'e4', from: 'dr', to: 'px', label: { en: 'Recovery resources', ar: 'موارد التعافي' } },
+      { id: 'e5', from: 'px', to: 'validate', label: { en: 'Restored services', ar: 'الخدمات المستعادة' } },
+      { id: 'e6', from: 'validate', to: 'apps', label: { en: 'Controlled traffic restoration', ar: 'إعادة الحركة بشكل مضبوط' } }
     ],
     steps: [
-      { edges: [['gate', 'identity']], text: { en: 'The traveller scans the passport and looks at the camera. The gate sends the face image and chip data to the agency’s identity application.', ar: 'يمسح المسافر جوازه وينظر إلى الكاميرا. ترسل البوابة صورة الوجه وبيانات الشريحة إلى تطبيق الهوية لدى الجهة.' } },
-      { edges: [['identity', 'fa'], ['fa', 'identity']], text: { en: 'The application reads the enrolled biometric record and travel history from FlashArray//X. This read happens while the traveller waits, so it has to be fast at any hour.', ar: 'يقرأ التطبيق سجل القياسات الحيوية وتاريخ السفر من FlashArray//X. تتم هذه القراءة والمسافر ينتظر، لذا يجب أن تكون سريعة في أي ساعة.' } },
-      { edges: [['api', 'risk'], ['risk', 'fb']], text: { en: 'Before the flight landed, the airline’s passenger data reached the risk application, which analysed it with data held on FlashBlade//S.', ar: 'قبل هبوط الرحلة، وصلت بيانات المسافرين من شركة الطيران إلى تطبيق تقييم المخاطر، الذي حللها مع البيانات المحفوظة على FlashBlade//S.' } },
-      { edges: [['risk', 'identity'], ['identity', 'gate']], text: { en: 'The agency’s rules combine the identity match and the risk result. A clear result opens the gate.', ar: 'تجمع قواعد الجهة بين نتيجة مطابقة الهوية ونتيجة تقييم المخاطر. وعند سلامة النتيجة تُفتح البوابة.' } },
-      { edges: [['identity', 'officer']], text: { en: 'Any exception goes to a border officer, who decides. The applications and storage support the decision; they do not make it.', ar: 'تُحال أي حالة استثنائية إلى ضابط الحدود الذي يتخذ القرار. تدعم التطبيقات والتخزين القرار ولا تتخذه.' } },
-      { edges: [['identity', 'fa'], ['fa', 'dr']], text: { en: 'The crossing is written to the entry/exit record and replicated synchronously to the second site, so no record is lost if a site fails.', ar: 'يُكتب العبور في سجل الدخول والخروج ويُنسخ بشكل متزامن إلى الموقع الثاني، فلا يُفقد أي سجل إذا تعطل أحد المواقع.' } },
-      { edges: [['apply', 'visa'], ['visa', 'px']], text: { en: 'Visa and permit services run on Kubernetes. Portworx gives them persistent volumes and moves their data with them between clusters.', ar: 'تعمل خدمات التأشيرات والتصاريح على Kubernetes. ويوفر لها Portworx وحدات تخزين دائمة وينقل بياناتها معها بين المجموعات.' } },
-      { edges: [['fa', 'safemode'], ['fb', 'safemode'], ['px', 'fb']], text: { en: 'SafeMode keeps immutable snapshots, and Portworx backs up the containerized services to object storage. After an attack, systems are restored from copies the attacker could not change.', ar: 'يحتفظ SafeMode بلقطات غير قابلة للتغيير، وينسخ Portworx الخدمات المعبأة في حاويات احتياطياً إلى تخزين الكائنات. وبعد أي هجوم، تُستعاد الأنظمة من نسخ لم يتمكن المهاجم من تغييرها.' } }
-    ]
+      { title: { en: 'Normal operations', ar: 'التشغيل الاعتيادي' },
+        text: { en: 'Border applications use the primary infrastructure: gates, visa and identity services write their transactions to FlashArray at the primary site.', ar: 'تعمل تطبيقات الحدود على البنية الرئيسية: إذ تكتب البوابات وخدمات التأشيرات والهوية معاملاتها على FlashArray في الموقع الرئيسي.' },
+        nodes: ['apps', 'primary'], edges: ['e1'] },
+      { title: { en: 'Protection and replication', ar: 'الحماية والنسخ المتماثل' },
+        text: { en: 'Configured snapshots and replication maintain recovery readiness: SafeMode snapshots and a separate backup on a schedule, and replication to the recovery site in the mode chosen for each workload.', ar: 'تحافظ اللقطات والنسخ المتماثل المُهيّأة على الجاهزية للتعافي: لقطات SafeMode ونسخ احتياطي منفصل وفق جدول، ونسخ متماثل إلى موقع التعافي بالنمط المختار لكل حمل.' },
+        nodes: ['primary', 'protect', 'dr'], edges: ['e2', 'e3'] },
+      { title: { en: 'Primary site unavailable', ar: 'تعذّر الوصول إلى الموقع الرئيسي' },
+        text: { en: 'The site is marked unavailable, and incident response activates the approved recovery plan. Nothing moves automatically; the plan decides the order.', ar: 'يُعلَن تعذّر الوصول إلى الموقع، ويُفعّل فريق الاستجابة للحوادث خطة التعافي المعتمدة. لا شيء ينتقل تلقائياً، والخطة هي التي تحدد الترتيب.' },
+        nodes: ['primary', 'dr'], edges: [] },
+      { title: { en: 'Recover at secondary site', ar: 'التعافي في الموقع الثانوي' },
+        text: { en: 'Bring up storage and eligible Kubernetes workloads using the selected recovery workflow; other applications follow their own runbooks.', ar: 'تشغيل التخزين وأحمال Kubernetes المؤهلة عبر مسار التعافي المختار، بينما تتبع التطبيقات الأخرى أدلة التشغيل الخاصة بها.' },
+        nodes: ['dr', 'px'], edges: ['e4'] },
+      { title: { en: 'Validate and resume', ar: 'التحقق والاستئناف' },
+        text: { en: 'An authorised operator checks application consistency, network access and service health before redirecting traffic to the border applications.', ar: 'يتحقق مشغّل مخوّل من اتساق التطبيقات والوصول الشبكي وسلامة الخدمات قبل إعادة توجيه الحركة إلى تطبيقات الحدود.' },
+        nodes: ['px', 'validate', 'apps'], edges: ['e5', 'e6'] }
+    ],
+    limitations: { en: 'The replication mode is chosen for each workload and deployment. Application failover is not automatic, and recovery points and times depend on the design. Recovery also needs secondary compute, networking, application orchestration and validation, which this diagram does not show in detail.', ar: 'يُختار نمط النسخ المتماثل لكل حمل ولكل عملية نشر. ولا يتم تحويل التطبيقات تلقائياً، وتعتمد نقاط التعافي وأزمنته على التصميم. كما يتطلب التعافي حوسبة وشبكات احتياطية وتنسيقاً للتطبيقات وتحققاً منها، وهي أمور لا يعرضها هذا المخطط بالتفصيل.' }
   };
 
-  /* ------------------------------------------------------------------ tab 4: documented customer implementations (adjacent public sector) */
+  /* ------------------------------------------------------------------ tab 4: documented customer implementations (all adjacent public sector) */
   const STORIES = [
-    { id: 'sg-ministry', kind: 'documented', portworx: true, region: { en: 'Singapore', ar: 'سنغافورة' },
+    { id: 'sg-ministry', kind: 'documented', scope: 'adjacent', date: null, portworx: true, region: { en: 'Singapore', ar: 'سنغافورة' },
       customer: { en: 'A Singapore government ministry, with technology services partner NCS', ar: 'وزارة حكومية في سنغافورة، مع شريك الخدمات التقنية NCS' },
       title: { en: 'An AI-ready public-sector data platform, with containers on Portworx', ar: 'منصة بيانات حكومية جاهزة للذكاء الاصطناعي، مع حاويات على Portworx' },
-      products: ['flasharray-x', 'flashblade-s', 'portworx', 'safemode'],
-      productsNote: { en: 'Listed on the story as FlashArray//X, FlashBlade and Portworx, with SafeMode snapshots.', ar: 'مدرجة في القصة: FlashArray//X وFlashBlade وPortworx، مع لقطات SafeMode.' },
-      challenge: { en: 'Legacy storage could not support the ministry’s AI and cloud strategy: limited performance, a large footprint, complex management, high power use, no simple way to run containerized applications and weak ransomware protection.', ar: 'لم يكن التخزين القديم قادراً على دعم استراتيجية الوزارة للذكاء الاصطناعي والسحابة: أداء محدود ومساحة كبيرة وإدارة معقدة واستهلاك مرتفع للطاقة، ولا طريقة بسيطة لتشغيل التطبيقات في الحاويات، وحماية ضعيفة من برامج الفدية.' },
-      solution: { en: 'Virtual machines, production workloads and containerized environments run on FlashArray, with FlashBlade alongside. Portworx handles storage for the containerized applications, and SafeMode keeps immutable snapshots for fast restores.', ar: 'تعمل الأجهزة الافتراضية وأحمال الإنتاج وبيئات الحاويات على FlashArray، إلى جانب FlashBlade. ويتولى Portworx تخزين التطبيقات المعبأة في حاويات، ويحتفظ SafeMode بلقطات غير قابلة للتغيير للاستعادة السريعة.' },
+      products: ['flasharray-x', 'flashblade', 'portworx', 'safemode'],
+      productsNote: { en: 'Listed on the story as FlashArray//X, FlashBlade and Portworx; the story also describes SafeMode snapshots.', ar: 'مدرجة في القصة: FlashArray//X وFlashBlade وPortworx، وتصف القصة أيضاً لقطات SafeMode.' },
+      challenge: { en: 'Legacy storage could not support the ministry’s AI and cloud strategy: limited performance, a large footprint, complex management, high power use, no simple way to run containerised applications and weak ransomware protection.', ar: 'لم يكن التخزين القديم قادراً على دعم استراتيجية الوزارة للذكاء الاصطناعي والسحابة: أداء محدود ومساحة كبيرة وإدارة معقدة واستهلاك مرتفع للطاقة، ولا طريقة بسيطة لتشغيل التطبيقات في الحاويات، وحماية ضعيفة من برامج الفدية.' },
+      solution: { en: 'Virtual machines, production workloads and containerised environments run on all-flash storage, with FlashArray and FlashBlade. Portworx handles storage for the containerised applications, and SafeMode keeps immutable snapshots for restores.', ar: 'تعمل الأجهزة الافتراضية وأحمال الإنتاج وبيئات الحاويات على تخزين بالفلاش بالكامل، مع FlashArray وFlashBlade. ويتولى Portworx تخزين التطبيقات المعبأة في حاويات، ويحتفظ SafeMode بلقطات غير قابلة للتغيير للاستعادة.' },
       results: [
-        { en: '94% saving in physical storage space: four racks of legacy storage reduced to less than a quarter of a rack', ar: 'توفير 94% في المساحة الفعلية للتخزين: تقلّصت أربع خزائن من التخزين القديم إلى أقل من ربع خزانة', src: 'ep-sg-ministry' },
-        { en: 'Data reduction of up to 7:1', ar: 'تقليل البيانات بنسبة تصل إلى 7:1', src: 'ep-sg-ministry' },
-        { en: '93% faster application development, with more IT time available', ar: 'تطوير التطبيقات أسرع بنسبة 93%، مع توفر مزيد من وقت فريق تقنية المعلومات', src: 'ep-sg-ministry' },
-        { en: 'Training for new staff reduced from seven days to two hours', ar: 'تقلّص تدريب الموظفين الجدد من سبعة أيام إلى ساعتين', src: 'ep-sg-ministry' }
+        { en: '94% saving in physical storage space: four racks of legacy storage reduced to less than a fourth of a rack', ar: 'توفير 94% في المساحة الفعلية للتخزين: تقلّصت أربع خزائن من التخزين القديم إلى أقل من ربع خزانة', src: 'ep-sg-ministry' },
+        { en: '7:1 reduction in data, freeing capacity for new projects', ar: 'تقليل البيانات بنسبة 7:1، ما أتاح سعة لمشاريع جديدة', src: 'ep-sg-ministry' },
+        { en: '93% faster app development with more available IT resources', ar: 'تطوير التطبيقات أسرع بنسبة 93% مع توفر مزيد من موارد تقنية المعلومات', src: 'ep-sg-ministry' },
+        { en: 'The typical seven-day training for new staff now takes just two hours', ar: 'التدريب المعتاد للموظفين الجدد الذي كان يستغرق سبعة أيام بات يستغرق ساعتين فقط', src: 'ep-sg-ministry' }
       ],
-      relevance: { en: 'A government organisation running mission systems, containers on Kubernetes and AI on one platform: the pattern of the visa services and AI data in this industry.', ar: 'جهة حكومية تشغّل أنظمة أساسية وحاويات على Kubernetes وذكاء اصطناعي على منصة واحدة، وهو نمط خدمات التأشيرات وبيانات الذكاء الاصطناعي في هذا القطاع.' },
+      relevance: { en: 'Adjacent reference, not an immigration deployment: a government ministry running mission systems, containers on Kubernetes and AI on one platform, the pattern of the digital services and sovereign AI use cases here.', ar: 'مرجع من مجال قريب، وليس تطبيقاً لدى جهة هجرة: وزارة حكومية تشغّل أنظمة أساسية وحاويات على Kubernetes وذكاء اصطناعي على منصة واحدة، وهو نمط حالتي الخدمات الرقمية والذكاء الاصطناعي السيادي هنا.' },
       src: ['ep-sg-ministry'] },
 
-    { id: 'justice-dept', kind: 'documented', region: { en: 'North America', ar: 'أمريكا الشمالية' },
+    { id: 'justice-dept', kind: 'documented', scope: 'adjacent', date: null, region: { en: 'North America', ar: 'أمريكا الشمالية' },
       customer: { en: 'A government justice department (unnamed in the story)', ar: 'وزارة عدل حكومية (لم يُذكر اسمها في القصة)' },
       title: { en: 'Fighting crime with a modern IT backbone', ar: 'مكافحة الجريمة ببنية تقنية حديثة' },
-      products: ['flasharray-c', 'flasharray-x', 'flashblade-s', 'evergreen-one', 'pure1'],
+      products: ['flasharray-c', 'flasharray-x', 'flashblade', 'evergreen-one', 'pure1'],
       productsNote: { en: 'Listed in the case study as FlashArray//C, FlashArray//X, FlashBlade, Evergreen//One and Pure1.', ar: 'مدرجة في دراسة الحالة: FlashArray//C وFlashArray//X وFlashBlade وEvergreen//One وPure1.' },
-      challenge: { en: 'Aging spinning disk storage and growing, unpredictable workloads slowed investigations and prosecutions. Biometric background-check queries had to complete within a fixed time, and upgrades were expensive, lengthy and disruptive.', ar: 'أدى التخزين القديم بالأقراص الدوارة والأحمال المتزايدة وغير المتوقعة إلى إبطاء التحقيقات والملاحقات القضائية. وكان يجب إنجاز استعلامات التحقق من الخلفية بالقياسات الحيوية خلال وقت محدد، وكانت الترقيات مكلفة وطويلة ومُربكة.' },
-      solution: { en: 'Investigative workloads run on FlashArray//X; FlashArray//C holds long-term justice data, video analytics and file shares. Storage is consumed through both owned arrays and an Evergreen//One subscription.', ar: 'تعمل أحمال التحقيق على FlashArray//X؛ ويحتفظ FlashArray//C ببيانات العدالة طويلة الأمد وتحليلات الفيديو ومشاركات الملفات. ويُستهلك التخزين عبر مصفوفات مملوكة واشتراك Evergreen//One معاً.' },
+      challenge: { en: 'Aging spinning disk storage and growing, unpredictable workloads slowed investigations and prosecutions. Background checks, including biometric queries, had to complete within a fixed time, and upgrades were expensive, lengthy and disruptive.', ar: 'أدى التخزين القديم بالأقراص الدوارة والأحمال المتزايدة وغير المتوقعة إلى إبطاء التحقيقات والملاحقات القضائية. وكان يجب إنجاز عمليات التحقق من الخلفية، بما فيها الاستعلامات بالقياسات الحيوية، خلال وقت محدد، وكانت الترقيات مكلفة وطويلة ومُربكة.' },
+      solution: { en: 'Investigative workloads run on FlashArray//X; FlashArray//C holds long-term justice data and file shares, and FlashBlade provides backup and recovery. Storage is consumed through owned arrays and an Evergreen//One subscription.', ar: 'تعمل أحمال التحقيق على FlashArray//X؛ ويحتفظ FlashArray//C ببيانات العدالة طويلة الأمد ومشاركات الملفات، ويوفر FlashBlade النسخ الاحتياطي والاستعادة. ويُستهلك التخزين عبر مصفوفات مملوكة واشتراك Evergreen//One.' },
       results: [
-        { en: '15% improvement in storage management productivity across more than 200 sites', ar: 'تحسن بنسبة 15% في إنتاجية إدارة التخزين عبر أكثر من 200 موقع', src: 'ep-fighting-crime' },
-        { en: 'Sub-millisecond response times, and data restored in minutes', ar: 'زمن استجابة أقل من جزء من الألف من الثانية، واستعادة البيانات في دقائق', src: 'ep-fighting-crime' },
-        { en: 'Purchasing times cut by months with subscription storage', ar: 'تقليص مدد الشراء بأشهر بفضل التخزين بالاشتراك', src: 'ep-fighting-crime' }
+        { en: '15% improvement in storage management productivity across 200+ sites', ar: 'تحسن بنسبة 15% في إنتاجية إدارة التخزين عبر أكثر من 200 موقع', src: 'ep-fighting-crime' },
+        { en: 'Achieves sub-millisecond response times and restores data in minutes', ar: 'زمن استجابة أقل من جزء من الألف من الثانية، واستعادة البيانات في دقائق', src: 'ep-fighting-crime' },
+        { en: 'Cuts purchasing times by months and gains scalability with subscription storage', ar: 'تقليص مدد الشراء بأشهر واكتساب قابلية التوسع بفضل التخزين بالاشتراك', src: 'ep-fighting-crime' }
       ],
-      relevance: { en: 'Time-bound biometric queries, surveillance video and investigation data at a national security organisation: close to the identity, surveillance and records use cases here.', ar: 'استعلامات بالقياسات الحيوية محددة بوقت، وفيديو مراقبة وبيانات تحقيق لدى جهة أمن وطني، وهي قريبة من حالات الهوية والمراقبة والسجلات هنا.' },
+      relevance: { en: 'Adjacent reference, not an immigration deployment: time-bound biometric queries and long-retained records at a national justice organisation, close to the biometric and records use cases here.', ar: 'مرجع من مجال قريب، وليس تطبيقاً لدى جهة هجرة: استعلامات بالقياسات الحيوية محددة بوقت وسجلات محفوظة لفترات طويلة لدى جهة عدلية وطنية، وهي قريبة من حالتي القياسات الحيوية والسجلات هنا.' },
       src: ['ep-fighting-crime', 'ep-fighting-crime-pdf'] },
 
-    { id: 'citizen-services', kind: 'documented', region: { en: 'North America', ar: 'أمريكا الشمالية' },
+    { id: 'citizen-services', kind: 'documented', scope: 'adjacent', date: null, region: { en: 'North America', ar: 'أمريكا الشمالية' },
       customer: { en: 'A government citizen-services agency (unnamed in the story)', ar: 'جهة حكومية لخدمات المواطنين (لم يُذكر اسمها في القصة)' },
-      title: { en: 'Modernizing citizen services for a digital society', ar: 'تحديث خدمات المواطنين لمجتمع رقمي' },
-      products: ['flasharray-x', 'flashblade-s', 'evergreen-forever', 'evergreen-one'],
-      productsNote: { en: 'Listed in the case study as FlashArray//X, FlashBlade, Evergreen//Forever and Evergreen//One.', ar: 'مدرجة في دراسة الحالة: FlashArray//X وFlashBlade وEvergreen//Forever وEvergreen//One.' },
-      challenge: { en: 'A tangle of legacy systems had become unsustainable and expensive. After its website was down for three days, leaving citizens unable to use its services, the agency began a multi-year modernization.', ar: 'أصبحت مجموعة متشابكة من الأنظمة القديمة غير مستدامة ومكلفة. وبعد توقف موقعها الإلكتروني ثلاثة أيام وتعذّر وصول المواطنين إلى خدماتها، بدأت الجهة برنامج تحديث متعدد السنوات.' },
+      title: { en: 'Modernising citizen services for a digital society', ar: 'تحديث خدمات المواطنين لمجتمع رقمي' },
+      products: ['flasharray-x', 'flashblade', 'evergreen-forever', 'evergreen-one'],
+      productsNote: { en: 'Named in the case study as FlashArray//X, FlashBlade, Evergreen//Forever and Evergreen//One.', ar: 'مذكورة في دراسة الحالة: FlashArray//X وFlashBlade وEvergreen//Forever وEvergreen//One.' },
+      challenge: { en: 'A tangle of legacy systems had become unsustainable and expensive. After its website was down for three days, leaving citizens unable to use its services, the agency began a multi-year modernisation.', ar: 'أصبحت مجموعة متشابكة من الأنظمة القديمة غير مستدامة ومكلفة. وبعد توقف موقعها الإلكتروني ثلاثة أيام وتعذّر وصول المواطنين إلى خدماتها، بدأت الجهة برنامج تحديث متعدد السنوات.' },
       solution: { en: 'FlashArray//X is the unified file and block platform for petabytes of citizens’ personal data and hundreds of consolidated applications; FlashBlade serves the analytics and AI pipelines.', ar: 'يمثل FlashArray//X المنصة الموحدة للملفات والكتل لبيتابايتات من البيانات الشخصية للمواطنين ومئات التطبيقات المدمجة؛ ويخدم FlashBlade مسارات التحليل والذكاء الاصطناعي.' },
       results: [
         { en: 'Reduced total cost of ownership and data center footprint', ar: 'خفض التكلفة الإجمالية للملكية ومساحة مركز البيانات', src: 'ep-citizen-services' },
-        { en: 'Simplified management of petabytes of data', ar: 'تبسيط إدارة بيتابايتات من البيانات', src: 'ep-citizen-services' },
-        { en: 'Stronger security for personal citizen data with advanced analytics', ar: 'تعزيز أمن البيانات الشخصية للمواطنين بالتحليلات المتقدمة', src: 'ep-citizen-services' }
+        { en: 'Simplified the way it manages petabytes of data', ar: 'تبسيط طريقة إدارة بيتابايتات من البيانات', src: 'ep-citizen-services' },
+        { en: 'Strengthens security for personal citizen data with advanced analytics', ar: 'تعزيز أمن البيانات الشخصية للمواطنين بالتحليلات المتقدمة', src: 'ep-citizen-services' }
       ],
-      relevance: { en: 'Large volumes of sensitive personal data behind always-on public services, the profile of identity and visa data.', ar: 'كميات كبيرة من البيانات الشخصية الحساسة خلف خدمات عامة تعمل دون توقف، وهو ملف بيانات الهوية والتأشيرات.' },
+      relevance: { en: 'Adjacent reference, not an immigration deployment: large volumes of sensitive personal data behind public digital services, the profile of identity, visa and residency data.', ar: 'مرجع من مجال قريب، وليس تطبيقاً لدى جهة هجرة: كميات كبيرة من البيانات الشخصية الحساسة خلف خدمات عامة رقمية، وهو ملف بيانات الهوية والتأشيرات والإقامة.' },
       src: ['ep-citizen-services', 'ep-citizen-services-pdf'] }
   ];
 
@@ -403,24 +449,35 @@
     { h: 'near', kind: 'indicative', title: { en: 'Verification before travel', ar: 'التحقق قبل السفر' },
       text: { en: 'Digital Travel Credentials let travellers share passport data before they fly, so checks start early.', ar: 'تتيح بيانات اعتماد السفر الرقمية للمسافرين مشاركة بيانات الجواز قبل السفر، فيبدأ التحقق مبكراً.' },
       data: { en: 'More identity data processed before arrival, and more of it shared with partners.', ar: 'مزيد من بيانات الهوية تُعالج قبل الوصول، ويُشارك جزء أكبر منها مع الشركاء.' }, src: ['icao-dtc-2025', 'ec-dtc-2024'] },
-    { h: 'mid', kind: 'indicative', title: { en: 'Seamless corridors at scale', ar: 'ممرات سلسة على نطاق واسع' },
+    { h: 'near', kind: 'indicative', title: { en: 'Rehearsed recovery', ar: 'تعافٍ مُجرَّب' },
+      text: { en: 'Recovery plans for border systems are tested regularly, not only written.', ar: 'تُختبر خطط تعافي أنظمة الحدود بانتظام، ولا تبقى حبراً على ورق.' },
+      data: { en: 'Protected copies and replicas that are restored and checked on a schedule.', ar: 'نسخ محمية ونسخ متماثلة تُستعاد وتُفحص وفق جدول منتظم.' } },
+    { h: 'mid', kind: 'indicative', title: { en: 'Contactless corridors at scale', ar: 'ممرات دون تلامس على نطاق واسع' },
       text: { en: 'More travellers cross without stopping, with officers focused on exceptions.', ar: 'يعبر مزيد من المسافرين دون توقف، مع تركيز الضباط على الحالات الاستثنائية.' },
-      data: { en: 'Identity data that answers at walking pace, at any hour, from any terminal.', ar: 'بيانات هوية تستجيب بسرعة خطوات المسافر، في أي ساعة ومن أي مبنى.' } },
-    { h: 'mid', kind: 'indicative', title: { en: 'AI-assisted risk assessment, under human control', ar: 'تقييم المخاطر بمساعدة الذكاء الاصطناعي، تحت إشراف بشري' },
-      text: { en: 'Agencies use more AI to prioritise cases, with officers making the decisions.', ar: 'تستخدم الجهات الذكاء الاصطناعي بشكل أكبر لترتيب أولويات الحالات، مع بقاء القرار للضباط.' },
+      data: { en: 'Identity data that responds at walking pace, at any hour, from any terminal.', ar: 'بيانات هوية تستجيب بسرعة خطوات المسافر، في أي ساعة ومن أي مبنى.' } },
+    { h: 'mid', kind: 'indicative', title: { en: 'AI under local governance', ar: 'ذكاء اصطناعي تحت حوكمة محلية' },
+      text: { en: 'Agencies use more AI for forecasting, planning and document checks, with authorised officers making the decisions.', ar: 'تستخدم الجهات الذكاء الاصطناعي بشكل أكبر في الاستشراف والتخطيط وفحص الوثائق، مع بقاء القرار للضباط المخوّلين.' },
       data: { en: 'AI-ready data pipelines that stay on national infrastructure.', ar: 'مسارات بيانات جاهزة للذكاء الاصطناعي تبقى على البنية التحتية الوطنية.' } },
     { h: 'long', kind: 'indicative', title: { en: 'Interoperable digital identities', ar: 'هويات رقمية قابلة للتشغيل البيني' },
       text: { en: 'Trusted digital credentials recognised across borders.', ar: 'بيانات اعتماد رقمية موثوقة ومعترف بها عبر الحدود.' },
-      data: { en: 'Secure exchange between states, with each keeping control of its own data.', ar: 'تبادل آمن بين الدول، مع احتفاظ كل دولة بالتحكم في بياناتها.' } }
+      data: { en: 'Secure exchange between states, with each keeping control of its own data.', ar: 'تبادل آمن بين الدول، مع احتفاظ كل دولة بالتحكم في بياناتها.' } },
+    { h: 'long', kind: 'indicative', title: { en: 'Shared, resilient agency services', ar: 'خدمات مشتركة ومرنة بين الجهات' },
+      text: { en: 'Border, identity and residency agencies share more services and recovery capacity.', ar: 'تتشارك جهات الحدود والهوية والإقامة مزيداً من الخدمات وقدرات التعافي.' },
+      data: { en: 'Data services designed for recovery across agencies, under each agency’s access rules.', ar: 'خدمات بيانات مصممة للتعافي عبر الجهات، وفق قواعد الوصول لدى كل جهة.' } }
   ];
 
   return {
     id: 'immigration', reviewed: '2026-12-03',
     intro: {
-      en: 'Border agencies verify identities, assess risk and record every crossing, around the clock. The applications and decisions are the agency’s own; Everpure provides the data infrastructure underneath them: fast, always available, protected and ready for AI.',
-      ar: 'تتحقق جهات إدارة الحدود من الهويات وتقيّم المخاطر وتسجّل كل عملية عبور على مدار الساعة. التطبيقات والقرارات ملك للجهة نفسها؛ وتوفر Everpure بنية البيانات التي تعمل عليها: سريعة ومتاحة دائماً ومحمية وجاهزة للذكاء الاصطناعي.'
+      en: 'Data infrastructure for continuously available border operations, identity repositories, digital services and authorised analytics.',
+      ar: 'بنية بيانات لعمليات حدودية متواصلة الإتاحة، ومستودعات للهوية، وخدمات رقمية، وتحليلات مُصرَّح بها.'
     },
-    storiesScope: 'adjacent', // no published Everpure implementation at a border agency was found
-    sources: SOURCES, stats: STATS, challenges: CHALLENGES, useCases: USE_CASES, architecture: ARCHITECTURE, stories: STORIES, outlook: OUTLOOK
+    sources: SOURCES, stats: STATS, challenges: CHALLENGES, useCases: USE_CASES, architecture: ARCHITECTURE, stories: STORIES,
+    horizons: {
+      near: { en: 'Modernise core border applications and protected repositories.', ar: 'تحديث تطبيقات الحدود الأساسية والمستودعات المحمية.' },
+      mid: { en: 'Scale biometric and AI data platforms under local governance.', ar: 'توسيع منصات بيانات القياسات الحيوية والذكاء الاصطناعي تحت حوكمة محلية.' },
+      long: { en: 'Explore interoperable digital credentials and resilient cross-agency data services.', ar: 'استكشاف بيانات اعتماد رقمية قابلة للتشغيل البيني، وخدمات بيانات مرنة مشتركة بين الجهات.' }
+    },
+    outlook: OUTLOOK
   };
 });

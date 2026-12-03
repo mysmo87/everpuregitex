@@ -12,7 +12,7 @@
    CONTEXT: answer(question, context) also receives what the visitor is looking at, so the
    configured copilot can answer about the right industry and use case:
      { industryId: 'immigration', industry: { en, ar },
-       useCaseId: 'biometric-gates' | null, useCase: { en, ar } | null,
+       useCaseId: 'immigration-01' | null (the Content Master use-case id), useCase: { en, ar } | null,
        tab: 'challenges' | 'usecases' | 'architecture' | 'stories' | 'outlook' }
    context is null when no industry is open. A backend gets the same object with the question.
    ===================================================================== */

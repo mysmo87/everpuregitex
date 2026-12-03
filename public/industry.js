@@ -69,8 +69,10 @@
   };
   const icon = (name, cls = '') => (name === 'aispark' && typeof iconOrSpark === 'function' ? iconOrSpark('aispark') : IC[name] ? `<svg class="ic ic-${name} ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[name]}</svg>` : ic(name, cls));
   const kindTag = (k, cls = '') => `<span class="ix-kind k-${k} ${cls}">${esc(L(D.kinds[k]))}</span>`;
-  const prodName = id => (D.products[id] ? D.products[id].name : id);
-  const prodChip = id => { const p = D.products[id]; if (!p) return ''; return `<span class="ix-prod b-${p.brand}" lang="en" dir="ltr">${esc(p.name)}${p.brand === 'portworx' ? '<small>by Everpure</small>' : ''}</span>`; };
+  const prodName = id => (D.products[id] ? L(D.products[id].name) : id);
+  /* a product chip; third-party platforms (brand "other") are named in the visitor's language and marked as not Everpure */
+  const prodChip = (id, cls = '') => { const p = D.products[id]; if (!p) return ''; const other = p.brand === 'other';
+    return `<span class="ix-prod b-${p.brand} ${cls}"${other ? '' : ' lang="en" dir="ltr"'}>${esc(L(p.name))}${p.brand === 'portworx' ? '<small>by Everpure</small>' : ''}</span>`; };
 
   /* ------------------------------------------------------------------ sources */
   const srcOf = (ind, id) => (content(ind) && content(ind).sources[id]) || null;
@@ -132,15 +134,15 @@
         <button class="ix-back" data-ix-hub>${ic('arrow')}<span>${esc(U('allIndustries'))}</span></button>
         <div class="ix-switch">${D.industries.map(o => { const ready = !!content(o.id); return `<button class="ix-sw${o.id === m.id ? ' on' : ''}${ready ? '' : ' is-prep'}" data-ix-open="${o.id}" style="--acc:${o.accent}"${o.id === m.id ? ' aria-current="page"' : ''}${ready ? '' : ` aria-disabled="true" title="${esc(U('preparing'))}"`}><b>${o.num}</b><span>${esc(L(o.title))}</span></button>`; }).join('')}</div>
       </nav>
-      <header class="ix-hero">
+      <header class="ix-hero stats-${c.stats.length}">
         <span class="ix-hero-img" aria-hidden="true">${im ? `<img src="${esc(im.src)}" alt="" decoding="async">` : ''}</span>
         <div class="ix-hero-copy">
           <p class="ix-hero-kicker"><b>${m.num}</b>${esc(U('hubTitle'))}</p>
           <h2>${esc(L(m.title))}</h2>
-          <p class="ix-tagline">${esc(L(m.tagline))}</p>
+          <p class="ix-tagline">${esc(L(c.headline || m.tagline))}</p>
           <p class="ix-intro">${esc(L(c.intro))}</p>
         </div>
-        <div class="ix-stats">${kindTag('context', 'ix-stats-kind')}${c.stats.map(statHTML).join('')}</div>
+        ${c.stats.length ? `<div class="ix-stats n-${c.stats.length}">${kindTag('context', 'ix-stats-kind')}${c.stats.map(statHTML).join('')}</div>` : ''}
         ${im ? `<span class="ix-credit">${icon('camera')} ${esc(credit(m.image))}</span>` : ''}
       </header>
       <div class="ix-tabs" role="tablist" aria-label="${esc(U('sections'))}">${TABS.map(t => `<button class="ix-tab${S.tab === t ? ' on' : ''}" role="tab" id="ixt-${t}" aria-controls="ixPanel" aria-selected="${S.tab === t}" data-ix-tab="${t}">${icon(TAB_ICON[t])}<span>${esc(L(D.ui.tabs[t]))}</span></button>`).join('')}</div>
@@ -169,7 +171,10 @@
     const list = (key, items, cls) => `<section class="ix-chcol ${cls}"><h3>${esc(U(key))}<small>${items.length}</small></h3><ol>${items.map((x, i) => `
       <li style="--i:${i}"><span class="ix-chic">${icon(x.icon)}</span><div><h4>${esc(L(x.title))}</h4><p>${esc(L(x.text))}</p></div></li>`).join('')}</ol></section>`;
     const meter = v => `<span class="ix-meter" role="img" aria-label="${esc(lv[v - 1])}">${[1, 2, 3].map(k => `<i class="${k <= v ? 'on' : ''}"></i>`).join('')}</span>`;
-    return `<div class="ix-ch">
+    return `<section class="ix-key"><h3>${esc(U('keyChallenges'))}</h3><ol>${ch.key.map((x, i) => `
+        <li style="--i:${i}"><span class="ix-key-n">${String(i + 1).padStart(2, '0')}</span><span class="ix-chic">${icon(x.icon)}</span><h4>${esc(L(x.title))}</h4><p>${esc(L(x.text))}</p></li>`).join('')}</ol></section>
+      <h3 class="ix-sub">${esc(U('supporting'))}</h3>
+      <div class="ix-ch">
       ${list('priorities', ch.priorities, 'pri')}
       ${list('infra', ch.infra, 'inf')}
       <section class="ix-chcol req"><h3>${esc(U('dataReq'))}<small>${esc(U('dataProfile'))}</small></h3>
@@ -208,35 +213,37 @@
       <div class="ix-uc-body">
         <section><h4>${icon('target')}${esc(U('challenge'))}</h4><p>${esc(L(u.challenge))}</p></section>
         <section><h4>${icon('stack')}${esc(U('requirements'))}</h4>${li(u.requirements)}</section>
-        <section class="fit"><h4>${icon('layers')}${esc(U('fit'))}</h4><ul class="ix-fit">${u.fit.map(f => `<li>${prodChip(f.p)}<span>${esc(L(f.how))}</span></li>`).join('')}</ul></section>
+        <section class="fit"><h4>${icon('layers')}${esc(U('fit'))}</h4><ul class="ix-fit">${u.fit.filter(f => !f.add).map(f => `<li>${prodChip(f.p)}<span>${esc(L(f.how))}</span></li>`).join('')}</ul>${reviewHTML(u)}</section>
         <section><h4>${icon('award')}${esc(U('value'))}</h4>${li(u.value)}${u.note ? `<p class="ix-uc-note">${ic('info')}${esc(L(u.note))}</p>` : ''}</section>
       </div>
-      <footer class="ix-uc-foot"><button class="btn btn-ghost btn-sm" data-ix-ask="${u.id}">${iconOrSpark('aispark')} ${esc(U('askCopilot'))}</button></footer>
+      <footer class="ix-uc-foot"><p class="ix-disc">${ic('info')}<span>${esc(U('ucDisclaimer'))}</span></p><span class="ix-uc-ref" lang="en" dir="ltr">${esc(U('useCaseRef'))} ${esc(u.id.toUpperCase())}</span><button class="btn btn-ghost btn-sm" data-ix-ask="${u.id}">${iconOrSpark('aispark')} ${esc(U('askCopilot'))}</button></footer>
     </article>`;
+  }
+
+  /* technologies outside the baseline mapping: optional portfolio extensions and additions proposed by the
+     content team, always shown apart and marked for technical review */
+  function reviewHTML(u) {
+    const items = [...(u.extensions || []).map(x => ({ ...x, t: 'extension' })), ...u.fit.filter(f => f.add).map(f => ({ ...f, t: 'addition' }))];
+    if (!items.length) return '';
+    return `<div class="ix-review"><p class="ix-review-h">${icon('search')}<b>${esc(U('forReview'))}</b><span>${esc(U('reviewNote'))}</span></p>
+      <ul class="ix-fit">${items.map(x => `<li>${prodChip(x.p, 'rev')}<small class="ix-rev-t">${esc(U(x.t))}</small><span>${esc(L(x.how))}</span></li>`).join('')}</ul></div>`;
   }
 
   /* --- 3. Interactive architecture: layered diagram, manual step playback, selectable nodes */
   const rtl = () => document.documentElement.dir === 'rtl';
   const X = x => (rtl() ? VW - x : x);
-  function edgeD(A, a, b) {
-    const N = id => A.nodes.find(n => n.id === id), p = N(a), q = N(b);
-    let x1 = X(p.x), y1 = p.y, x2 = X(q.x), y2 = q.y;
-    const back = A.steps.some(s => s.edges.some(([u, v]) => u === b && v === a));
-    if (back) { const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1, o = 7; /* each direction keeps to its own side */ x1 += -dy / l * o; x2 += -dy / l * o; y1 += dx / l * o; y2 += dx / l * o; }
-    if (Math.abs(y2 - y1) < 2 || Math.abs(x2 - x1) < 2) return `M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}`;
-    const my = (y1 + y2) / 2;
-    return `M${x1.toFixed(1)} ${y1.toFixed(1)} C${x1.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-  }
-  /* after layout: route each line from the edge of one component to the edge of the next */
+  const edgeOf = (A, id) => A.edges.find(e => e.id === id);
+  const hasBack = (A, e) => A.edges.some(o => o.from === e.to && o.to === e.from);
+  /* after layout: route each line from the edge of one component to the edge of the next, and put its label halfway */
   let ro = null;
   function layoutEdges() {
     const stage = bound && bound.querySelector('.ix-ad-stage'), c = content(S.id); if (!stage || !c) return;
     const sr = stage.getBoundingClientRect(); if (!sr.width) return;
-    const k = VW / sr.width, box = {}, steps = c.architecture.steps;
+    const A = c.architecture, k = VW / sr.width, box = {};
     stage.querySelectorAll('.ix-node').forEach(n => { const r = n.getBoundingClientRect(); box[n.dataset.node] = { x: (r.left + r.width / 2 - sr.left) * k, y: (r.top + r.height / 2 - sr.top) * k, w: r.width / 2 * k + 4, h: r.height / 2 * k + 4 }; });
-    stage.querySelectorAll('.ix-edge').forEach(e => {
-      const [a, b] = e.dataset.edge.split('>'), p = box[a], q = box[b]; if (!p || !q) return;
-      const back = steps.some(s => s.edges.some(([u, v]) => u === b && v === a)), o = back ? (a < b ? 7 : -7) : 0, f = v => v.toFixed(1);
+    stage.querySelectorAll('.ix-edge').forEach(el => {
+      const e = edgeOf(A, el.dataset.edge), p = e && box[e.from], q = e && box[e.to]; if (!p || !q) return;
+      const o = hasBack(A, e) ? (e.from < e.to ? 7 : -7) : 0, f = v => v.toFixed(1);
       let d;
       if (Math.abs(q.y - p.y) > p.h + q.h) { // one above the other: leave and arrive vertically
         const s = Math.sign(q.y - p.y), x1 = p.x + o, y1 = p.y + s * p.h, x2 = q.x + o, y2 = q.y - s * q.h, my = (y1 + y2) / 2;
@@ -245,7 +252,9 @@
         const s = Math.sign(q.x - p.x) || 1, x1 = p.x + s * p.w, y1 = p.y + o, x2 = q.x - s * q.w, y2 = q.y + o, mx = (x1 + x2) / 2;
         d = Math.abs(y2 - y1) < 2 ? `M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}` : `M${f(x1)} ${f(y1)} C${f(mx)} ${f(y1)} ${f(mx)} ${f(y2)} ${f(x2)} ${f(y2)}`;
       }
-      e.setAttribute('d', d);
+      el.setAttribute('d', d);
+      const lb = stage.querySelector(`.ix-elabel[data-elabel="${e.id}"]`);
+      if (lb && el.getTotalLength) { const pt = el.getPointAtLength(el.getTotalLength() / 2); lb.style.left = (pt.x / VW * 100).toFixed(2) + '%'; lb.style.top = (pt.y / VH * 100).toFixed(2) + '%'; }
     });
   }
   function watchStage() {
@@ -255,33 +264,36 @@
     if (window.ResizeObserver) { ro = new ResizeObserver(() => layoutEdges()); ro.observe(stage); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutEdges);
   }
+  /* each architecture is its own scenario: zones group its components (sites, edge, core, protection),
+     edges carry what flows, and each step lights the components and flows it names */
   function archHTML(m, c) {
-    const A = c.architecture, steps = A.steps, k = Math.min(S.step, steps.length - 1);
-    const pairs = []; steps.forEach(s => s.edges.forEach(([a, b]) => { if (!pairs.some(p => p[0] === a && p[1] === b)) pairs.push([a, b]); }));
-    const on = new Set(steps[k].edges.map(e => e.join('>'))), live = new Set(steps[k].edges.flat());
-    const pos = n => `left:${(X(n.x) / VW * 100).toFixed(2)}%;top:${(n.y / VH * 100).toFixed(2)}%`;
-    const bands = [['source', 70], ['app', 215], ['data', 365], ['protect', 490]];
-    const bandLabel = { source: 'source', app: 'app', data: 'everpure', protect: 'protect' };
+    const A = c.architecture, steps = A.steps, k = Math.min(S.step, steps.length - 1), st = steps[k];
+    const on = new Set(st.edges), live = new Set(st.nodes);
+    const pct = (v, t) => (v / t * 100).toFixed(2) + '%';
+    const pos = n => `left:${pct(X(n.x), VW)};top:${pct(n.y, VH)}`;
+    const zone = z => `left:${pct(rtl() ? VW - z.x - z.w : z.x, VW)};top:${pct(z.y, VH)};width:${pct(z.w, VW)};height:${pct(z.h, VH)}`;
     return `<div class="ix-ad-head">
         <div><h3>${icon('hub')} ${esc(L(A.title))}</h3><p><b>${esc(U('scenario'))}:</b> ${esc(L(A.scenario))}</p></div>
         ${kindTag(A.kind)}
       </div>
       <div class="ix-ad">
         <div class="ix-ad-scroll"><div class="ix-ad-stage">
-          ${bands.map(([b, y]) => `<span class="ix-band b-${b}" style="top:${((y - 52) / VH * 100).toFixed(2)}%;height:${(104 / VH * 100).toFixed(2)}%"><small>${esc(L(D.ui.layer[bandLabel[b]]))}</small></span>`).join('')}
+          ${(A.zones || []).map(z => `<span class="ix-zone t-${z.tone || 'plain'}" style="${zone(z)}"><small>${esc(L(z.label))}</small></span>`).join('')}
           <svg class="ix-ad-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="none" aria-hidden="true">
             <defs><marker id="ixArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5 0 9z" fill="context-stroke"/></marker></defs>
-            ${pairs.map(([a, b]) => `<path class="ix-edge${on.has(a + '>' + b) ? ' on' : ''}" data-edge="${a}>${b}" d="${edgeD(A, a, b)}" marker-end="url(#ixArr)"/>`).join('')}
+            ${A.edges.map(e => `<path class="ix-edge${on.has(e.id) ? ' on' : ''}" data-edge="${e.id}" d="" marker-end="url(#ixArr)"/>`).join('')}
           </svg>
           ${A.nodes.map(n => `<button class="ix-node k-${n.kind}${live.has(n.id) ? ' live' : ''}${S.node === n.id ? ' sel' : ''}" data-ix-node="${n.id}" data-node="${n.id}" aria-pressed="${S.node === n.id}" style="${pos(n)}">
-            <span class="ix-node-ic">${icon(n.icon)}</span><span class="ix-node-txt"><b${/^[A-Z]/.test(n.name.en) && n.products ? ' lang="en" dir="ltr"' : ''}>${esc(L(n.name))}</b>${n.sub ? `<small>${esc(L(n.sub))}</small>` : ''}</span></button>`).join('')}
+            <span class="ix-node-ic">${icon(n.icon)}</span><span class="ix-node-txt"><b>${esc(L(n.name))}</b>${n.sub ? `<small>${esc(L(n.sub))}</small>` : ''}</span></button>`).join('')}
+          ${A.edges.filter(e => e.label).map(e => `<span class="ix-elabel${on.has(e.id) ? ' on' : ''}" data-elabel="${e.id}" aria-hidden="true">${esc(L(e.label))}</span>`).join('')}
         </div></div>
         <aside class="ix-ad-side">
           <div class="ix-ctrl">
             <div class="ix-ctrl-top"><small class="ix-stepno">${esc(fill(U('step'), { n: k + 1, t: steps.length }))}</small>
               <div class="ix-dots-nav">${steps.map((_, i) => `<button class="ix-dot${i === k ? ' on' : ''}" data-ix-step="${i}" aria-label="${esc(fill(U('step'), { n: i + 1, t: steps.length }))}"></button>`).join('')}</div></div>
-            <p class="ix-stepmsg" aria-live="polite">${esc(L(steps[k].text))}</p>
+            <div class="ix-stepmsg" aria-live="polite">${stepMsgHTML(A, st)}</div>
             <div class="ix-btns">
+              <button class="icon-btn" data-ix-step="restart" aria-label="${esc(U('restart'))}" title="${esc(U('restart'))}">${ic('reset')}</button>
               <button class="icon-btn" data-ix-step="prev" aria-label="${esc(U('prev'))}">${icon(rtl() ? 'next' : 'prev')}</button>
               <button class="btn btn-ghost btn-sm ix-play" data-ix-step="play" aria-pressed="${S.playing}">${icon(S.playing ? 'pause' : 'play')}<span>${esc(U(S.playing ? 'pause' : 'play'))}</span></button>
               <button class="icon-btn" data-ix-step="next" aria-label="${esc(U('next'))}">${icon(rtl() ? 'prev' : 'next')}</button>
@@ -290,10 +302,17 @@
           <div class="ix-detail" aria-live="polite">${nodeDetailHTML(A)}</div>
         </aside>
       </div>
+      <div class="ix-limits"><h4>${ic('alert')} ${esc(U('limitations'))}</h4><p>${esc(L(A.limitations))}</p></div>
       <p class="ix-note">${ic('info')}<span>${esc(U('archNote'))}</span></p>`;
   }
+  /* the step's title, its explanation and the flows it lights, named in words for every visitor */
+  function stepMsgHTML(A, st) {
+    const seen = new Set(), flows = st.edges.map(id => edgeOf(A, id)).filter(e => e && e.label && !seen.has(e.label.en) && seen.add(e.label.en));
+    return `<h4 class="ix-step-t">${esc(L(st.title))}</h4><p>${esc(L(st.text))}</p>
+      <p class="ix-flows">${flows.length ? flows.map(e => `<span>${icon('arrow')}${esc(L(e.label))}</span>`).join('') : `<em>${esc(U('noFlow'))}</em>`}</p>`;
+  }
   function legendHTML() {
-    return `<div class="ix-legend-box"><small>${esc(U('archLegend'))}</small>${['source', 'app', 'everpure', 'portworx', 'protect', 'human'].map(k => `<span class="lg k-${k}"><i></i>${esc(L(D.ui.layer[k]))}</span>`).join('')}</div>`;
+    return `<div class="ix-legend-box"><small>${esc(U('archLegend'))}</small>${['source', 'app', 'compute', 'everpure', 'portworx', 'protect', 'human'].map(k => `<span class="lg k-${k}"><i></i>${esc(L(D.ui.layer[k]))}</span>`).join('')}</div>`;
   }
   function nodeDetailHTML(A) {
     const n = A.nodes.find(x => x.id === S.node);
@@ -302,21 +321,23 @@
     return `<div class="ix-ncard k-${n.kind}">
       <span class="ix-ncard-ic">${icon(n.icon)}</span><small>${esc(L(D.ui.layer[n.kind]))}</small><h4>${esc(L(n.name))}</h4>
       <h5>${esc(U('role'))}</h5><p>${esc(L(n.role))}</p>
-      <h5>${esc(U('holds'))}</h5><p>${esc(L(n.holds))}</p>
+      ${n.holds ? `<h5>${esc(U('holds'))}</h5><p>${esc(L(n.holds))}</p>` : ''}
       ${ours && n.products ? `<h5>${esc(U('products'))}</h5><p class="ix-prods">${n.products.map(prodChip).join('')}</p>` : ''}
-      ${n.kind === 'app' || n.kind === 'source' ? `<p class="ix-not">${ic('info')}${esc(U('notEverpure'))}</p>` : ''}
+      ${n.kind === 'app' || n.kind === 'source' || n.kind === 'compute' ? `<p class="ix-not">${ic('info')}${esc(U('notEverpure'))}</p>` : ''}
     </div>`;
   }
 
   /* --- 4. Customer success stories: documented implementations only, with their sources */
   function storiesHTML(m, c) {
-    const adjacent = c.stories.every(s => s.kind === 'documented') && c.storiesScope === 'adjacent';
+    const adjacent = c.stories.every(s => s.scope === 'adjacent');
     return `<div class="ix-lead-row"><p class="ix-lead">${esc(U('storiesLead'))}</p>${kindTag('documented')}</div>
       ${c.storiesNote || adjacent ? `<p class="ix-callout">${ic('info')}<span>${esc(c.storiesNote ? L(c.storiesNote) : U('storiesNone'))}</span></p>` : ''}
+      <p class="ix-note">${ic('info')}<span>${esc(U('scopeNote'))}</span></p>
       <div class="ix-st-grid">${c.stories.map((s, i) => { const o = S.story === s.id; return `
         <article class="ix-st${o ? ' open' : ''}${s.portworx ? ' px' : ''}" style="--i:${i}">
           <button class="ix-st-head" data-ix-story="${s.id}" aria-expanded="${o}">
-            <span class="ix-st-meta">${kindTag(s.kind)}<span class="ix-st-where">${icon('pin')}${esc(L(s.region))}</span></span>
+            <span class="ix-st-meta">${kindTag(s.kind)}<span class="ix-scope s-${s.scope}">${esc(L(D.ui.scope[s.scope]))}</span></span>
+            <span class="ix-st-sub"><span class="ix-st-where">${icon('pin')}${esc(L(s.region))}</span><span class="ix-st-date">${ic('clock')}${esc(s.date ? fill(U('publishedOn'), { d: fmtDate(s.date) }) : U('undated'))}</span></span>
             <span class="ix-st-title">${esc(L(s.title))}</span>
             <span class="ix-st-cust">${esc(L(s.customer))}</span>
             ${s.results[0] ? `<span class="ix-st-key">${esc(L(s.results[0]))}</span>` : ''}
@@ -326,7 +347,7 @@
           ${o ? `<div class="ix-st-body">
             <section><h5>${icon('target')}${esc(U('challenge'))}</h5><p>${esc(L(s.challenge))}</p></section>
             <section><h5>${icon('layers')}${esc(U('productsInUse'))}</h5><p>${esc(L(s.solution))}</p><p class="ix-small">${esc(L(s.productsNote))}</p></section>
-            <section><h5>${icon('award')}${esc(U('results'))}</h5><ul>${s.results.map(x => `<li>${ic('check')}<span>${esc(L(x))}</span></li>`).join('')}</ul></section>
+            <section><h5>${icon('award')}${esc(U('results'))}</h5><ul>${s.results.map(x => `<li>${ic('check')}<span>${esc(L(x))}</span></li>`).join('')}</ul><p class="ix-small">${esc(U('vendorReported'))}</p></section>
             <section class="rel"><h5>${icon('target')}${esc(U('relevance'))}</h5><p>${esc(L(s.relevance))}</p></section>
             <section><h5>${icon('link')}${esc(U('sources'))}</h5>${srcBtns(s.src)}</section>
           </div>` : ''}
@@ -339,6 +360,7 @@
       <div class="ix-ol">
         <div class="ix-ol-axis" aria-hidden="true"><i></i></div>
         ${['near', 'mid', 'long'].map((h, k) => `<div class="ix-ol-col" style="--k:${k}"><h4><span class="ix-ol-node"></span>${esc(L(D.ui.horizons[h]))}</h4>
+          <p class="ix-ol-dir">${esc(L(c.horizons[h]))}</p>
           ${c.outlook.filter(o => o.h === h).map((o, i) => `<div class="ix-ol-card" style="--i:${k * 2 + i}"><h5>${esc(L(o.title))}</h5><p>${esc(L(o.text))}</p>
             <p class="ix-ol-data"><b>${esc(U('dataImplication'))}</b>${esc(L(o.data))}</p>${o.src ? srcBtns(o.src) : ''}</div>`).join('')}</div>`).join('')}
       </div>
@@ -366,13 +388,14 @@
   function setStep(k) {
     const c = content(S.id); if (!c || !bound) return;
     const A = c.architecture, n = A.steps.length; S.step = ((k % n) + n) % n;
-    const st = A.steps[S.step], on = new Set(st.edges.map(e => e.join('>'))), live = new Set(st.edges.flat());
+    const st = A.steps[S.step], on = new Set(st.edges), live = new Set(st.nodes);
     bound.querySelectorAll('.ix-edge').forEach(e => e.classList.toggle('on', on.has(e.dataset.edge)));
+    bound.querySelectorAll('.ix-elabel').forEach(e => e.classList.toggle('on', on.has(e.dataset.elabel)));
     bound.querySelectorAll('.ix-node').forEach(e => e.classList.toggle('live', live.has(e.dataset.node)));
     bound.querySelectorAll('.ix-dot').forEach((e, i) => e.classList.toggle('on', i === S.step));
     const no = bound.querySelector('.ix-stepno'), msg = bound.querySelector('.ix-stepmsg');
     if (no) no.textContent = fill(U('step'), { n: S.step + 1, t: n });
-    if (msg) msg.textContent = L(st.text);
+    if (msg) msg.innerHTML = stepMsgHTML(A, st);
   }
   function schedule() {
     clearInterval(timer); timer = 0;
@@ -421,6 +444,7 @@
     if ('ixStep' in d) {
       if (d.ixStep === 'play') { if (!S.playing && S.step >= content(S.id).architecture.steps.length - 1) setStep(0); return setPlaying(!S.playing); }
       setPlaying(false);
+      if (d.ixStep === 'restart') return setStep(0);
       if (d.ixStep === 'prev') return setStep(S.step - 1);
       if (d.ixStep === 'next') return setStep(S.step + 1);
       return setStep(+d.ixStep);

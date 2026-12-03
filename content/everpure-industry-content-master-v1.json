@@ -1,0 +1,2700 @@
+{
+  "project": "Everpure Experience",
+  "version": "1.0",
+  "as_of": "2026-12-03",
+  "purpose": "Phase 3 industry content handoff for Claude Code",
+  "language": "en",
+  "localization": "Arabic professional translation to be implemented and reviewed; preserve product names and RTL layout; no translations supplied in this master.",
+  "scope": {
+    "industries": 8,
+    "use_cases": 63,
+    "interactive_scenarios": 8,
+    "excluded": [
+      "Banking & Financial Services",
+      "Retail & E-commerce",
+      "Child Protection & Exploitation Investigations"
+    ]
+  },
+  "design_contract": {
+    "tabs": [
+      "Industry Challenges",
+      "Industry Use Cases",
+      "Interactive Architecture",
+      "Customer Success Stories",
+      "Future Outlook"
+    ],
+    "default_tab": "Industry Challenges",
+    "hero": "Industry image, headline, short overview, compact labeled indicators. Content counts are safe placeholders, not industry statistics. Replace only with verified dated metrics; no invented KPI.",
+    "workflow": "Reuse GDRFA/SAS components. Use nodes, edges, active_nodes and active_edges to render steps. Provide play/pause, previous/next, restart and selectable node explanations. No decorative animation.",
+    "source_policy": "Published stories are vendor-reported; retain context and source links. Do not imply nearby references are direct deployments. If a URL is a directory rather than exact story, validate exact URL before publication.",
+    "use_case_card": "Show title and concise value, expand to challenge, infrastructure requirements, technology fit and value. Build conceptual architecture detail from each case requirements and product glossary; it is not a certified reference architecture.",
+    "release_gate": "First build Immigration only for review. Later populate remaining seven from same schema. Do not change landing page or Learning Paths or activate AI backend. Use contextual industry/use-case IDs for Copilot.",
+    "safety": "Use synthetic examples and no personal data or actual operational data. Sector application, AI and operational decisions remain with third-party applications and authorized humans. Do not promise RPO/RTO, performance, compliance or safety certification."
+  },
+  "product_glossary": [
+    {
+      "technology": "FlashArray / //X / //XL",
+      "role": "Transactional and other supported block/file/object workloads; //X and //XL for performance-oriented use, select by sizing.",
+      "source_id": "flasharray"
+    },
+    {
+      "technology": "FlashArray//C / //E",
+      "role": "Capacity-focused array options when workload profile justifies them.",
+      "source_id": "catalog"
+    },
+    {
+      "technology": "FlashBlade / //S / //E",
+      "role": "Scale-out unstructured data; //S for performance-oriented use, //E for capacity-oriented use.",
+      "source_id": "flashblade"
+    },
+    {
+      "technology": "FlashBlade//EXA",
+      "role": "Large-scale AI/HPC storage; not the default for ordinary AI projects.",
+      "source_id": "flashblade"
+    },
+    {
+      "technology": "AIRI / AIRI//S",
+      "role": "Integrated AI infrastructure; select supported compute and storage configuration.",
+      "source_id": "catalog"
+    },
+    {
+      "technology": "FlashStack",
+      "role": "Converged compute, network and storage option for compatible workloads.",
+      "source_id": "catalog"
+    },
+    {
+      "technology": "ActiveCluster",
+      "role": "Synchronous metro-style replication, with storage-layer availability; application continuity depends on the complete stack.",
+      "source_id": "activecluster"
+    },
+    {
+      "technology": "ActiveDR",
+      "role": "Continuous asynchronous FlashArray replication for remote recovery; actual RPO and RTO are deployment-dependent.",
+      "source_id": "activedr"
+    },
+    {
+      "technology": "SafeMode",
+      "role": "Protected snapshots subject to platform and configuration; not a substitute for independent backups or chain-of-custody controls.",
+      "source_id": "protection"
+    },
+    {
+      "technology": "Portworx Enterprise",
+      "role": "Kubernetes persistent data services for eligible containers and VMs.",
+      "source_id": "portworx"
+    },
+    {
+      "technology": "Portworx Backup",
+      "role": "Kubernetes-aware backup and restore.",
+      "source_id": "px_backup"
+    },
+    {
+      "technology": "Portworx Disaster Recovery",
+      "role": "Configured cross-cluster recovery, subject to mode, licensing and prerequisites.",
+      "source_id": "px_dr_docs"
+    },
+    {
+      "technology": "Portworx Edge",
+      "role": "Software-defined Kubernetes storage for eligible distributed edge workloads.",
+      "source_id": "px_edge"
+    },
+    {
+      "technology": "Evergreen / Evergreen//One",
+      "role": "Lifecycle modernization architecture and consumption options; contract and service terms apply.",
+      "source_id": "platform"
+    },
+    {
+      "technology": "Everpure Fusion / Pure1",
+      "role": "Policy-driven fleet operations and management for supported infrastructure.",
+      "source_id": "platform"
+    },
+    {
+      "technology": "DirectFlash",
+      "role": "Flash storage architecture; efficiency benefits depend on workload and baseline.",
+      "source_id": "catalog"
+    },
+    {
+      "technology": "Enterprise Data Cloud",
+      "role": "Overall platform strategy, not an additional appliance or mandatory data path.",
+      "source_id": "platform"
+    },
+    {
+      "technology": "Everpure Data Intelligence",
+      "role": "Discovery, classification and contextual mapping of enterprise data, including governance capabilities; not a substitute for application authorization.",
+      "source_id": "data_intelligence"
+    },
+    {
+      "technology": "Everpure Data Stream",
+      "role": "AI-ready preparation of unstructured data through a GPU-accelerated pipeline; verify integration and supported environment.",
+      "source_id": "data_stream"
+    },
+    {
+      "technology": "Everpure Resilience",
+      "role": "Orchestrated cyber recovery and isolated recovery environments for supported VMware and FlashArray deployments.",
+      "source_id": "resilience"
+    }
+  ],
+  "technology_sources": {
+    "platform": "https://www.everpuredata.com/platform.html",
+    "catalog": "https://www.everpuredata.com/products.html",
+    "flasharray": "https://www.everpuredata.com/products/block-file-object-storage.html",
+    "flashblade": "https://www.everpuredata.com/products/unstructured-data-storage.html",
+    "activecluster": "https://support.everpuredata.com/r/activecluster/activecluster-02",
+    "activedr": "https://support.everpuredata.com/r/microsoft-platform-guide/activedr-landing-page?contentId=2mxfOeiRSv~p9YkVgdKZlw",
+    "protection": "https://www.everpuredata.com/products/array-management/protect.html",
+    "portworx": "https://portworx.com/about-us/",
+    "px_backup": "https://portworx.com/products/portworx-backup/",
+    "px_dr": "https://portworx.com/products/portworx-disaster-recovery/",
+    "px_dr_docs": "https://docs.portworx.com/portworx-enterprise/operations/disaster-recovery",
+    "px_edge": "https://portworx.com/solutions/edge-data-management/",
+    "data_stream": "https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-data-stream.html?trk=article-ssr-frontend-pulse_little-text-block",
+    "data_intelligence": "https://www.everpuredata.com/company/newsroom/press-releases/everpure-unveils-data-centric-architecture.html",
+    "resilience": "https://www.everpuredata.com/products/cyber-recovery.html"
+  },
+  "industries": [
+    {
+      "id": "immigration",
+      "name": "Immigration & Border Management",
+      "headline": "Intelligent borders. Uninterrupted operations.",
+      "overview": "Data infrastructure for continuously available border operations, identity repositories, digital services and authorized analytics.",
+      "photography_brief": "Modern automated airport border gates, no identifiable travellers.",
+      "challenges": [
+        "Continuous border service availability",
+        "Growing biometric and document repositories",
+        "Sensitive data governance and residency",
+        "Peak passenger volumes and recovery readiness"
+      ],
+      "use_cases": [
+        {
+          "id": "immigration-01",
+          "title": "Smart Gates & Automated Border Control",
+          "business_challenge": "Keep passenger processing available during peaks.",
+          "infrastructure_requirements": "Low-latency operational databases; redundant application and network paths.",
+          "technology_fit": [
+            "FlashArray",
+            "ActiveCluster",
+            "Evergreen"
+          ],
+          "expected_business_value": "Responsive transactions and improved storage availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-02",
+          "title": "National Biometric Data Infrastructure",
+          "business_challenge": "Store growing image, fingerprint and identity datasets.",
+          "infrastructure_requirements": "Indexed identity databases; high-throughput file/object repositories; retention policies.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade//S",
+            "FlashBlade//E"
+          ],
+          "expected_business_value": "Scalable repositories and responsive retrieval.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-03",
+          "title": "Passenger Analytics & AI Infrastructure",
+          "business_challenge": "Support passenger forecasting, resource planning and authorized analytics.",
+          "infrastructure_requirements": "Parallel data access; GPU compute integration; persistent AI workloads.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//EXA (extreme scale only)",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable analytical pipelines.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-04",
+          "title": "Digital Immigration Services",
+          "business_challenge": "Modernize visa and residency applications without disrupting users.",
+          "infrastructure_requirements": "Database storage; Kubernetes persistent volumes; application-consistent backup.",
+          "technology_fit": [
+            "FlashArray",
+            "Portworx Enterprise",
+            "Portworx Backup"
+          ],
+          "expected_business_value": "Simplified application modernization and recoverability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-05",
+          "title": "Sovereign AI & Private Cloud",
+          "business_challenge": "Host AI services while retaining control over sensitive data.",
+          "infrastructure_requirements": "Locally deployed compute and storage; access controls; approved data pipelines.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Portworx",
+            "AIRI",
+            "Everpure Fusion"
+          ],
+          "expected_business_value": "Infrastructure for locally governed AI.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Discover and classify sensitive data in supported sources.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-06",
+          "title": "Cyber Resilience & Ransomware Recovery",
+          "business_challenge": "Protect critical immigration records from destructive incidents.",
+          "infrastructure_requirements": "Protected snapshots; separated recovery copies; tested restoration.",
+          "technology_fit": [
+            "SafeMode",
+            "FlashBlade",
+            "Portworx Backup"
+          ],
+          "expected_business_value": "More robust recovery readiness.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Orchestrated cyber recovery where VMware/FlashArray prerequisites are met.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-07",
+          "title": "National Business Continuity & Disaster Recovery",
+          "business_challenge": "Restore border services after a site failure.",
+          "infrastructure_requirements": "Paired arrays or remote replication; secondary compute, networking and application recovery plan.",
+          "technology_fit": [
+            "ActiveCluster",
+            "ActiveDR",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved service recoverability and reduced disruption.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "immigration-08",
+          "title": "Digital Document & Records Management",
+          "business_challenge": "Retain historical records and scanned documents at scale.",
+          "infrastructure_requirements": "Capacity-oriented file/object storage; retention and retrieval policies.",
+          "technology_fit": [
+            "FlashBlade//E",
+            "FlashBlade//S"
+          ],
+          "expected_business_value": "Scalable retention and responsive document access.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Stream",
+              "role": "Prepare approved unstructured documents for search and AI consumption.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "National Business Continuity & Disaster Recovery",
+        "use_case_id": "immigration-07",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "apps",
+            "label": "Border applications",
+            "role": "Smart gates, visa and identity services"
+          },
+          {
+            "id": "primary",
+            "label": "Primary site",
+            "role": "Application compute and FlashArray"
+          },
+          {
+            "id": "protect",
+            "label": "Protected copies",
+            "role": "SafeMode snapshots and separate backup"
+          },
+          {
+            "id": "dr",
+            "label": "Recovery site",
+            "role": "Secondary storage and compute"
+          },
+          {
+            "id": "px",
+            "label": "Recovery orchestration",
+            "role": "Portworx DR for eligible Kubernetes workloads; separate tools for other apps"
+          },
+          {
+            "id": "validate",
+            "label": "Service validation",
+            "role": "Authorized operator confirms application and data readiness"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "apps",
+            "target": "primary",
+            "label": "Transactional data"
+          },
+          {
+            "id": "e2",
+            "source": "primary",
+            "target": "protect",
+            "label": "Scheduled protection"
+          },
+          {
+            "id": "e3",
+            "source": "primary",
+            "target": "dr",
+            "label": "Configured replication"
+          },
+          {
+            "id": "e4",
+            "source": "dr",
+            "target": "px",
+            "label": "Recovery resources"
+          },
+          {
+            "id": "e5",
+            "source": "px",
+            "target": "validate",
+            "label": "Restored services"
+          },
+          {
+            "id": "e6",
+            "source": "validate",
+            "target": "apps",
+            "label": "Controlled traffic restoration"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Normal operations",
+            "description": "Border applications use primary infrastructure.",
+            "active_nodes": [
+              "apps",
+              "primary"
+            ],
+            "active_edges": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Protection and replication",
+            "description": "Configured snapshots and replication maintain recovery readiness.",
+            "active_nodes": [
+              "primary",
+              "protect",
+              "dr"
+            ],
+            "active_edges": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "title": "Primary site unavailable",
+            "description": "The site is marked unavailable; incident response activates the approved plan.",
+            "active_nodes": [
+              "primary",
+              "dr"
+            ],
+            "active_edges": []
+          },
+          {
+            "title": "Recover at secondary site",
+            "description": "Bring up storage and eligible Kubernetes workloads using the selected recovery workflow.",
+            "active_nodes": [
+              "dr",
+              "px"
+            ],
+            "active_edges": [
+              "e4"
+            ]
+          },
+          {
+            "title": "Validate and resume",
+            "description": "Check application consistency, network access and service health before redirecting traffic.",
+            "active_nodes": [
+              "px",
+              "validate",
+              "apps"
+            ],
+            "active_edges": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "Choose an appropriate replication mode; do not imply automatic application failover, zero downtime or specific RPO/RTO. Recovery requires secondary compute, network, application orchestration and validation."
+      },
+      "future_outlook": {
+        "near_term": "Modernize core border applications and protected repositories.",
+        "mid_term": "Scale biometric and AI data platforms under local governance.",
+        "long_term": "Explore interoperable digital credentials and resilient cross-agency data services."
+      },
+      "customer_stories": [
+        {
+          "customer": "Singapore government ministry",
+          "summary": "Adjacent public-sector example: FlashArray and FlashBlade supported modernization for traditional and cloud-native workloads. No immigration deployment is claimed.",
+          "source_url": "https://www.everpuredata.com/uk/customers/singapore-government-ministry.html",
+          "metrics": [],
+          "scope": "adjacent public-sector reference only",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 5,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 1,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "explicitly_approved",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "police",
+      "name": "Law Enforcement & Public Safety",
+      "headline": "Protect the mission. Power the intelligence.",
+      "overview": "Data infrastructure for digital evidence, authorized investigations, emergency operations and resilient policing applications.",
+      "photography_brief": "Police operations centre or evidence workstation; no identifiable persons or sensitive case imagery.",
+      "challenges": [
+        "Growing multimedia evidence",
+        "Fast authorized evidence retrieval",
+        "Continuity of dispatch and operational systems",
+        "Evidence integrity and protected recovery"
+      ],
+      "use_cases": [
+        {
+          "id": "police-01",
+          "title": "Digital Evidence Management",
+          "business_challenge": "Manage bodycam, video, images and electronic evidence.",
+          "infrastructure_requirements": "Parallel ingest; file/object retention; evidence-system metadata and audit controls.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//E",
+            "SafeMode"
+          ],
+          "expected_business_value": "Scalable repositories and responsive retrieval.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Discover and classify supported evidence-related repositories without replacing evidence metadata.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "police-02",
+          "title": "Digital Forensics Infrastructure",
+          "business_challenge": "Process large forensic images and device extracts.",
+          "infrastructure_requirements": "High-throughput shared storage; low-latency case databases; separate working copies.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashArray"
+          ],
+          "expected_business_value": "Faster access and parallel forensic processing.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "police-03",
+          "title": "Video Surveillance & Analytics",
+          "business_challenge": "Handle continuous video ingestion and authorized analysis.",
+          "infrastructure_requirements": "Sustained write throughput; tiered retention; integration with analytics compute.",
+          "technology_fit": [
+            "FlashBlade",
+            "FlashArray",
+            "AI infrastructure"
+          ],
+          "expected_business_value": "Scalable video retention and analytical data access.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "police-04",
+          "title": "AI-Powered Investigation Platforms",
+          "business_challenge": "Support multimodal and document analysis in approved investigative workflows.",
+          "infrastructure_requirements": "GPU data access; persistent application state; governed data preparation.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable infrastructure for authorized investigative AI.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Stream",
+              "role": "Prepare approved case documents for authorized retrieval; do not use live evidence in kiosk.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "police-05",
+          "title": "Police Command & Control Centers",
+          "business_challenge": "Maintain availability of emergency dispatch and operational systems.",
+          "infrastructure_requirements": "Resilient database storage; redundant application paths; continuity plans.",
+          "technology_fit": [
+            "FlashArray",
+            "ActiveCluster",
+            "Portworx"
+          ],
+          "expected_business_value": "Improved operational availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "police-06",
+          "title": "Cloud-Native Police Modernization",
+          "business_challenge": "Move legacy applications toward Kubernetes and private cloud.",
+          "infrastructure_requirements": "Persistent volumes; policy-based provisioning; migration and backup.",
+          "technology_fit": [
+            "FlashArray",
+            "Portworx Enterprise",
+            "Everpure Fusion"
+          ],
+          "expected_business_value": "Simplified modernization and infrastructure operations.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "police-07",
+          "title": "Cyber Resilience & Disaster Recovery",
+          "business_challenge": "Recover critical records and applications after disruption.",
+          "infrastructure_requirements": "Protected snapshots; isolated backup; replication and validated restore.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveDR",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved recoverability.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "Digital evidence ingestion, storage and retrieval",
+        "use_case_id": "police-01",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "capture",
+            "label": "Evidence capture",
+            "role": "Bodycam and approved digital sources"
+          },
+          {
+            "id": "ingest",
+            "label": "Evidence platform",
+            "role": "Ingest, validate hashes and assign case metadata"
+          },
+          {
+            "id": "blade",
+            "label": "FlashBlade",
+            "role": "File/object evidence repository"
+          },
+          {
+            "id": "array",
+            "label": "FlashArray",
+            "role": "Operational metadata database"
+          },
+          {
+            "id": "review",
+            "label": "Authorized investigator",
+            "role": "Search and retrieve through evidence application"
+          },
+          {
+            "id": "protect",
+            "label": "Protected recovery",
+            "role": "Configured SafeMode and independent backup"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "capture",
+            "target": "ingest",
+            "label": "Upload"
+          },
+          {
+            "id": "e2",
+            "source": "ingest",
+            "target": "blade",
+            "label": "Evidence bytes"
+          },
+          {
+            "id": "e3",
+            "source": "ingest",
+            "target": "array",
+            "label": "Metadata"
+          },
+          {
+            "id": "e4",
+            "source": "blade",
+            "target": "review",
+            "label": "Authorized retrieval"
+          },
+          {
+            "id": "e5",
+            "source": "array",
+            "target": "review",
+            "label": "Case lookup"
+          },
+          {
+            "id": "e6",
+            "source": "blade",
+            "target": "protect",
+            "label": "Protection policy"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Capture and register",
+            "description": "Evidence enters an authorized evidence management system.",
+            "active_nodes": [
+              "capture",
+              "ingest"
+            ],
+            "active_edges": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Store evidence and metadata",
+            "description": "The application separates evidence content and transactional metadata where appropriate.",
+            "active_nodes": [
+              "ingest",
+              "blade",
+              "array"
+            ],
+            "active_edges": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "title": "Retrieve for review",
+            "description": "Approved personnel retrieve evidence using application-level authorization and audit controls.",
+            "active_nodes": [
+              "blade",
+              "array",
+              "review"
+            ],
+            "active_edges": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "title": "Protect recovery copies",
+            "description": "Configured protection safeguards retained recovery data.",
+            "active_nodes": [
+              "blade",
+              "protect"
+            ],
+            "active_edges": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "Evidence authenticity, hashes, access logs, retention and chain of custody are enforced by the evidence system and procedures, not storage alone."
+      },
+      "future_outlook": {
+        "near_term": "Expand scalable evidence repositories and recovery testing.",
+        "mid_term": "Adopt governed multimodal AI for authorized investigative support.",
+        "long_term": "Explore integrated, policy-governed evidence and intelligence data environments."
+      },
+      "customer_stories": [
+        {
+          "customer": "City of Davenport",
+          "summary": "FlashBlade accelerated offload of law enforcement camera footage.",
+          "source_url": "https://www.everpuredata.com/company/news-and-events/press/davenport-optimizes-police-resources-with-pure.html",
+          "metrics": [
+            {
+              "value": "20 min → under 2 min",
+              "label": "Average camera footage download time; 2019 vendor announcement"
+            }
+          ],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 7,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 1,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "explicitly_approved",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "government",
+      "name": "Government & Public Sector",
+      "headline": "Empowering governments. Enabling better public services.",
+      "overview": "Shared, resilient infrastructure for digital public services, sovereign AI, smart cities and government-wide modernization.",
+      "photography_brief": "Modern civic campus or municipal operations centre.",
+      "challenges": [
+        "Fragmented agency infrastructure",
+        "Citizen service continuity",
+        "Sovereign AI and data governance",
+        "Energy and lifecycle efficiency"
+      ],
+      "use_cases": [
+        {
+          "id": "government-01",
+          "title": "Digital Government & Citizen Services",
+          "business_challenge": "Keep high-volume government portals responsive.",
+          "infrastructure_requirements": "Transactional databases; redundant services; Kubernetes storage as needed.",
+          "technology_fit": [
+            "FlashArray//X",
+            "ActiveCluster",
+            "Portworx"
+          ],
+          "expected_business_value": "Improved responsiveness and service availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-02",
+          "title": "Government Shared Cloud Infrastructure",
+          "business_challenge": "Consolidate fragmented agency infrastructure.",
+          "infrastructure_requirements": "Shared block/file/object services; tenant isolation; policy provisioning.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Everpure Fusion",
+            "Portworx"
+          ],
+          "expected_business_value": "Simpler shared-service infrastructure management.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-03",
+          "title": "Sovereign AI & Government LLM Platforms",
+          "business_challenge": "Enable locally hosted assistants and AI agents.",
+          "infrastructure_requirements": "GPU data pipelines; local deployment; governed access and persistent state.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable infrastructure for locally controlled AI.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Context and governance for approved government AI data.",
+              "status": "proposed_addition_for_technical_review"
+            },
+            {
+              "technology": "Everpure Data Stream",
+              "role": "Prepare approved unstructured content for sovereign AI subject to deployment review.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-04",
+          "title": "Smart Cities & Digital Twins",
+          "business_challenge": "Support growing IoT, geospatial and environmental data.",
+          "infrastructure_requirements": "Streaming and historical storage; parallel analytics; resilient services.",
+          "technology_fit": [
+            "FlashBlade",
+            "FlashArray",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable urban analytics infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-05",
+          "title": "National Data Platforms & Advanced Analytics",
+          "business_challenge": "Support cross-agency statistics and policy analytics.",
+          "infrastructure_requirements": "Shared analytical repositories; data integration services; access governance.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//E",
+            "FlashArray"
+          ],
+          "expected_business_value": "High-throughput data access and capacity scalability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-06",
+          "title": "Government ERP & Financial Systems",
+          "business_challenge": "Modernize financial, HR and procurement systems.",
+          "infrastructure_requirements": "Low-latency transactional storage; application-aware availability.",
+          "technology_fit": [
+            "FlashArray//X",
+            "FlashArray//XL",
+            "ActiveCluster"
+          ],
+          "expected_business_value": "Consistent performance and operational availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-07",
+          "title": "Sustainable Data Center Modernization",
+          "business_challenge": "Reduce power, space and refresh complexity.",
+          "infrastructure_requirements": "Capacity/performance sizing; energy monitoring; planned lifecycle updates.",
+          "technology_fit": [
+            "DirectFlash",
+            "FlashArray",
+            "FlashBlade",
+            "Evergreen"
+          ],
+          "expected_business_value": "Potential footprint and lifecycle efficiency gains.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "government-08",
+          "title": "National Cyber Resilience & Disaster Recovery",
+          "business_challenge": "Maintain essential services through cyber incidents and site failures.",
+          "infrastructure_requirements": "Protected backups; site replication; tested service recovery.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveDR",
+            "ActiveCluster",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved recovery readiness.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "Government shared cloud modernization",
+        "use_case_id": "government-02",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "agencies",
+            "label": "Government agencies",
+            "role": "Independent service owners"
+          },
+          {
+            "id": "portal",
+            "label": "Service catalog",
+            "role": "Approved workload and storage request"
+          },
+          {
+            "id": "fusion",
+            "label": "Everpure Fusion",
+            "role": "Policy-based fleet provisioning"
+          },
+          {
+            "id": "array",
+            "label": "FlashArray",
+            "role": "Transactional storage"
+          },
+          {
+            "id": "blade",
+            "label": "FlashBlade",
+            "role": "Unstructured data"
+          },
+          {
+            "id": "px",
+            "label": "Portworx",
+            "role": "Kubernetes data services"
+          },
+          {
+            "id": "ops",
+            "label": "Operations",
+            "role": "Monitoring and protection policies"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "agencies",
+            "target": "portal",
+            "label": "Request"
+          },
+          {
+            "id": "e2",
+            "source": "portal",
+            "target": "fusion",
+            "label": "Storage policy"
+          },
+          {
+            "id": "e3",
+            "source": "fusion",
+            "target": "array",
+            "label": "Provision eligible array storage"
+          },
+          {
+            "id": "e4",
+            "source": "fusion",
+            "target": "blade",
+            "label": "Manage supported fleet services"
+          },
+          {
+            "id": "e5",
+            "source": "portal",
+            "target": "px",
+            "label": "Kubernetes storage request"
+          },
+          {
+            "id": "e6",
+            "source": "array",
+            "target": "ops",
+            "label": "Telemetry and protection"
+          },
+          {
+            "id": "e7",
+            "source": "blade",
+            "target": "ops",
+            "label": "Telemetry and protection"
+          },
+          {
+            "id": "e8",
+            "source": "px",
+            "target": "ops",
+            "label": "Platform monitoring"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Request a service",
+            "description": "An agency selects an approved service class.",
+            "active_nodes": [
+              "agencies",
+              "portal"
+            ],
+            "active_edges": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Apply policies",
+            "description": "Supported array provisioning uses Fusion; Kubernetes provisioning follows its own approved path.",
+            "active_nodes": [
+              "portal",
+              "fusion",
+              "px"
+            ],
+            "active_edges": [
+              "e2",
+              "e5"
+            ]
+          },
+          {
+            "title": "Match workloads",
+            "description": "Transactional and unstructured workloads use appropriately sized storage services.",
+            "active_nodes": [
+              "fusion",
+              "array",
+              "blade",
+              "px"
+            ],
+            "active_edges": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "title": "Operate and protect",
+            "description": "Shared operations monitor infrastructure while agency access remains governed separately.",
+            "active_nodes": [
+              "array",
+              "blade",
+              "px",
+              "ops"
+            ],
+            "active_edges": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "limitations": "Agency isolation, service levels, governance and data residency depend on the full architecture and policies."
+      },
+      "future_outlook": {
+        "near_term": "Consolidate shared storage and improve data protection.",
+        "mid_term": "Scale governed sovereign AI and self-service platforms.",
+        "long_term": "Move toward policy-driven government data services across approved environments."
+      },
+      "customer_stories": [
+        {
+          "customer": "Maryland Department of Information Technology",
+          "summary": "Modernizes shared government storage with Evergreen//One and FlashArray//X.",
+          "source_url": "https://www.everpuredata.com/customers/maryland-doit.html",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        },
+        {
+          "customer": "Singapore government ministry",
+          "summary": "FlashArray and FlashBlade support AI-ready public-sector infrastructure modernization.",
+          "source_url": "https://www.everpuredata.com/uk/customers/singapore-government-ministry.html",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 2,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "drafted_in_conversation_scope_accepted_individual_review_pending",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare & Life Sciences",
+      "headline": "Powering the data behind better patient care.",
+      "overview": "Data infrastructure supporting clinical applications, imaging, research and healthcare service continuity.",
+      "photography_brief": "Modern radiology suite with abstract anonymized scans.",
+      "challenges": [
+        "Continuous clinical system availability",
+        "Growing imaging and research data",
+        "Sensitive patient data protection",
+        "AI and high-performance research demand"
+      ],
+      "use_cases": [
+        {
+          "id": "healthcare-01",
+          "title": "Electronic Health Records (EHR)",
+          "business_challenge": "Ensure responsive access to clinical records.",
+          "infrastructure_requirements": "Low-latency databases; supported clinical platform configuration; resilience.",
+          "technology_fit": [
+            "FlashArray//X",
+            "FlashArray//XL",
+            "ActiveCluster",
+            "Evergreen"
+          ],
+          "expected_business_value": "Improved application availability and clinical data access.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-02",
+          "title": "Medical Imaging & PACS",
+          "business_challenge": "Manage growing MRI, CT and X-ray repositories.",
+          "infrastructure_requirements": "PACS-compatible storage; parallel image retrieval; archive tier and retention.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade//S",
+            "FlashBlade//E"
+          ],
+          "expected_business_value": "Scalable imaging repositories and responsive retrieval.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-03",
+          "title": "AI-Powered Diagnostics",
+          "business_challenge": "Enable imaging AI and clinical support workloads.",
+          "infrastructure_requirements": "GPU data throughput; model data access; persistent workloads.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable training and inference infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-04",
+          "title": "Genomics & Precision Medicine",
+          "business_challenge": "Process large genomic datasets.",
+          "infrastructure_requirements": "Parallel file access; metadata performance; compute integration.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//EXA",
+            "AIRI"
+          ],
+          "expected_business_value": "Scalable research data processing.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-05",
+          "title": "Digital Hospitals & Connected Healthcare",
+          "business_challenge": "Support connected devices and digital health applications.",
+          "infrastructure_requirements": "Resilient databases; IoT repositories; persistent Kubernetes workloads.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable connected health infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-06",
+          "title": "National Health Data Platforms",
+          "business_challenge": "Support sharing and consolidation across providers.",
+          "infrastructure_requirements": "Approved interoperability services; data access policies; scalable storage.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Everpure Fusion"
+          ],
+          "expected_business_value": "Simpler infrastructure operations and scalable repositories.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Discover and classify sensitive data in supported healthcare repositories.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-07",
+          "title": "Pharmaceutical Research & Drug Discovery",
+          "business_challenge": "Support computational simulations and AI research.",
+          "infrastructure_requirements": "HPC/GPU integration; parallel datasets; checkpoint storage.",
+          "technology_fit": [
+            "FlashBlade//EXA",
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable research infrastructure and data access.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "healthcare-08",
+          "title": "Healthcare Cyber Resilience & Business Continuity",
+          "business_challenge": "Recover critical systems after cyber incidents or outages.",
+          "infrastructure_requirements": "Protected backup; replication; tested clinical downtime procedures.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveCluster",
+            "ActiveDR",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved continuity and recovery readiness.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "Medical imaging storage and retrieval",
+        "use_case_id": "healthcare-02",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "scan",
+            "label": "Imaging modality",
+            "role": "CT, MRI or X-ray produces images"
+          },
+          {
+            "id": "pacs",
+            "label": "PACS application",
+            "role": "Indexes and manages medical images"
+          },
+          {
+            "id": "array",
+            "label": "FlashArray",
+            "role": "PACS database / eligible transactional workload"
+          },
+          {
+            "id": "blade",
+            "label": "FlashBlade",
+            "role": "Eligible imaging repository"
+          },
+          {
+            "id": "viewer",
+            "label": "Clinical viewer",
+            "role": "Authorized image retrieval"
+          },
+          {
+            "id": "backup",
+            "label": "Protected recovery",
+            "role": "Configured snapshots and backup"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "scan",
+            "target": "pacs",
+            "label": "DICOM ingest"
+          },
+          {
+            "id": "e2",
+            "source": "pacs",
+            "target": "array",
+            "label": "Index and metadata"
+          },
+          {
+            "id": "e3",
+            "source": "pacs",
+            "target": "blade",
+            "label": "Image data"
+          },
+          {
+            "id": "e4",
+            "source": "array",
+            "target": "viewer",
+            "label": "Search"
+          },
+          {
+            "id": "e5",
+            "source": "blade",
+            "target": "viewer",
+            "label": "Retrieve image"
+          },
+          {
+            "id": "e6",
+            "source": "blade",
+            "target": "backup",
+            "label": "Recovery copy"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Create study",
+            "description": "An imaging device sends an anonymized illustrative study to PACS.",
+            "active_nodes": [
+              "scan",
+              "pacs"
+            ],
+            "active_edges": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Store and index",
+            "description": "PACS routes image data and metadata to compatible storage.",
+            "active_nodes": [
+              "pacs",
+              "array",
+              "blade"
+            ],
+            "active_edges": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "title": "Retrieve images",
+            "description": "The authorized clinical viewer requests a study through the application.",
+            "active_nodes": [
+              "array",
+              "blade",
+              "viewer"
+            ],
+            "active_edges": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "title": "Protect data",
+            "description": "Configured backup and recovery policies protect the imaging repository.",
+            "active_nodes": [
+              "blade",
+              "backup"
+            ],
+            "active_edges": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "PACS/DICOM compatibility, patient consent, privacy, clinical validation and clinical downtime processes are separate requirements."
+      },
+      "future_outlook": {
+        "near_term": "Modernize EHR and imaging repositories.",
+        "mid_term": "Scale governed clinical AI and research pipelines.",
+        "long_term": "Explore integrated precision medicine and multi-provider data services."
+      },
+      "customer_stories": [
+        {
+          "customer": "University of Kansas Health System",
+          "summary": "FlashArray//X supports Epic databases; FlashArray//C supports virtualized jobs and backup.",
+          "source_url": "https://www.everpuredata.com/it/customers/universityofkansashealthsystem.html",
+          "metrics": [
+            {
+              "value": "93%",
+              "label": "Reported reduction in Epic report run time"
+            },
+            {
+              "value": "Minutes",
+              "label": "Reported database recovery instead of hours or days"
+            }
+          ],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 1,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "drafted_in_conversation_scope_accepted_individual_review_pending",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "aviation",
+      "name": "Aviation & Transportation",
+      "headline": "Keeping the world moving. Powered by data.",
+      "overview": "Resilient data infrastructure for airports, airlines, aircraft maintenance and transport networks.",
+      "photography_brief": "Aircraft maintenance hangar or airport terminal.",
+      "challenges": [
+        "Always-on airport and airline applications",
+        "High-volume engineering and telemetry data",
+        "Maintenance and operational optimization",
+        "Recovery across distributed facilities"
+      ],
+      "use_cases": [
+        {
+          "id": "aviation-01",
+          "title": "Airport Operational Systems",
+          "business_challenge": "Maintain flight information, baggage and resource systems.",
+          "infrastructure_requirements": "Resilient transactional databases; supported availability architecture.",
+          "technology_fit": [
+            "FlashArray//X",
+            "ActiveCluster",
+            "Evergreen"
+          ],
+          "expected_business_value": "Improved operational application availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-02",
+          "title": "Intelligent Airport & Digital Twin",
+          "business_challenge": "Analyze operational, sensor and geospatial data.",
+          "infrastructure_requirements": "Streaming integration; high-throughput historical datasets; persistent services.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashArray",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable infrastructure for airport analytics and simulations.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-03",
+          "title": "Aircraft Predictive Maintenance",
+          "business_challenge": "Analyze aircraft telemetry and maintenance history.",
+          "infrastructure_requirements": "Parallel dataset access; GPU infrastructure; scalable model pipelines.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Infrastructure supporting maintenance predictions.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-04",
+          "title": "Intelligent MRO & Engineering",
+          "business_challenge": "Manage manuals, inspection imagery and maintenance workflows.",
+          "infrastructure_requirements": "Document and image storage; database performance; governed AI data pipelines.",
+          "technology_fit": [
+            "FlashBlade",
+            "FlashArray",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Responsive engineering data access and AI workflow support.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Stream",
+              "role": "Prepare approved maintenance manuals and records for search and AI.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-05",
+          "title": "Airline Digital Services & Reservation Systems",
+          "business_challenge": "Handle high-volume booking, check-in and ticketing.",
+          "infrastructure_requirements": "Low-latency databases; availability and application scaling.",
+          "technology_fit": [
+            "FlashArray//X",
+            "FlashArray//XL",
+            "ActiveCluster",
+            "Portworx"
+          ],
+          "expected_business_value": "Improved transactional performance and availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-06",
+          "title": "Airport Video Analytics & Security",
+          "business_challenge": "Store continuous video and support authorized analytics.",
+          "infrastructure_requirements": "Sustained ingestion; retention capacity; GPU access.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//E",
+            "AI infrastructure"
+          ],
+          "expected_business_value": "Scalable video repositories and analytical data access.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-07",
+          "title": "Intelligent Transportation & Logistics",
+          "business_challenge": "Process fleet telemetry, cargo and rail data.",
+          "infrastructure_requirements": "Operational databases; historical telemetry; cloud-native applications.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable fleet and logistics data infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "aviation-08",
+          "title": "Aviation Cyber Resilience & Business Continuity",
+          "business_challenge": "Recover critical transport applications and data.",
+          "infrastructure_requirements": "Protected snapshots; replicated storage; validated service recovery.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveCluster",
+            "ActiveDR",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved operational recoverability.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "AI-assisted aircraft maintenance workflow",
+        "use_case_id": "aviation-04",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "input",
+            "label": "Maintenance data",
+            "role": "Manuals, inspections and work orders"
+          },
+          {
+            "id": "ingest",
+            "label": "MRO application",
+            "role": "Ingest approved records"
+          },
+          {
+            "id": "blade",
+            "label": "FlashBlade",
+            "role": "Document and imagery repository"
+          },
+          {
+            "id": "array",
+            "label": "FlashArray",
+            "role": "Work order and parts database"
+          },
+          {
+            "id": "ai",
+            "label": "AI service",
+            "role": "External retrieval and AI application on supported compute"
+          },
+          {
+            "id": "human",
+            "label": "Maintenance engineer",
+            "role": "Reviews evidence and approves actions"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "input",
+            "target": "ingest",
+            "label": "Approved data"
+          },
+          {
+            "id": "e2",
+            "source": "ingest",
+            "target": "blade",
+            "label": "Documents and images"
+          },
+          {
+            "id": "e3",
+            "source": "ingest",
+            "target": "array",
+            "label": "Work order records"
+          },
+          {
+            "id": "e4",
+            "source": "blade",
+            "target": "ai",
+            "label": "Authorized context"
+          },
+          {
+            "id": "e5",
+            "source": "array",
+            "target": "ai",
+            "label": "Operational context"
+          },
+          {
+            "id": "e6",
+            "source": "ai",
+            "target": "human",
+            "label": "Advisory output"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Collect maintenance context",
+            "description": "An illustrative work order is associated with approved manuals and inspection records.",
+            "active_nodes": [
+              "input",
+              "ingest"
+            ],
+            "active_edges": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Store the data",
+            "description": "Separate transactional records and unstructured engineering content where appropriate.",
+            "active_nodes": [
+              "ingest",
+              "blade",
+              "array"
+            ],
+            "active_edges": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "title": "Prepare AI context",
+            "description": "The external AI service retrieves authorized records from suitable data infrastructure.",
+            "active_nodes": [
+              "blade",
+              "array",
+              "ai"
+            ],
+            "active_edges": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "title": "Engineer reviews",
+            "description": "Qualified personnel verify the recommendation and decide the next action.",
+            "active_nodes": [
+              "ai",
+              "human"
+            ],
+            "active_edges": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "AI output is advisory. Approved maintenance documentation, certified tools and qualified personnel govern actual maintenance and release decisions."
+      },
+      "future_outlook": {
+        "near_term": "Improve availability of airport and maintenance systems.",
+        "mid_term": "Scale digital twins and governed maintenance AI.",
+        "long_term": "Explore connected engineering and operational data services across transport networks."
+      },
+      "customer_stories": [
+        {
+          "customer": "CSX",
+          "summary": "Portworx customer directory documents a rail infrastructure modernization from VMs to Kubernetes.",
+          "source_url": "https://portworx.com/customers/",
+          "metrics": [],
+          "scope": "transportation reference; directory link, use exact story link after validation",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 1,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "drafted_in_conversation_scope_accepted_individual_review_pending",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "energy",
+      "name": "Energy, Oil & Gas",
+      "headline": "Powering energy. Enabling intelligence.",
+      "overview": "High-throughput scientific and operational data infrastructure across exploration, production, pipelines and energy services.",
+      "photography_brief": "Industrial refinery or seismic visualization, no operational secrets.",
+      "challenges": [
+        "Massive seismic and simulation datasets",
+        "Industrial telemetry and inspection growth",
+        "Critical operational continuity",
+        "Infrastructure sustainability"
+      ],
+      "use_cases": [
+        {
+          "id": "energy-01",
+          "title": "Seismic Data Processing & Exploration",
+          "business_challenge": "Process large geological and seismic datasets.",
+          "infrastructure_requirements": "Parallel read/write throughput; HPC compute integration; scratch and checkpoint data.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//EXA"
+          ],
+          "expected_business_value": "Scalable scientific processing infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-02",
+          "title": "Reservoir Simulation & Engineering",
+          "business_challenge": "Support compute-intensive reservoir models.",
+          "infrastructure_requirements": "Parallel file access; metadata throughput; checkpoint storage.",
+          "technology_fit": [
+            "FlashBlade//EXA",
+            "FlashArray",
+            "HPC infrastructure"
+          ],
+          "expected_business_value": "Responsive engineering data workflows.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-03",
+          "title": "AI-Powered Predictive Maintenance",
+          "business_challenge": "Analyze refinery, rig and production equipment telemetry.",
+          "infrastructure_requirements": "Historical sensor data; GPU data pipelines; persistent application volumes.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Infrastructure supporting maintenance analytics.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-04",
+          "title": "Pipeline Inspection & Asset Integrity",
+          "business_challenge": "Process inspection imagery and condition data.",
+          "infrastructure_requirements": "Large file/object repository; high-throughput analytics; metadata database.",
+          "technology_fit": [
+            "FlashBlade",
+            "FlashArray",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable inspection analytics and data retrieval.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Classify and contextualize supported inspection repositories.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-05",
+          "title": "Digital Oilfields & Industrial Digital Twins",
+          "business_challenge": "Support virtual models of industrial assets.",
+          "infrastructure_requirements": "Operational databases; IoT history; analytics compute and application storage.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable simulation and operational analytics.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-06",
+          "title": "Energy Management & Sustainability Analytics",
+          "business_challenge": "Analyze emissions, power consumption and environmental metrics.",
+          "infrastructure_requirements": "Historical data repositories; governed reporting pipelines; efficient storage.",
+          "technology_fit": [
+            "FlashBlade",
+            "FlashArray",
+            "Portworx",
+            "Evergreen"
+          ],
+          "expected_business_value": "Scalable reporting and potential infrastructure efficiency.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-07",
+          "title": "Critical Operational Systems Modernization",
+          "business_challenge": "Modernize ERP, historians and production applications.",
+          "infrastructure_requirements": "Transactional storage; supported historian integration; lifecycle management.",
+          "technology_fit": [
+            "FlashArray//X",
+            "FlashArray//XL",
+            "Everpure Fusion",
+            "Evergreen"
+          ],
+          "expected_business_value": "Improved performance and management simplicity.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "energy-08",
+          "title": "Energy Infrastructure Cyber Resilience & DR",
+          "business_challenge": "Recover essential applications and industrial records.",
+          "infrastructure_requirements": "Protected backup; recovery separation; site replication and tested procedures.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveCluster",
+            "ActiveDR",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved recovery readiness.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "Seismic data processing pipeline",
+        "use_case_id": "energy-01",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "survey",
+            "label": "Seismic survey",
+            "role": "Approved geological data"
+          },
+          {
+            "id": "ingest",
+            "label": "Ingestion service",
+            "role": "Validate and stage survey data"
+          },
+          {
+            "id": "blade",
+            "label": "FlashBlade",
+            "role": "High-throughput shared datasets"
+          },
+          {
+            "id": "hpc",
+            "label": "HPC compute",
+            "role": "External seismic processing jobs"
+          },
+          {
+            "id": "results",
+            "label": "Processed datasets",
+            "role": "Images and interpretation inputs"
+          },
+          {
+            "id": "expert",
+            "label": "Geoscientist",
+            "role": "Reviews scientific results"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "survey",
+            "target": "ingest",
+            "label": "Survey data"
+          },
+          {
+            "id": "e2",
+            "source": "ingest",
+            "target": "blade",
+            "label": "Stage files"
+          },
+          {
+            "id": "e3",
+            "source": "blade",
+            "target": "hpc",
+            "label": "Parallel reads"
+          },
+          {
+            "id": "e4",
+            "source": "hpc",
+            "target": "blade",
+            "label": "Checkpoints and writes"
+          },
+          {
+            "id": "e5",
+            "source": "hpc",
+            "target": "results",
+            "label": "Processed output"
+          },
+          {
+            "id": "e6",
+            "source": "results",
+            "target": "expert",
+            "label": "Interpretation"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Ingest survey data",
+            "description": "Validated survey data enters a shared data repository.",
+            "active_nodes": [
+              "survey",
+              "ingest",
+              "blade"
+            ],
+            "active_edges": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "title": "Feed parallel processing",
+            "description": "External HPC jobs read seismic datasets from appropriately sized FlashBlade storage.",
+            "active_nodes": [
+              "blade",
+              "hpc"
+            ],
+            "active_edges": [
+              "e3"
+            ]
+          },
+          {
+            "title": "Write intermediate and final data",
+            "description": "Compute jobs store checkpoints and produce processed datasets.",
+            "active_nodes": [
+              "hpc",
+              "blade",
+              "results"
+            ],
+            "active_edges": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "title": "Interpret results",
+            "description": "Geoscientists review and interpret the processed outputs.",
+            "active_nodes": [
+              "results",
+              "expert"
+            ],
+            "active_edges": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "Compute, seismic processing algorithms and interpretation are external. No benchmark or throughput is asserted; size to the actual workload."
+      },
+      "future_outlook": {
+        "near_term": "Modernize scientific and operational data storage.",
+        "mid_term": "Expand AI asset integrity and digital oilfield platforms.",
+        "long_term": "Explore governed cross-site energy data services and HPC/AI convergence."
+      },
+      "customer_stories": [
+        {
+          "customer": "ROSEN Group",
+          "summary": "FlashArray, FlashBlade and Portworx support an AI platform for industrial pipeline inspections.",
+          "source_url": "https://portworx.com/customers/rosengroup/",
+          "metrics": [
+            {
+              "value": "70%",
+              "label": "Reported reduction in time to deliver analyses in the overall AI platform; pilot-phase context"
+            }
+          ],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        },
+        {
+          "customer": "UGI Corporation",
+          "summary": "Consolidated shared energy-company storage with FlashArray, FlashBlade and Commvault integration.",
+          "source_url": "https://www.everpuredata.com/la/customers/ugi-corporation.html",
+          "metrics": [
+            {
+              "value": "87%",
+              "label": "Reported data center rack-space reduction"
+            },
+            {
+              "value": "20%",
+              "label": "Reported faster backup processes"
+            }
+          ],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 2,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "drafted_in_conversation_scope_accepted_individual_review_pending",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "telecom",
+      "name": "Telecommunications",
+      "headline": "Beyond connectivity. Built for what’s next.",
+      "overview": "Data infrastructure for cloud-native telecom services, network analytics and enterprise cloud offerings.",
+      "photography_brief": "Telecom network facility and edge infrastructure.",
+      "challenges": [
+        "Stateful cloud-native network workloads",
+        "OSS/BSS availability",
+        "Growing telemetry and edge data",
+        "Recovery and data center efficiency"
+      ],
+      "use_cases": [
+        {
+          "id": "telecom-01",
+          "title": "5G & Next-Generation Network Infrastructure",
+          "business_challenge": "Support data growth and latency-sensitive network workloads.",
+          "infrastructure_requirements": "Workload-specific persistent storage; network and compute integration.",
+          "technology_fit": [
+            "FlashArray",
+            "Portworx Enterprise"
+          ],
+          "expected_business_value": "Scalable data infrastructure supporting network modernization.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-02",
+          "title": "Cloud-Native Network Functions (CNFs)",
+          "business_challenge": "Modernize eligible stateful network functions.",
+          "infrastructure_requirements": "Kubernetes persistent volumes; supported CNF stack; replication and backup.",
+          "technology_fit": [
+            "Portworx Enterprise",
+            "FlashArray",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Persistent data services and workload resilience.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-03",
+          "title": "OSS/BSS Modernization",
+          "business_challenge": "Maintain billing, provisioning and service assurance systems.",
+          "infrastructure_requirements": "Transactional database performance; redundant application architecture.",
+          "technology_fit": [
+            "FlashArray//X",
+            "FlashArray//XL",
+            "ActiveCluster",
+            "Evergreen"
+          ],
+          "expected_business_value": "Improved transaction and service availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-04",
+          "title": "AI-Powered Network Operations (AIOps)",
+          "business_challenge": "Analyze network telemetry and anomalies.",
+          "infrastructure_requirements": "Parallel historical data access; GPU compute; persistent AI services.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable AI and network analytics infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-05",
+          "title": "Telecom Edge Computing & IoT",
+          "business_challenge": "Manage distributed workloads and data at edge sites.",
+          "infrastructure_requirements": "Local persistent storage; constrained footprint; intermittent-connectivity planning.",
+          "technology_fit": [
+            "Portworx Edge",
+            "FlashArray where appropriate"
+          ],
+          "expected_business_value": "Simplified distributed application data management.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-06",
+          "title": "Telco Cloud & Sovereign AI Services",
+          "business_challenge": "Provide managed enterprise cloud and locally governed AI offerings.",
+          "infrastructure_requirements": "Tenant isolation; GPU data throughput; policy provisioning and persistent volumes.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Portworx",
+            "Everpure Fusion",
+            "AIRI"
+          ],
+          "expected_business_value": "Infrastructure supporting new managed services.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Context and governance for eligible enterprise AI services.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-07",
+          "title": "Sustainable Data Center Consolidation",
+          "business_challenge": "Reduce power, footprint and lifecycle complexity.",
+          "infrastructure_requirements": "Workload consolidation; energy measurement; non-disruptive lifecycle plan.",
+          "technology_fit": [
+            "DirectFlash",
+            "Evergreen",
+            "FlashArray",
+            "FlashBlade"
+          ],
+          "expected_business_value": "Potential efficiency and operational simplicity.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "telecom-08",
+          "title": "Telecom Cyber Resilience & Business Continuity",
+          "business_challenge": "Protect subscriber data and critical applications.",
+          "infrastructure_requirements": "Protected backups; storage replication; Kubernetes recovery plans.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveCluster",
+            "ActiveDR",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved recoverability.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery; separate from Portworx DR.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "Kubernetes application disaster recovery",
+        "use_case_id": "telecom-02",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "service",
+            "label": "Stateful telecom app",
+            "role": "Eligible CNF or service workload"
+          },
+          {
+            "id": "cluster",
+            "label": "Primary Kubernetes",
+            "role": "Application pods and persistent volumes"
+          },
+          {
+            "id": "px",
+            "label": "Portworx Enterprise",
+            "role": "Persistent data management"
+          },
+          {
+            "id": "dr",
+            "label": "Portworx DR",
+            "role": "Configured replication and recovery workflow"
+          },
+          {
+            "id": "secondary",
+            "label": "Secondary Kubernetes",
+            "role": "Recovery resources and target volumes"
+          },
+          {
+            "id": "verify",
+            "label": "Service verification",
+            "role": "Validate state and redirect traffic"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "service",
+            "target": "cluster",
+            "label": "App traffic"
+          },
+          {
+            "id": "e2",
+            "source": "cluster",
+            "target": "px",
+            "label": "Persistent volumes"
+          },
+          {
+            "id": "e3",
+            "source": "px",
+            "target": "dr",
+            "label": "Configured protection"
+          },
+          {
+            "id": "e4",
+            "source": "dr",
+            "target": "secondary",
+            "label": "Replicated data and recovery"
+          },
+          {
+            "id": "e5",
+            "source": "secondary",
+            "target": "verify",
+            "label": "Service checks"
+          },
+          {
+            "id": "e6",
+            "source": "verify",
+            "target": "service",
+            "label": "Controlled service routing"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Run stateful application",
+            "description": "The app operates on Kubernetes using persistent volumes.",
+            "active_nodes": [
+              "service",
+              "cluster",
+              "px"
+            ],
+            "active_edges": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "title": "Maintain recovery readiness",
+            "description": "Configured Portworx DR replicates eligible data to the secondary cluster.",
+            "active_nodes": [
+              "px",
+              "dr",
+              "secondary"
+            ],
+            "active_edges": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "title": "Simulate primary failure",
+            "description": "The incident triggers the approved recovery plan; no live systems are changed.",
+            "active_nodes": [
+              "cluster",
+              "dr"
+            ],
+            "active_edges": []
+          },
+          {
+            "title": "Recover and validate",
+            "description": "Bring up the app at the secondary site and verify state before restoring traffic.",
+            "active_nodes": [
+              "secondary",
+              "verify",
+              "service"
+            ],
+            "active_edges": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "Illustrate only an eligible stateful application, not the entire 5G core. DR mode, licensing, supported versions, network and traffic routing must be validated."
+      },
+      "future_outlook": {
+        "near_term": "Modernize OSS/BSS and stateful Kubernetes storage.",
+        "mid_term": "Expand distributed edge and managed AI/cloud services.",
+        "long_term": "Explore policy-driven data services for future network and AI workloads."
+      },
+      "customer_stories": [
+        {
+          "customer": "T-Mobile",
+          "summary": "Portworx supports persistent storage for stateful Kubernetes workloads and developer self-service.",
+          "source_url": "https://portworx.com/customers/t-mobile/",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        },
+        {
+          "customer": "KPN",
+          "summary": "Portworx supports sovereign on-premises Kubernetes, automated storage provisioning and data protection.",
+          "source_url": "https://portworx.com/customers/kpn/",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        },
+        {
+          "customer": "5G Networks",
+          "summary": "Everpure supported consolidation into a new Australian data center.",
+          "source_url": "https://www.everpuredata.com/au/customers/5g-networks.html",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 3,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "drafted_in_conversation_scope_accepted_individual_review_pending",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing & Industrial",
+      "headline": "Smarter factories. Stronger foundations.",
+      "overview": "Data infrastructure for connected manufacturing, engineering, visual inspection and production continuity.",
+      "photography_brief": "Modern production line and industrial vision camera.",
+      "challenges": [
+        "High-volume inspection imagery",
+        "Engineering simulation data growth",
+        "Distributed factory applications",
+        "Production continuity and cyber recovery"
+      ],
+      "use_cases": [
+        {
+          "id": "manufacturing-01",
+          "title": "Smart Factory & Industry 4.0",
+          "business_challenge": "Manage connected production and industrial IoT data.",
+          "infrastructure_requirements": "Operational databases; historical repositories; eligible edge persistent volumes.",
+          "technology_fit": [
+            "FlashArray",
+            "FlashBlade",
+            "Portworx Edge"
+          ],
+          "expected_business_value": "Scalable intelligent manufacturing infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-02",
+          "title": "AI-Powered Visual Quality Inspection",
+          "business_challenge": "Process high-resolution production images for defect analysis.",
+          "infrastructure_requirements": "Local inference compute; parallel image repositories; model pipeline storage.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "AIRI",
+            "Portworx"
+          ],
+          "expected_business_value": "High-throughput infrastructure supporting quality inspection.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-03",
+          "title": "Predictive Maintenance",
+          "business_challenge": "Analyze machine telemetry and historical records.",
+          "infrastructure_requirements": "Historical sensor storage; operational databases; GPU data access.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashArray",
+            "AIRI"
+          ],
+          "expected_business_value": "Infrastructure supporting equipment maintenance analytics.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-04",
+          "title": "Engineering Simulation & Product Design",
+          "business_challenge": "Support CAD, CAE, EDA and simulation workloads.",
+          "infrastructure_requirements": "Shared file access; high metadata throughput; HPC checkpoint storage.",
+          "technology_fit": [
+            "FlashBlade//S",
+            "FlashBlade//EXA",
+            "HPC infrastructure"
+          ],
+          "expected_business_value": "Scalable engineering workflows.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Data Intelligence",
+              "role": "Discover and classify supported engineering repositories.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-05",
+          "title": "Manufacturing Digital Twins",
+          "business_challenge": "Combine production, engineering and sensor data.",
+          "infrastructure_requirements": "Historical repositories; low-latency operational data; persistent app state.",
+          "technology_fit": [
+            "FlashBlade",
+            "FlashArray",
+            "Portworx"
+          ],
+          "expected_business_value": "Scalable simulation and optimization infrastructure.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-06",
+          "title": "ERP & MES Modernization",
+          "business_challenge": "Maintain responsive production, inventory and planning applications.",
+          "infrastructure_requirements": "Low-latency databases; supported application availability and backup.",
+          "technology_fit": [
+            "FlashArray//X",
+            "ActiveCluster",
+            "Evergreen"
+          ],
+          "expected_business_value": "Improved application performance and availability.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-07",
+          "title": "Factory Edge & Cloud-Native Modernization",
+          "business_challenge": "Manage distributed factory applications.",
+          "infrastructure_requirements": "Local persistent storage; centrally managed deployment policies; recovery plans.",
+          "technology_fit": [
+            "Portworx Edge",
+            "Portworx Enterprise",
+            "Everpure Fusion (supported central fleet)"
+          ],
+          "expected_business_value": "Consistent data services and simplified deployment.",
+          "evidence_status": "proposed_application",
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        },
+        {
+          "id": "manufacturing-08",
+          "title": "Manufacturing Cyber Resilience & Disaster Recovery",
+          "business_challenge": "Recover critical manufacturing data and applications.",
+          "infrastructure_requirements": "Protected backups; replication; isolated restore and validation.",
+          "technology_fit": [
+            "SafeMode",
+            "ActiveDR",
+            "ActiveCluster",
+            "Portworx Backup",
+            "Portworx Disaster Recovery"
+          ],
+          "expected_business_value": "Improved production recovery readiness.",
+          "evidence_status": "proposed_application",
+          "optional_portfolio_extensions": [
+            {
+              "technology": "Everpure Resilience",
+              "role": "Eligible VMware/FlashArray cyber recovery.",
+              "status": "proposed_addition_for_technical_review"
+            }
+          ],
+          "disclaimer": "Proposed technology application, not a documented deployment or guaranteed business outcome. Product sizing, compatibility, and service design require review."
+        }
+      ],
+      "interactive_architecture": {
+        "title": "AI-powered visual quality inspection",
+        "use_case_id": "manufacturing-02",
+        "status": "illustrative_not_live",
+        "nodes": [
+          {
+            "id": "camera",
+            "label": "Production camera",
+            "role": "Capture component image"
+          },
+          {
+            "id": "edge",
+            "label": "Edge inference service",
+            "role": "External computer vision inference"
+          },
+          {
+            "id": "px",
+            "label": "Portworx Edge",
+            "role": "Local persistent data for eligible container workloads"
+          },
+          {
+            "id": "blade",
+            "label": "FlashBlade",
+            "role": "Central image and training repository"
+          },
+          {
+            "id": "ai",
+            "label": "AI training platform",
+            "role": "External GPU model training and validation"
+          },
+          {
+            "id": "review",
+            "label": "Quality operator",
+            "role": "Review flagged component"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "camera",
+            "target": "edge",
+            "label": "Image"
+          },
+          {
+            "id": "e2",
+            "source": "edge",
+            "target": "px",
+            "label": "Persist local data"
+          },
+          {
+            "id": "e3",
+            "source": "px",
+            "target": "blade",
+            "label": "Approved transfer by application pipeline"
+          },
+          {
+            "id": "e4",
+            "source": "blade",
+            "target": "ai",
+            "label": "Training data"
+          },
+          {
+            "id": "e5",
+            "source": "ai",
+            "target": "edge",
+            "label": "Approved model deployment"
+          },
+          {
+            "id": "e6",
+            "source": "edge",
+            "target": "review",
+            "label": "Inspection result"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Capture and infer",
+            "description": "A sample component image is processed by an external inspection model.",
+            "active_nodes": [
+              "camera",
+              "edge"
+            ],
+            "active_edges": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Retain inspection data",
+            "description": "Eligible local state is persisted; approved data moves centrally through the application pipeline.",
+            "active_nodes": [
+              "edge",
+              "px",
+              "blade"
+            ],
+            "active_edges": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "title": "Improve the model",
+            "description": "Approved training data feeds external GPU compute; validated models are deployed separately.",
+            "active_nodes": [
+              "blade",
+              "ai",
+              "edge"
+            ],
+            "active_edges": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "title": "Review the result",
+            "description": "Quality personnel review the illustrative defect flag according to factory procedures.",
+            "active_nodes": [
+              "edge",
+              "review"
+            ],
+            "active_edges": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": "Inspection model and factory controls are external. Safety-critical control decisions require independent validation; show an illustrative operator review only."
+      },
+      "future_outlook": {
+        "near_term": "Modernize ERP/MES data and scalable inspection storage.",
+        "mid_term": "Expand edge AI and connected factory data pipelines.",
+        "long_term": "Explore governed multi-factory digital twins and AI-enabled engineering."
+      },
+      "customer_stories": [
+        {
+          "customer": "Nissan Australia",
+          "summary": "FlashArray//X and FlashBlade support manufacturing continuity and backup modernization.",
+          "source_url": "https://www.everpuredata.com/customers/nissan-australia.html",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        },
+        {
+          "customer": "Ford Motor Company",
+          "summary": "Portworx supports persistent storage, protection and DR for stateful Kubernetes workloads.",
+          "source_url": "https://portworx.com/customers/ford-motor-company/",
+          "metrics": [],
+          "scope": "direct industry reference",
+          "status": "published_vendor_case_study"
+        }
+      ],
+      "hero_indicators": [
+        {
+          "value": 8,
+          "label": "Proposed use cases",
+          "type": "content_count"
+        },
+        {
+          "value": 4,
+          "label": "Architecture walkthrough steps",
+          "type": "content_count"
+        },
+        {
+          "value": 2,
+          "label": "Published references (including adjacent references where labeled)",
+          "type": "content_count"
+        }
+      ],
+      "approval_status": "drafted_in_conversation_scope_accepted_individual_review_pending",
+      "future_outlook_status": "editorial_scenarios_not_forecasts"
+    }
+  ],
+  "limitations": [
+    "Only Immigration and Law Enforcement were individually explicitly approved; remaining sectors were drafted and accepted in aggregate scope.",
+    "Optional newer product mappings are additional suggestions based on official product pages, not prior user-approved changes.",
+    "Selected vendor stories were rechecked using public search results; not every earlier cited story or metric was independently verified, so omitted from this release master.",
+    "No direct immigration customer deployment identified in this review; only adjacent public-sector reference provided.",
+    "Aviation currently has a rail customer directory reference; confirm exact case link before public display.",
+    "Hero indicators are content counts, not verified external market statistics. External industry statistics, Arabic copy, imagery licenses, compatibility and public brand sign-off remain to be completed.",
+    "The eight flagship diagrams are structured step-by-step specifications; the other 55 use cases have requirements and product fit rather than fully specified node diagrams."
+  ]
+}
