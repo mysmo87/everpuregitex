@@ -2,7 +2,7 @@
 
 An interactive, industry-focused technology advisory experience. It shows how Everpure's technology portfolio supports different industries, business challenges and mission-critical workloads. It is not a storage product catalogue.
 
-**Status: Phase 2 (brand and visual identity).** The Everpure visual identity and the approved home design, Concept D "The Connected Data Universe", are in place. Industry content, learning materials and Copilot knowledge are still placeholders and come in later phases.
+**Status: Phase 3 (industry content).** The Everpure visual identity, the approved home design (Concept D) and Explore Industries are in place: eight industries, 63 use cases, each with challenges, use cases, an interactive architecture, published customer stories and an indicative outlook, in English and Arabic. Learning materials and Copilot knowledge are still placeholders and come in later phases.
 
 ## Landing page
 
@@ -10,7 +10,7 @@ Exactly three primary sections:
 
 | Section | View | Phase 1 state |
 |---|---|---|
-| Explore Industries | `industries` | 6 placeholder industry slots, each opening a placeholder detail panel |
+| Explore Industries | `industries` | Eight industries (63 use cases), each a five-tab page rendered from its own data file |
 | Explore Learning Paths | `learning` | 7 agreed topics (Enterprise Storage, AI Infrastructure, Cloud-Native Technologies, Kubernetes, Data Protection, Disaster Recovery, Business Continuity), no materials yet |
 | Ask AI Copilot | `ask` | Chat interface live; placeholder engine that guides visitors and claims no product knowledge |
 
@@ -25,7 +25,11 @@ everpuregitex/
     home-fx.js             home stage background: static honeycomb, touch ripple
     copilot.js             AI Copilot engine (placeholder; same reply format the chat UI expects)
     i18n.js                English and Arabic interface text (Arabic is provisional)
-    data/experience.js     content model: sections, industry slots, learning paths, copilot settings
+    data/experience.js     content model: sections, learning paths, copilot settings
+    data/industries.js     industry catalogue, product names, content types, industry page strings
+    data/industry-<id>.js  one content file per industry (sources, stats, challenges, use cases, architecture, stories, outlook)
+    industry.js, industry.css  the industry template (selection page and five-tab industry page)
+    qr.js                  QR codes for source links
     fonts/                 Inter and IBM Plex Sans Arabic, self-hosted (SIL Open Font License)
   server/                  Node.js static server + small JSON API, zero dependencies
     index.js, app.js, config.js, log.js
@@ -81,7 +85,7 @@ See `.env.example`: `PORT`, `LOG_LEVEL`, `TRUST_PROXY`, `KIOSK_TIMEZONE`, `KIOSK
 ## Where to change things in later phases
 
 - **Brand assets:** add Pure Sans to `fonts/`, swap the logo symbol and the Portworx placeholder mark (`.endorse-mark`) for the official files.
-- **Industry content:** fill the `industries` slots in `data/experience.js` and extend `renderIndustries` / `openIndustry` in `app.js`.
+- **Industry content:** edit `data/industry-<id>.js`; the template (`industry.js`) needs no change. Every item declares its type (proposed, documented, illustrative, context, indicative), every figure and story has a source, and `test/industries.test.js` checks these rules. Photography goes in `assets/industries/` with its licence in `data/industries.js`.
 - **Learning paths:** add modules to `learningPaths` in `data/experience.js` and extend `renderLearning` / `openPath`.
 - **AI Copilot:** replace `create().answer` in `copilot.js` with a knowledge-backed engine (for example a new server endpoint) that returns the same `{ blocks, actions, follow }` shape. The chat interface needs no change.
 - **Arabic:** every new interface string needs an entry in `i18n.js`; `test/experience.test.js` fails otherwise.

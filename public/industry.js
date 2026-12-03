@@ -312,7 +312,7 @@
   function storiesHTML(m, c) {
     const adjacent = c.stories.every(s => s.kind === 'documented') && c.storiesScope === 'adjacent';
     return `<div class="ix-lead-row"><p class="ix-lead">${esc(U('storiesLead'))}</p>${kindTag('documented')}</div>
-      ${adjacent ? `<p class="ix-callout">${ic('info')}<span>${esc(U('storiesNone'))}</span></p>` : ''}
+      ${c.storiesNote || adjacent ? `<p class="ix-callout">${ic('info')}<span>${esc(c.storiesNote ? L(c.storiesNote) : U('storiesNone'))}</span></p>` : ''}
       <div class="ix-st-grid">${c.stories.map((s, i) => { const o = S.story === s.id; return `
         <article class="ix-st${o ? ' open' : ''}${s.portworx ? ' px' : ''}" style="--i:${i}">
           <button class="ix-st-head" data-ix-story="${s.id}" aria-expanded="${o}">

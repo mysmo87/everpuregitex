@@ -29,7 +29,8 @@ test('no GDRFA, SAS, passport, aviation or journey concepts remain in the experi
   const banned = /gdrfa|\bsas\b|passport|boarding|stamp|destination|flight|aviation|fekra|create your own journey|session schedule|wizard/i; // GITEX 2026 is the event this kiosk is shown at (added on request)
   for (const f of files) {
     // provenance comments may name the source project; everything a visitor can see or run may not
-    const code = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+    const code = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '')
+      .replace(/<script src="data\/industry-[a-z-]+\.js"><\/script>/g, ''); // the agreed industries (aviation is one of them) load their own content files
     const hit = code.match(banned);
     assert.strictEqual(hit, null, `${f} mentions "${hit && hit[0]}"`);
   }

@@ -62,8 +62,10 @@
     government: { src: 'assets/industries/government.jpg', alt: { en: 'A city skyline at night', ar: 'أفق مدينة ليلاً' },
       credit: { author: 'Khanshahab06', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline_93.jpg' } },
     aviation: { src: 'assets/industries/aviation.jpg', alt: { en: 'An airport seen from the air at night', ar: 'مطار كما يبدو من الجو ليلاً' },
-      credit: { author: 'Mike McBey', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', page: 'https://commons.wikimedia.org/wiki/File:Barcelona_Airport_by_night_(46021906535).jpg' } }
-    /* law enforcement, healthcare, energy, telecommunications and manufacturing: licensed photography still to be supplied
+      credit: { author: 'Mike McBey', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', page: 'https://commons.wikimedia.org/wiki/File:Barcelona_Airport_by_night_(46021906535).jpg' } },
+    'law-enforcement': { src: 'assets/industries/law-enforcement.jpg', alt: { en: 'Operators at the emergency notification centre in Kraków', ar: 'موظفون في مركز بلاغات الطوارئ في كراكوف' },
+      credit: { author: 'Dawid Skalec', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Centrum_Powiadamiania_Ratunkowego_w_Krakowie_4.JPG' } }
+    /* healthcare, energy, telecommunications and manufacturing: licensed photography still to be supplied
        (the cards show a branded pattern until then) */
   };
 
@@ -72,7 +74,7 @@
     { id: 'immigration', num: '01', icon: 'passport', accent: '#FF7023', image: 'immigration', useCases: 8,
       title: { en: 'Immigration & Border Management', ar: 'الهجرة وإدارة الحدود' },
       tagline: { en: 'Trusted identities and secure crossings, on data that is always available.', ar: 'هويات موثوقة وعبور آمن، على بيانات متاحة دائماً.' } },
-    { id: 'law-enforcement', num: '02', icon: 'badge', accent: '#DEA193', image: null, useCases: 7,
+    { id: 'law-enforcement', num: '02', icon: 'badge', accent: '#DEA193', image: 'law-enforcement', useCases: 7,
       title: { en: 'Law Enforcement & Public Safety', ar: 'إنفاذ القانون والسلامة العامة' },
       tagline: { en: 'Evidence, video and investigations, protected and ready to analyse.', ar: 'أدلة ومقاطع فيديو وتحقيقات، محمية وجاهزة للتحليل.' } },
     { id: 'government', num: '03', icon: 'building', accent: '#FFB891', image: 'government', useCases: 8,
@@ -110,7 +112,7 @@
     hubText: { en: 'Choose an industry to see its challenges, where Everpure data infrastructure fits, and how organisations use it.', ar: 'اختر قطاعاً للتعرف على تحدياته، وموقع بنية Everpure للبيانات فيه، وكيف تستخدمها المؤسسات.' },
     explore: { en: 'Explore', ar: 'استكشف' },
     preparing: { en: 'Content in preparation', ar: 'المحتوى قيد الإعداد' },
-    preparingText: { en: 'This industry follows once the reference industry is approved.', ar: 'يُضاف هذا القطاع بعد اعتماد القطاع المرجعي.' },
+    preparingText: { en: 'This industry’s content is being prepared.', ar: 'محتوى هذا القطاع قيد الإعداد.' },
     useCasesN: { en: '{n} use cases', ar: '{n} حالات استخدام' },
     allIndustries: { en: 'All industries', ar: 'جميع القطاعات' },
     industries: { en: 'Industries', ar: 'القطاعات' },
