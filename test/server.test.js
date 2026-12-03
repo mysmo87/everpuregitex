@@ -41,3 +41,9 @@ test('rejects invalid configuration', () => {
   assert.throws(() => loadConfig({ IDLE_WARN_SECONDS: '90', IDLE_RESET_SECONDS: '60' }));
   assert.throws(() => loadConfig({ KIOSK_DEFAULT_LANG: 'fr' }));
 });
+
+test('the news endpoint answers even when news is not configured', async () => {
+  const res = await fetch(base + '/api/news');
+  assert.strictEqual(res.status, 200);
+  assert.deepStrictEqual(await res.json(), { status: 'disabled', items: [] });
+});

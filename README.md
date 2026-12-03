@@ -29,6 +29,8 @@ everpuregitex/
     fonts/                 Inter and IBM Plex Sans Arabic, self-hosted (SIL Open Font License)
   server/                  Node.js static server + small JSON API, zero dependencies
     index.js, app.js, config.js, log.js
+    news.js                live headlines for the news bar (RSS/Atom, read server-side)
+    news-sources.js        the news sources: add, remove or disable them here
   test/                    node:test suites (no network needed)
   railway.json             Railway build/deploy settings
   .env.example             runtime settings
@@ -38,6 +40,8 @@ everpuregitex/
 
 - `GET /api/health`: health check for the host.
 - `GET /api/config`: browser settings (time zone, starting language, idle timings, copilot mode). No secrets.
+- `GET /api/news`: the current headlines for the news bar.
+- `GET /api/news/sources`: each news source's status (live, cached, not working, needs configuration), its feeds and how many headlines it supplied.
 
 ## Run locally
 
@@ -53,7 +57,17 @@ npm test
 
 ## Settings
 
-See `.env.example`: `PORT`, `LOG_LEVEL`, `TRUST_PROXY`, `KIOSK_TIMEZONE`, `KIOSK_DEFAULT_LANG`, `IDLE_WARN_SECONDS`, `IDLE_RESET_SECONDS`.
+See `.env.example`: `PORT`, `LOG_LEVEL`, `TRUST_PROXY`, `KIOSK_TIMEZONE`, `KIOSK_DEFAULT_LANG`, `IDLE_WARN_SECONDS`, `IDLE_RESET_SECONDS`, and the `NEWS_*` settings below.
+
+## Event header and news bar
+
+- **GITEX 2026 badge, time and date:** in the header of every page and in the top bar of the home screen, beside the language switch. The clock uses `KIOSK_TIMEZONE` (Asia/Dubai by default); the date follows the visitor's language.
+- **News bar:** a slow crawl of live headlines across the top of every screen. Each headline shows its topic, publisher and date, and links to the publisher's own page.
+  - **Sources** (`server/news-sources.js`): Everpure's own blog and the Portworx blog first, then UAE and global technology outlets. The Everpure newsroom page has no feed yet; add one there when available.
+  - **Mix:** Everpure and Portworx 45%, AI infrastructure 25%, data, cloud-native and cyber resilience 15%, UAE digital economy 15%. Targets, not quotas: empty slots go to other relevant headlines, never to unrelated news.
+  - **Brand safety:** a headline that names a storage or data-platform competitor is never shown (`COMPETITORS` in `server/news.js`; add more with `NEWS_EXCLUDE_TERMS`). Sport, celebrity, politics, conflict, deals and crime are filtered out as well.
+  - **Nothing is invented:** headlines, links and dates come from the feeds; items without a date or with a link off the publisher's domain are dropped. When a source fails, its last headlines stay; when all fail, the disk cache (`NEWS_CACHE_FILE`) is shown, marked "Cached headlines". With nothing at all, the bar says headlines will appear when the kiosk is online.
+  - **Refresh:** every 30 minutes on the server (`NEWS_REFRESH_MINUTES`); the kiosk asks for the current result every 10 minutes.
 
 ## Visual identity (Phase 2)
 

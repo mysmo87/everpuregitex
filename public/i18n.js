@@ -24,6 +24,14 @@
     "Cancel": "إلغاء",
     "Reset": "إعادة الضبط",
 
+    // news bar
+    "Latest news": "آخر الأخبار",
+    "Live feed · updated {t}": "بث مباشر · آخر تحديث {t}",
+    "Cached headlines": "عناوين محفوظة",
+    "last update {t}": "آخر تحديث {t}",
+    "Loading the latest headlines…": "جارٍ تحميل آخر العناوين…",
+    "Headlines will appear here when the kiosk is online.": "تظهر العناوين هنا عند اتصال الجهاز بالإنترنت.",
+
     // home (Concept D)
     "Powering the data behind every industry.": "نُمكّن البيانات التي تقود كل قطاع.",
     "See how Everpure supports the workloads every industry depends on.": "اكتشف كيف تدعم Everpure الأعمال الحيوية التي يعتمد عليها كل قطاع.",

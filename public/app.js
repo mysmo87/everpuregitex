@@ -266,7 +266,7 @@ function setLang(lang, opts = {}) {
   applyStatic();
   if (changed && HOME_FX) HOME_FX.layout(); // the emblem and honeycomb mirror with the reading direction
   if ((!changed && !opts.force) || opts.render === false) return;
-  renderNav(); RENDER[state.view]();
+  renderNav(); RENDER[state.view](); NEWS.html = ''; renderTicker();
   if (!$('#chatLog .msg.user')) chatWelcome(); else setSuggestions(state.chat.follow);
   tickClock();
 }
@@ -277,7 +277,7 @@ function setLang(lang, opts = {}) {
 function resetExperience(silent) {
   ['modal', 'confirm', 'idle'].forEach(hideOverlay);
   state = freshState();
-  if (I18N.lang !== START_LANG) setLang(START_LANG, { render: false });
+  if (I18N.lang !== START_LANG) { setLang(START_LANG, { render: false }); NEWS.html = ''; renderTicker(); }
   renderNav();
   $('#chatInput').value = ''; chatWelcome();
   navigate('home');
@@ -336,10 +336,59 @@ document.addEventListener('keydown', e => {
 /* =====================================================================
    INIT
    ===================================================================== */
+/* clock: the header and the home stage each show the time and date in the kiosk's time zone */
 function tickClock() {
   const d = new Date(), tz = CONFIG.timezone || undefined;
-  $('#clockTime').innerHTML = `${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz })}<small>${String(d.getSeconds()).padStart(2, '0')}</small>`;
-  $('#clockDate').textContent = d.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz });
+  const time = `${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz })}<small>${String(d.getSeconds()).padStart(2, '0')}</small>`;
+  const date = d.toLocaleDateString(LOCALE(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz });
+  $$('.js-clock-time').forEach(el => { el.innerHTML = time; });
+  $$('.js-clock-date').forEach(el => { el.textContent = date; });
+}
+
+/* news bar: live headlines from GET /api/news (publishers' feeds, read server-side by server/news.js).
+   Nothing is made up: with no live or cached headlines the bar says so and tries again. */
+const NEWS = { data: null, loading: CONFIG.served, timer: 0, html: '' };
+const fmtNewsDate = (iso, lang) => { const d = new Date(iso), o = { day: 'numeric', month: 'short', timeZone: CONFIG.timezone || undefined }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString(lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', o); };
+const fmtNewsUpdated = iso => { const d = new Date(iso), tz = CONFIG.timezone || undefined, same = d.toLocaleDateString('en-GB', { timeZone: tz }) === new Date().toLocaleDateString('en-GB', { timeZone: tz }); return d.toLocaleString(LOCALE(), { ...(same ? {} : { day: 'numeric', month: 'short' }), hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }); };
+function tickerHTML() {
+  const run = inner => hidden => `<div class="tk-run"${hidden ? ' aria-hidden="true"' : ''}>${inner(hidden)}</div>`;
+  const live = NEWS.data && NEWS.data.items && NEWS.data.items.length ? NEWS.data : null;
+  if (live) {
+    const note = live.status === 'live' && live.updatedAt ? `<span class="tk-note tk-note-live">${esc(tr('Live feed · updated {t}', { t: fmtNewsUpdated(live.updatedAt) }))}</span>`
+      : `<span class="tk-note">${esc(tr('Cached headlines'))}${live.updatedAt ? ' · ' + esc(tr('last update {t}', { t: fmtNewsUpdated(live.updatedAt) })) : ''}</span>`;
+    return run(hidden => `${live.items.map(n => `<a class="tk-item" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" lang="${n.lang === 'ar' ? 'ar' : 'en'}" dir="${n.lang === 'ar' ? 'rtl' : 'ltr'}"${hidden ? ' tabindex="-1"' : ''}><span class="tk-cat tk-c-${esc(n.category)}">${esc(n.label)}</span><span class="tk-h">${esc(n.title)}</span><span class="tk-meta">${esc(n.source)} · <time datetime="${esc(n.publishedAt)}">${esc(fmtNewsDate(n.publishedAt, n.lang))}</time></span></a><i class="tk-sep" aria-hidden="true"></i>`).join('')}${note}<i class="tk-sep" aria-hidden="true"></i>`);
+  }
+  const msg = NEWS.loading ? tr('Loading the latest headlines…') : tr('Headlines will appear here when the kiosk is online.');
+  return run(() => `<span class="tk-note tk-note-wait">${esc(msg)}</span><i class="tk-sep" aria-hidden="true"></i>`);
+}
+// a constant, unhurried reading speed (about 3.9 rem a second) whatever the screen size or number of headlines
+function tickerPace() { const track = $('#tickerTrack'), run = track.firstElementChild; if (!run) return; const w = run.getBoundingClientRect().width, rem = parseFloat(getComputedStyle(document.documentElement).fontSize); if (w) track.style.animationDuration = `${(w / (rem * 3.9)).toFixed(1)}s`; }
+function renderTicker() {
+  const run = tickerHTML(), html = run(false) + run(true);
+  if (html === NEWS.html) return; // unchanged: keep the crawl running smoothly
+  NEWS.html = html; $('#tickerTrack').innerHTML = html; tickerPace();
+}
+function initTicker() {
+  renderTicker();
+  new ResizeObserver(tickerPace).observe($('#tickerTrack'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tickerPace);
+  loadNews();
+}
+/* the server refreshes its feeds every NEWS_REFRESH_MINUTES; the kiosk asks for the current result well within that */
+async function loadNews() {
+  clearTimeout(NEWS.timer);
+  if (!CONFIG.served) { NEWS.loading = false; renderTicker(); return; }
+  let next = 10 * 60000;
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const res = await fetch('api/news', { cache: 'no-store', signal: ctrl.signal });
+    const d = res.ok ? await res.json() : null;
+    if (d && d.items && d.items.length) { NEWS.data = d; NEWS.loading = false; next = Math.min(10, d.refreshMinutes || 30) * 60000; }
+    else if (d && d.status === 'loading') next = 20000; // the server is fetching its first headlines
+    else { NEWS.loading = false; next = 5 * 60000; } // nothing live or cached yet: keep what is shown and try again
+  } catch { NEWS.loading = false; next = 5 * 60000; } finally { clearTimeout(t); }
+  renderTicker();
+  NEWS.timer = setTimeout(loadNews, next);
 }
 async function loadRuntimeConfig() {
   if (!CONFIG.served) return;
@@ -361,6 +410,7 @@ async function init() {
   hydrateIcons(document);
   HOME_FX = window.EP_HOMEFX.create({ stage: $('#epStage'), bg: $('#epBg'), fx: $('#epFx'), reduced: REDUCED });
   chatInit();
+  initTicker();
   navigate('home');
   tickClock(); setInterval(tickClock, 1000);
   setInterval(idleTick, 1000);

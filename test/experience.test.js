@@ -23,9 +23,9 @@ test('learning paths cover the agreed topics; industry and path content are stil
   assert.strictEqual(DATA.copilot.knowledge, null);
 });
 
-test('no GDRFA, SAS, passport, aviation or event concepts remain in the experience', () => {
+test('no GDRFA, SAS, passport, aviation or journey concepts remain in the experience', () => {
   const files = ['index.html', 'app.js', 'copilot.js', 'i18n.js', 'styles.css', 'data/experience.js'];
-  const banned = /gdrfa|\bsas\b|passport|boarding|stamp|destination|flight|aviation|gitex|fekra|create your own journey|session schedule|wizard/i;
+  const banned = /gdrfa|\bsas\b|passport|boarding|stamp|destination|flight|aviation|fekra|create your own journey|session schedule|wizard/i; // GITEX 2026 is the event this kiosk is shown at (added on request)
   for (const f of files) {
     // provenance comments may name the source project; everything a visitor can see or run may not
     const code = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');

@@ -2,8 +2,10 @@
 /* HTTP layer: static experience files + a small JSON API.
      GET  /api/health   liveness/readiness for health checks
      GET  /api/config   runtime settings for the browser (no secrets)
+     GET  /api/news     live headlines for the news bar (see server/news.js)
+     GET  /api/news/sources  which news sources are working, cached or need configuration
    Reused from the GDRFA project's server/app.js (static serving, security headers,
-   gzip, path-traversal guard), without its passport, proposal, avatar, news and
+   gzip, path-traversal guard), without its passport, proposal, avatar and
    recommender endpoints. No framework: Node's http module keeps dependencies at zero. */
 
 const fs = require('fs');
@@ -46,7 +48,7 @@ function sendJson(res, status, body, extraHeaders = {}) {
   res.end(data);
 }
 
-function createApp({ config, logger, publicDir, version }) {
+function createApp({ config, logger, news = null, publicDir, version }) {
   const root = path.resolve(publicDir);
 
   function notFound(res) { sendJson(res, 404, { error: 'Not found' }); }
@@ -84,7 +86,11 @@ function createApp({ config, logger, publicDir, version }) {
       if (pathname.startsWith('/api/')) logger.info('http', { method: req.method, path: pathname, status: res.statusCode, ms: Date.now() - started });
     });
     try {
-      if (pathname === '/api/health') return sendJson(res, 200, { status: 'ok', version });
+      if (pathname === '/api/health') return sendJson(res, 200, { status: 'ok', version, news: news ? news.stats() : { enabled: false } });
+      if (pathname === '/api/news' || pathname === '/api/news/sources') {
+        if (!news) return sendJson(res, 200, { status: 'disabled', items: [] });
+        return sendJson(res, 200, pathname === '/api/news' ? news.snapshot() : news.sourceReport());
+      }
       if (pathname === '/api/config') {
         const k = config.kiosk;
         return sendJson(res, 200, {

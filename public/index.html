@@ -18,6 +18,12 @@
 <div class="bg-fx" aria-hidden="true"></div>
 
 <div class="app" id="app">
+  <!-- ================= NEWS BAR: live headlines from GET /api/news ================= -->
+  <div class="ticker" id="ticker" role="region" aria-label="Latest news" data-i18n-aria="Latest news">
+    <span class="tk-label"><i class="tk-dot" aria-hidden="true"></i><span data-i18n="Latest news">Latest news</span></span>
+    <div class="tk-viewport"><div class="tk-track" id="tickerTrack"></div></div>
+  </div>
+
   <!-- ================= HEADER ================= -->
   <header class="top">
     <button class="brand" data-action="nav" data-view="home" aria-label="Home" data-i18n-aria="Home">
@@ -25,10 +31,11 @@
     </button>
     <nav class="top-nav" id="topNav" aria-label="Main navigation" data-i18n-aria="Main navigation"></nav>
     <div class="clock" aria-live="off">
-      <div class="clock-time" id="clockTime">--:--</div>
-      <div class="clock-date" id="clockDate">&nbsp;</div>
+      <div class="clock-time js-clock-time">--:--</div>
+      <div class="clock-date js-clock-date">&nbsp;</div>
     </div>
     <button class="lang-btn" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
+    <span class="gitex-badge" lang="en" dir="ltr">GITEX 2026</span>
   </header>
 
   <!-- ================= RAIL ================= -->
@@ -48,7 +55,14 @@
         <svg class="ep-emblem" viewBox="0 0 33.6 30.3" aria-hidden="true"><use href="#ep-emblem"/></svg>
         <div class="ep-top">
           <svg class="ep-logo" viewBox="0 0 177 31" role="img" aria-label="Everpure"><use href="#ep-logo"/></svg>
-          <button class="ep-lang" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
+          <div class="ep-top-end">
+            <div class="clock ep-clock" aria-live="off">
+              <div class="clock-time js-clock-time">--:--</div>
+              <div class="clock-date js-clock-date">&nbsp;</div>
+            </div>
+            <button class="ep-lang" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
+            <span class="gitex-badge" lang="en" dir="ltr">GITEX 2026</span>
+          </div>
         </div>
         <div class="ep-copy">
           <h1 id="homeTitle" data-i18n="Powering the data behind every industry.">Powering the data behind every industry.</h1>
