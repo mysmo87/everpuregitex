@@ -2,7 +2,7 @@
 
 An interactive, industry-focused technology advisory experience. It shows how Everpure's technology portfolio supports different industries, business challenges and mission-critical workloads. It is not a storage product catalogue.
 
-**Status: Phase 1 (foundation).** Structure, navigation, motion and the AI Copilot interface are in place. Branding, visual identity, industry content, learning materials and Copilot knowledge are placeholders and come in later phases.
+**Status: Phase 2 (brand and visual identity).** The Everpure visual identity and the approved home design, Concept D "The Connected Data Universe", are in place. Industry content, learning materials and Copilot knowledge are still placeholders and come in later phases.
 
 ## Landing page
 
@@ -19,13 +19,14 @@ Exactly three primary sections:
 ```
 everpuregitex/
   public/                  static experience (no build step)
-    index.html             shell: header, rail, four views, chat template, overlays
-    styles.css             layout, motion and components on placeholder colour tokens
-    app.js                 navigation, views, overlays, idle reset, language switch, chat UI
+    index.html             shell: logo sprite, header, rail, home stage, four views, chat template, overlays
+    styles.css             Everpure tokens, home stage, layout, motion and components
+    app.js                 navigation, views, card-to-page transition, overlays, idle reset, language switch, chat UI
+    home-fx.js             home stage background: static honeycomb, touch ripple
     copilot.js             AI Copilot engine (placeholder; same reply format the chat UI expects)
     i18n.js                English and Arabic interface text (Arabic is provisional)
     data/experience.js     content model: sections, industry slots, learning paths, copilot settings
-    fonts/                 Inter, self-hosted (SIL Open Font License, see Inter-OFL.txt)
+    fonts/                 Inter and IBM Plex Sans Arabic, self-hosted (SIL Open Font License)
   server/                  Node.js static server + small JSON API, zero dependencies
     index.js, app.js, config.js, log.js
   test/                    node:test suites (no network needed)
@@ -54,9 +55,18 @@ npm test
 
 See `.env.example`: `PORT`, `LOG_LEVEL`, `TRUST_PROXY`, `KIOSK_TIMEZONE`, `KIOSK_DEFAULT_LANG`, `IDLE_WARN_SECONDS`, `IDLE_RESET_SECONDS`.
 
+## Visual identity (Phase 2)
+
+- **Home, Concept D:** a fixed 16:9 stage sized in container units, so a 1080p screen and a 4K screen show the same composition. Headline "Powering the data behind every industry.", the official emblem with one soft light, a restrained honeycomb, and three large cards. Nothing moves while the screen is idle; touching the background sends a ripple through the honeycomb, and the ripple loop stops when it fades. Choosing a card opens its section from the card's own shape. Arabic mirrors the layout. Portrait and narrow screens get a single-column fallback.
+- **Palette:** Everpure tokens at the top of `styles.css` (warm black `#0F0E0D`, orange `#FF7023` as the only accent, cream `#FFF5E3` text, mint `#C5E4CC` for the AI spark only).
+- **Type:** Inter stands in for Pure Sans (the font stack already names "Pure Sans" first, so the official files take over once added to `fonts/` with an `@font-face`). IBM Plex Sans Arabic for Arabic. Both are self-hosted for offline kiosks.
+- **Logo:** the official artwork from everpuredata.com, as an SVG symbol in `index.html` with the wordmark in `currentColor`. Replace it with the brand portal master when supplied.
+- **Portworx:** an endorsed sub-brand ("Portworx by Everpure"), shown only on the relevant learning paths (`endorsedBy` in `data/experience.js`), never on the landing page. The mark is a placeholder until the official one is supplied.
+- **Reduced motion:** the system setting turns off entrance animations, ripples and the card transition.
+
 ## Where to change things in later phases
 
-- **Branding:** replace the colour tokens at the top of `styles.css`, the `.brand-mark` placeholder in `index.html`, and the typography variables.
+- **Brand assets:** add Pure Sans to `fonts/`, swap the logo symbol and the Portworx placeholder mark (`.endorse-mark`) for the official files.
 - **Industry content:** fill the `industries` slots in `data/experience.js` and extend `renderIndustries` / `openIndustry` in `app.js`.
 - **Learning paths:** add modules to `learningPaths` in `data/experience.js` and extend `renderLearning` / `openPath`.
 - **AI Copilot:** replace `create().answer` in `copilot.js` with a knowledge-backed engine (for example a new server endpoint) that returns the same `{ blocks, actions, follow }` shape. The chat interface needs no change.

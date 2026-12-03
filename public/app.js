@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   EVERPURE EXPERIENCE: APP SHELL (Phase 1)
+   EVERPURE EXPERIENCE: APP SHELL
    Reused from the GDRFA project's app.js: utilities, icon set, view navigation and
    transitions, overlays (modal, confirm, idle), toast, inactivity reset, the
    English/Arabic switch and the AI Copilot chat interface.
@@ -62,10 +62,17 @@ const ICONS = {
   book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
   lab: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 3v3M21 12h-3"/>',
-  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"/>'
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"/>',
+  building: '<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M13 10h3M13 13h3M13 16h3M7 12h1M7 15h1"/>',
+  openbook: '<path d="M12 6.5C10 4.8 7 4.3 3.5 4.8v13c3.5-.5 6.5 0 8.5 1.7 2-1.7 5-2.2 8.5-1.7v-13c-3.5-.5-6.5 0-8.5 1.7zM12 6.5v13"/>'
 };
+/* the Everpure AI spark: two filled four-point stars, orange and mint, as on everpuredata.com */
+const AI_SPARK = '<svg class="ic ic-aispark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF7023" d="M10 2.5c.6 4.6 2.6 6.6 7.2 7.2-4.6.6-6.6 2.6-7.2 7.2-.6-4.6-2.6-6.6-7.2-7.2 4.6-.6 6.6-2.6 7.2-7.2z"/><path fill="#C5E4CC" d="M18 13.5c.3 2.4 1.3 3.4 3.7 3.7-2.4.3-3.4 1.3-3.7 3.7-.3-2.4-1.3-3.4-3.7-3.7 2.4-.3 3.4-1.3 3.7-3.7z"/></svg>';
 const ic = (name, cls = '') => `<svg class="ic ic-${name} ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.spark}</svg>`;
 function hydrateIcons(root) { $$('[data-icon]', root).forEach(n => { if (!n.querySelector('svg')) n.insertAdjacentHTML('afterbegin', ic(n.dataset.icon)); }); }
+const iconOrSpark = name => (name === 'aispark' ? AI_SPARK : ic(name));
+/* endorsed sub-brand lockup, e.g. "Portworx by Everpure" (placeholder mark until the official one is supplied) */
+const endorsement = key => { const b = DATA.subBrands && DATA.subBrands[key]; return b ? `<span class="endorse" lang="en"><i class="endorse-mark" aria-hidden="true"></i>${esc(b.name)}<small>${esc(b.endorsement)}</small></span>` : ''; };
 const placeholderTag = () => `<span class="ph-tag">${esc(tr('Placeholder'))}</span>`;
 
 /* =====================================================================
@@ -109,11 +116,28 @@ const pageHead = (kicker, title, text) => `<header class="xp-head"><p class="xp-
    HOME: exactly three primary sections
    ===================================================================== */
 function renderHome() {
-  $('#homeSections').innerHTML = DATA.sections.map((s, i) => `<button class="ep-section" data-action="nav" data-view="${s.view}" style="--i:${i}">
-      <span class="ep-ic">${ic(s.icon)}</span>
-      <span class="ep-sec-copy"><span class="ep-sec-title">${esc(tr(s.title))}</span><span class="ep-sec-text">${esc(tr(s.text))}</span></span>
-      <span class="ep-go">${ic('arrow')}</span>
+  $('#homeSections').innerHTML = DATA.sections.map((s, i) => `<button class="ep-card" data-action="open-section" data-view="${s.view}" style="--i:${i}">
+      <span class="ep-card-ic">${iconOrSpark(s.icon)}</span>
+      <span class="ep-card-go">${ic('arrow')}</span>
+      <span class="ep-card-title">${esc(tr(s.title))}</span>
+      <span class="ep-card-text">${esc(tr(s.text))}</span>
     </button>`).join('');
+}
+/* a home card opens its section by growing into the page from the card's own shape */
+let revealing = false;
+function openSection(view, card) {
+  if (revealing) return;
+  if (REDUCED || !card) { navigate(view); return; }
+  revealing = true;
+  const r = card.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  const v = document.createElement('div'); v.className = 'ep-reveal'; v.setAttribute('aria-hidden', 'true');
+  v.style.clipPath = `inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round ${getComputedStyle(card).borderTopLeftRadius})`;
+  document.body.appendChild(v); v.getBoundingClientRect();
+  v.style.clipPath = 'inset(0px 0px 0px 0px round 0px)';
+  setTimeout(() => {
+    navigate(view); v.classList.add('out');
+    setTimeout(() => { v.remove(); revealing = false; }, 450);
+  }, 600);
 }
 
 /* =====================================================================
@@ -141,11 +165,12 @@ function renderLearning() {
   $('#learningRoot').innerHTML = `<div class="xp">${pageHead(tr('Learn'), tr(s.title), tr('Structured paths through the technologies behind modern data infrastructure.'))}
     <div class="xp-grid">${DATA.learningPaths.map((p, i) => `<button class="xp-card is-ph" data-action="open-path" data-id="${p.id}" style="--i:${i}">
       <span class="xp-ic">${ic(p.icon)}</span><h3>${esc(tr(p.title))}</h3><p>${esc(tr('Learning materials are being prepared.'))}</p>
+      ${p.endorsedBy ? endorsement(p.endorsedBy) : ''}
       <span class="xp-meta">${placeholderTag()}${ic('arrow')}</span></button>`).join('')}</div></div>`;
 }
 function openPath(id) {
   const p = byId(DATA.learningPaths, id); if (!p) return;
-  openModal({ icon: p.icon, title: tr(p.title), body: `<section><h4>${esc(tr('Coming in the learning paths phase'))}</h4><ul>
+  openModal({ icon: p.icon, title: tr(p.title), body: `${p.endorsedBy ? `<div class="modal-endorse">${endorsement(p.endorsedBy)}</div>` : ''}<section><h4>${esc(tr('Coming in the learning paths phase'))}</h4><ul>
     <li>${esc(tr('Learning modules and levels'))}</li><li>${esc(tr('Key concepts and architectures'))}</li><li>${esc(tr('Links to industry use cases'))}</li></ul></section>` });
 }
 
@@ -239,6 +264,7 @@ function setLang(lang, opts = {}) {
   I18N.setLang(lang);
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   applyStatic();
+  if (changed && HOME_FX) HOME_FX.layout(); // the emblem and honeycomb mirror with the reading direction
   if ((!changed && !opts.force) || opts.render === false) return;
   renderNav(); RENDER[state.view]();
   if (!$('#chatLog .msg.user')) chatWelcome(); else setSuggestions(state.chat.follow);
@@ -281,6 +307,7 @@ function confirmDialog({ icon = 'alert', title, text, ok, onOk }) {
 }
 const ACTIONS = {
   nav: d => { hideOverlay('modal'); navigate(d.view); },
+  'open-section': (d, el) => openSection(d.view, el),
   'open-industry': d => openIndustry(d.id),
   'open-path': d => openPath(d.id),
   'close-modal': () => hideOverlay('modal'),
@@ -324,6 +351,7 @@ async function loadRuntimeConfig() {
     ['timezone', 'defaultLang', 'idleWarnSeconds', 'idleResetSeconds', 'copilot'].forEach(k => { if (c[k] !== undefined) CONFIG[k] = c[k]; });
   } catch (e) { /* offline: keep defaults */ } finally { clearTimeout(timer); }
 }
+let HOME_FX = null;
 async function init() {
   await loadRuntimeConfig();
   const asked = new URLSearchParams(location.search).get('lang');
@@ -331,6 +359,7 @@ async function init() {
   setLang(START_LANG, { render: false, force: true });
   renderNav();
   hydrateIcons(document);
+  HOME_FX = window.EP_HOMEFX.create({ stage: $('#epStage'), bg: $('#epBg'), fx: $('#epFx'), reduced: REDUCED });
   chatInit();
   navigate('home');
   tickClock(); setInterval(tickClock, 1000);

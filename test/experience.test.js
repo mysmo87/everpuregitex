@@ -61,3 +61,20 @@ test('the placeholder copilot guides visitors and never claims product knowledge
   assert.match(c.answer('مرحبا').blocks[0][1], /أهلاً/);
   I18N.setLang('en');
 });
+
+test('Portworx is endorsed only on the relevant learning paths, never on the landing page', () => {
+  assert.deepStrictEqual(DATA.subBrands.portworx, { name: 'Portworx', endorsement: 'by Everpure' });
+  const endorsed = DATA.learningPaths.filter(p => p.endorsedBy === 'portworx').map(p => p.id);
+  assert.deepStrictEqual(endorsed, ['cloud-native', 'kubernetes', 'data-protection', 'disaster-recovery']);
+  assert.ok(DATA.sections.every(s => !s.endorsedBy));
+  const home = read('index.html').match(/id="view-home"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(home, /portworx/i);
+});
+
+test('brand assets are self-hosted so the kiosk renders offline', () => {
+  for (const f of ['fonts/plex-arabic-400.woff2', 'fonts/plex-arabic-600.woff2', 'fonts/plex-arabic-700.woff2', 'fonts/IBMPlexSansArabic-OFL.txt', 'home-fx.js'])
+    assert.ok(fs.existsSync(path.join(PUBLIC, f)), f);
+  const html = read('index.html');
+  assert.match(html, /<symbol id="ep-logo"/);
+  assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+});

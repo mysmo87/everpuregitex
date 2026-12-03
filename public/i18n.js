@@ -14,7 +14,6 @@
     "Industries": "القطاعات",
     "Learning Paths": "مسارات التعلّم",
     "AI Copilot": "المساعد الذكي",
-    "Experience": "Experience",
     "Main navigation": "التنقّل الرئيسي",
     "Quick navigation": "التنقّل السريع",
     "Reset experience": "إعادة ضبط التجربة",
@@ -25,16 +24,16 @@
     "Cancel": "إلغاء",
     "Reset": "إعادة الضبط",
 
-    // home
-    "Industry technology advisory": "استشارات تقنية للقطاعات",
-    "Everpure Experience": "تجربة Everpure",
-    "See how Everpure technologies support industries, their business challenges and their mission-critical workloads.": "اكتشف كيف تدعم تقنيات Everpure القطاعات المختلفة في مواجهة تحدياتها، وتشغيل أعمالها الحيوية.",
+    // home (Concept D)
+    "Powering the data behind every industry.": "نُمكّن البيانات التي تقود كل قطاع.",
+    "See how Everpure supports the workloads every industry depends on.": "اكتشف كيف تدعم Everpure الأعمال الحيوية التي يعتمد عليها كل قطاع.",
+    "Main sections": "الأقسام الرئيسية",
     "Explore Industries": "استكشف القطاعات",
-    "Discover how Everpure technologies can enable different industries and address their business and infrastructure challenges.": "تعرّف على كيفية تمكين تقنيات Everpure لمختلف القطاعات، ومعالجة تحدياتها في الأعمال والبنية التحتية.",
+    "Challenges and mission-critical workloads, by sector.": "التحديات والأعمال الحيوية لكل قطاع.",
     "Explore Learning Paths": "استكشف مسارات التعلّم",
-    "Explore enterprise storage, AI infrastructure, cloud-native technologies, Kubernetes, data protection, disaster recovery, and business continuity.": "تعمّق في تخزين المؤسسات، وبنية الذكاء الاصطناعي التحتية، والتقنيات السحابية الأصلية، وKubernetes، وحماية البيانات، والتعافي من الكوارث، واستمرارية الأعمال.",
+    "From enterprise storage to business continuity.": "من تخزين المؤسسات إلى استمرارية الأعمال.",
     "Ask AI Copilot": "اسأل المساعد الذكي",
-    "An interactive AI assistant focused on Everpure technologies, products, architectures, and industry applications.": "مساعد ذكي تفاعلي يجيب عن تقنيات Everpure ومنتجاتها وبنيتها المعمارية وتطبيقاتها في القطاعات.",
+    "Answers on technologies and architectures.": "إجابات حول التقنيات والبنى المعمارية.",
 
     // industries
     "Explore": "استكشف",

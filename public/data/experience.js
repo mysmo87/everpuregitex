@@ -10,29 +10,35 @@
    ===================================================================== */
 (function () {
   const EXPERIENCE = {
-    meta: { name: 'Everpure Experience', phase: 1, contentStatus: 'placeholder' },
+    meta: { name: 'Everpure Experience', phase: 2, contentStatus: 'placeholder' },
 
-    /* The landing page has exactly three primary sections. */
+    /* The landing page has exactly three primary sections (card text kept to one short line). */
     sections: [
-      { id: 'industries', view: 'industries', icon: 'globe', title: 'Explore Industries',
-        text: 'Discover how Everpure technologies can enable different industries and address their business and infrastructure challenges.' },
-      { id: 'learning', view: 'learning', icon: 'book', title: 'Explore Learning Paths',
-        text: 'Explore enterprise storage, AI infrastructure, cloud-native technologies, Kubernetes, data protection, disaster recovery, and business continuity.' },
-      { id: 'copilot', view: 'ask', icon: 'chat', title: 'Ask AI Copilot',
-        text: 'An interactive AI assistant focused on Everpure technologies, products, architectures, and industry applications.' }
+      { id: 'industries', view: 'industries', icon: 'building', title: 'Explore Industries',
+        text: 'Challenges and mission-critical workloads, by sector.' },
+      { id: 'learning', view: 'learning', icon: 'openbook', title: 'Explore Learning Paths',
+        text: 'From enterprise storage to business continuity.' },
+      { id: 'copilot', view: 'ask', icon: 'aispark', title: 'Ask AI Copilot',
+        text: 'Answers on technologies and architectures.' }
     ],
+
+    /* Endorsed sub-brands. Portworx appears only on relevant solution and learning pages, never on the landing page. */
+    subBrands: {
+      portworx: { name: 'Portworx', endorsement: 'by Everpure' }
+    },
 
     /* Industry slots: names, challenges, workloads and architectures are defined in the industry content phase. */
     industries: [1, 2, 3, 4, 5, 6].map(n => ({ id: 'industry-' + n, slot: n, icon: 'briefcase', placeholder: true })),
 
-    /* Learning path topics from the Phase 1 brief; modules and materials come in the learning paths phase. */
+    /* Learning path topics from the Phase 1 brief; modules and materials come in the learning paths phase.
+       endorsedBy marks the paths where the Portworx endorsement is shown. */
     learningPaths: [
       { id: 'enterprise-storage', icon: 'stack', title: 'Enterprise Storage', placeholder: true },
       { id: 'ai-infrastructure', icon: 'agent', title: 'AI Infrastructure', placeholder: true },
-      { id: 'cloud-native', icon: 'layers', title: 'Cloud-Native Technologies', placeholder: true },
-      { id: 'kubernetes', icon: 'grid', title: 'Kubernetes', placeholder: true },
-      { id: 'data-protection', icon: 'shield', title: 'Data Protection', placeholder: true },
-      { id: 'disaster-recovery', icon: 'reset', title: 'Disaster Recovery', placeholder: true },
+      { id: 'cloud-native', icon: 'layers', title: 'Cloud-Native Technologies', placeholder: true, endorsedBy: 'portworx' },
+      { id: 'kubernetes', icon: 'grid', title: 'Kubernetes', placeholder: true, endorsedBy: 'portworx' },
+      { id: 'data-protection', icon: 'shield', title: 'Data Protection', placeholder: true, endorsedBy: 'portworx' },
+      { id: 'disaster-recovery', icon: 'reset', title: 'Disaster Recovery', placeholder: true, endorsedBy: 'portworx' },
       { id: 'business-continuity', icon: 'target', title: 'Business Continuity', placeholder: true }
     ],
 
