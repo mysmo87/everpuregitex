@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>Everpure Experience</title>
+<meta name="description" content="Everpure Experience: an industry-focused technology advisory experience (Phase 1 foundation).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter is self-hosted (fonts/, SIL Open Font License). Arabic web fonts load when online; the system stack is used offline.
+     Typography is provisional until the Everpure brand phase. -->
+<link rel="preload" href="fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="home">
+<div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
+
+<div class="app" id="app">
+  <!-- ================= HEADER ================= -->
+  <header class="top">
+    <!-- brand placeholder: a neutral wordmark until official Everpure branding is supplied -->
+    <button class="brand" data-action="nav" data-view="home" aria-label="Home" data-i18n-aria="Home">
+      <span class="brand-mark" aria-hidden="true"></span><span class="brand-word">Everpure</span><span class="brand-sub" data-i18n="Experience">Experience</span>
+    </button>
+    <nav class="top-nav" id="topNav" aria-label="Main navigation" data-i18n-aria="Main navigation"></nav>
+    <div class="clock" aria-live="off">
+      <div class="clock-time" id="clockTime">--:--</div>
+      <div class="clock-date" id="clockDate">&nbsp;</div>
+    </div>
+    <button class="lang-btn" data-action="lang" lang="ar" title="Switch to Arabic" aria-label="Switch to Arabic">العربية</button>
+  </header>
+
+  <!-- ================= RAIL ================= -->
+  <nav class="rail" id="rail" aria-label="Quick navigation" data-i18n-aria="Quick navigation">
+    <div class="rail-items" id="railItems"></div>
+    <button class="rail-btn rail-reset" data-action="reset" aria-label="Reset experience" title="Reset experience" data-i18n-aria="Reset experience" data-i18n-title="Reset experience" data-icon="reset"></button>
+  </nav>
+
+  <!-- ================= CONTENT ================= -->
+  <main class="content" id="content">
+    <!-- HOME: exactly three primary sections -->
+    <section class="view active" id="view-home" aria-labelledby="homeTitle">
+      <div class="ep-home">
+        <div class="ep-hero">
+          <p class="xp-kicker"><span data-i18n="Industry technology advisory">Industry technology advisory</span><b aria-hidden="true"></b></p>
+          <h1 class="ep-title" id="homeTitle" data-i18n="Everpure Experience">Everpure Experience</h1>
+          <p class="ep-lede" data-i18n="See how Everpure technologies support industries, their business challenges and their mission-critical workloads.">See how Everpure technologies support industries, their business challenges and their mission-critical workloads.</p>
+        </div>
+        <div class="ep-sections" id="homeSections"></div>
+      </div>
+    </section>
+    <section class="view" id="view-industries" aria-label="Explore Industries" data-i18n-aria="Explore Industries"><div class="view-scroll" id="industriesRoot"></div></section>
+    <section class="view" id="view-learning" aria-label="Explore Learning Paths" data-i18n-aria="Explore Learning Paths"><div class="view-scroll" id="learningRoot"></div></section>
+    <section class="view" id="view-ask" aria-label="Ask AI Copilot" data-i18n-aria="Ask AI Copilot">
+      <div class="ask-layout">
+        <div class="glass ask-main" id="chatLarge"></div>
+        <div class="ask-side" id="askSide"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- AI Copilot chat component -->
+<template id="chatTpl">
+  <div class="chat" id="chat">
+    <div class="chat-head">
+      <div class="chat-ava" data-icon="radar"></div>
+      <div>
+        <h3 data-i18n="AI Copilot">AI Copilot</h3>
+        <p><i class="dot"></i><span data-i18n="In setup · guides you around this experience">In setup · guides you around this experience</span></p>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" data-action="chat-clear" aria-label="Start a new conversation" title="New conversation" data-i18n-aria="Start a new conversation" data-i18n-title="New conversation" data-icon="reset"></button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Conversation" data-i18n-aria="Conversation"></div>
+    <div class="chat-suggest" id="chatSuggest" aria-label="Suggested questions" data-i18n-aria="Suggested questions"></div>
+    <form class="chat-input" id="chatForm" autocomplete="off">
+      <button type="button" class="mic" data-action="mic" aria-label="Voice input (not enabled yet)" title="Voice input is not enabled yet" data-i18n-aria="Voice input (not enabled yet)" data-i18n-title="Voice input is not enabled yet" data-icon="mic"></button>
+      <label class="sr-only" for="chatInput" data-i18n="Ask a question">Ask a question</label>
+      <input id="chatInput" maxlength="240" dir="auto" placeholder="Ask about technologies, architectures, industries…" data-i18n-placeholder="Ask about technologies, architectures, industries…" enterkeyhint="send">
+      <button type="submit" class="send" id="chatSend" aria-label="Send question" data-i18n-aria="Send question" data-icon="send"></button>
+    </form>
+    <div class="chat-foot" data-i18n="Conversations are not stored">Conversations are not stored</div>
+  </div>
+</template>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="glass modal" id="modalBox"></div></div>
+<div class="overlay" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="glass dialog" id="confirmBox"></div></div>
+<div class="overlay" id="idle" role="alertdialog" aria-modal="true" aria-labelledby="idleTitle">
+  <div class="glass dialog">
+    <div class="dialog-ic" data-icon="clock"></div>
+    <h3 id="idleTitle" data-i18n="Are you still there?">Are you still there?</h3>
+    <p data-i18n="For privacy, this experience will clear your session and return to the start screen.">For privacy, this experience will clear your session and return to the start screen.</p>
+    <div class="idle-count" id="idleCount">15</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="reset-now" data-i18n="Reset now">Reset now</button>
+      <button class="btn btn-primary" data-action="idle-continue" data-i18n="I'm still here">I'm still here</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/experience.js"></script>
+<script src="i18n.js"></script>
+<script src="copilot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const DATA = require('../public/data/experience.js');
+const I18N = require('../public/i18n.js');
+const COPILOT = require('../public/copilot.js');
+
+const PUBLIC = path.join(__dirname, '..', 'public');
+const read = f => fs.readFileSync(path.join(PUBLIC, f), 'utf8');
+
+test('the landing page has exactly three primary sections', () => {
+  assert.deepStrictEqual(DATA.sections.map(s => s.title), ['Explore Industries', 'Explore Learning Paths', 'Ask AI Copilot']);
+  const views = read('index.html').match(/<section class="view[^"]*" id="view-([a-z]+)"/g).map(m => m.match(/view-([a-z]+)/)[1]);
+  assert.deepStrictEqual(views, ['home', 'industries', 'learning', 'ask']);
+  for (const s of DATA.sections) assert.ok(views.includes(s.view), s.view);
+});
+
+test('learning paths cover the agreed topics; industry and path content are still placeholders', () => {
+  assert.deepStrictEqual(DATA.learningPaths.map(p => p.id), ['enterprise-storage', 'ai-infrastructure', 'cloud-native', 'kubernetes', 'data-protection', 'disaster-recovery', 'business-continuity']);
+  assert.ok([...DATA.industries, ...DATA.learningPaths].every(x => x.placeholder === true));
+  assert.strictEqual(DATA.copilot.knowledge, null);
+});
+
+test('no GDRFA, SAS, passport, aviation or event concepts remain in the experience', () => {
+  const files = ['index.html', 'app.js', 'copilot.js', 'i18n.js', 'styles.css', 'data/experience.js'];
+  const banned = /gdrfa|\bsas\b|passport|boarding|stamp|destination|flight|aviation|gitex|fekra|create your own journey|session schedule|wizard/i;
+  for (const f of files) {
+    // provenance comments may name the source project; everything a visitor can see or run may not
+    const code = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+    const hit = code.match(banned);
+    assert.strictEqual(hit, null, `${f} mentions "${hit && hit[0]}"`);
+  }
+});
+
+test('every interface string has an Arabic entry', () => {
+  const keys = new Set();
+  const src = ['app.js', 'copilot.js'].map(read).join('\n');
+  for (const m of src.matchAll(/\btr\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1]);
+  for (const m of src.matchAll(/_t\('((?:[^'\\]|\\.)*)'\)/g)) keys.add(m[1]);
+  for (const m of read('index.html').matchAll(/data-i18n(?:-aria|-title|-placeholder)?="([^"]+)"/g)) keys.add(m[1].replace(/&amp;/g, '&'));
+  for (const s of DATA.sections) { keys.add(s.title); keys.add(s.text); }
+  for (const p of DATA.learningPaths) keys.add(p.title);
+  for (const q of DATA.copilot.suggestions) keys.add(q);
+  keys.delete('{n}');
+  const missing = [...keys].filter(k => !Object.prototype.hasOwnProperty.call(I18N.AR, k));
+  assert.deepStrictEqual(missing, []);
+});
+
+test('the placeholder copilot guides visitors and never claims product knowledge', () => {
+  I18N.setLang('en');
+  const c = COPILOT.create({ tr: I18N.tr, data: DATA });
+  assert.strictEqual(c.answer('Show me the industries').actions[0].view, 'industries');
+  assert.strictEqual(c.answer('Tell me about Kubernetes').actions[0].view, 'learning');
+  assert.match(c.answer('hello').blocks[0][1], /Hello/);
+  const fb = c.answer('What is the throughput of your flagship array?');
+  assert.match(fb.blocks[0][1], /knowledge base has not been connected/);
+  I18N.setLang('ar');
+  assert.strictEqual(c.answer('اعرض لي القطاعات').actions[0].view, 'industries');
+  assert.match(c.answer('مرحبا').blocks[0][1], /أهلاً/);
+  I18N.setLang('en');
+});
