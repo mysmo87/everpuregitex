@@ -170,12 +170,12 @@ body[data-view="home"] .app{padding-bottom:0}
 .ep-stage{position:relative;width:min(100cqw,177.778cqh);height:min(56.25cqw,100cqh);overflow:hidden;container-type:size;isolation:isolate;background:var(--bg0)}
 .ep-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #epBg{z-index:0}#epFx{z-index:2}
-.ep-light{position:absolute;z-index:1;left:66.5%;top:38.5%;width:34cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+.ep-light{position:absolute;z-index:1;left:66.5%;top:38.5%;width:52cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,112,35,.30),rgba(213,93,29,.12) 45%,rgba(213,93,29,0) 100%);opacity:.8;
   will-change:opacity,transform;animation:epBreathe 9s ease-in-out infinite alternate}
 /* the emblem's ambient light breathes slowly; opacity and scale only (no repaint) */
 @keyframes epBreathe{from{opacity:.66;transform:translate(-50%,-50%) scale(.96)}to{opacity:.9;transform:translate(-50%,-50%) scale(1.03)}}
-.ep-emblem{position:absolute;z-index:3;left:66.5%;top:38.5%;width:10.4cqw;height:auto;aspect-ratio:33.6/30.3;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;fill:var(--accent);filter:drop-shadow(0 0 1.1cqw rgba(255,112,35,.28))}
+.ep-emblem{position:absolute;z-index:3;left:66.5%;top:38.5%;width:20.8cqw;height:auto;aspect-ratio:33.6/30.3;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;fill:var(--accent);filter:drop-shadow(0 0 2.2cqw rgba(255,112,35,.28))}
 html[dir="rtl"] .ep-light,html[dir="rtl"] .ep-emblem{left:33.5%}
 
 .ep-top{position:absolute;z-index:5;inset-inline:4.2cqw;top:3.2cqw;display:flex;align-items:center;justify-content:space-between}

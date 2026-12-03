@@ -3,7 +3,7 @@
    HOME STAGE BACKGROUND (Concept D, "The Connected Data Universe", approved)
    - a warm field with a restrained honeycomb that fades out from the emblem,
      rendered once per resize onto a static canvas
-   - a quiet signal: every 7 to 13 seconds (randomised) a small cluster of
+   - a quiet signal: every 3.5 to 6.5 seconds (randomised) a small cluster of
      cells near the emblem brightens in a slow wave and fades; only while the
      home screen is visible, never with reduced motion
    - a honeycomb ripple where a visitor touches the background
@@ -88,14 +88,14 @@
     function start() { if (!raf) raf = requestAnimationFrame(frame); }
     /* the quiet signal: a cell picked near the emblem, weighted to where the grid is visible */
     function signal() {
-      timer = setTimeout(signal, 7000 + Math.random() * 6000);
+      timer = setTimeout(signal, 3500 + Math.random() * 3000);
       if (!homeVisible() || !cells.length || ripples.length) return;
-      const pool = cells.filter(c => c.f > 0.35 && Math.hypot(c.x - C.x, c.y - C.y) > HX * 2.2);
+      const pool = cells.filter(c => c.f > 0.35 && Math.hypot(c.x - C.x, c.y - C.y) > HX * 4.4);
       const c = pool[Math.floor(Math.random() * pool.length)]; if (!c) return;
       ripples.push({ x: c.x, y: c.y, t0: performance.now(), reach: HX * 3.4, speed: W * 0.00018, span: (HX * 3.4) / (W * 0.00018), dur: 1700, amp: 0.42 });
       start();
     }
-    if (!reduced) timer = setTimeout(signal, 3500 + Math.random() * 2500);
+    if (!reduced) timer = setTimeout(signal, 1800 + Math.random() * 1200);
 
     stage.addEventListener('pointerdown', e => {
       if (reduced || e.target.closest('button, a, input')) return;
