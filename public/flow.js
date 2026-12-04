@@ -129,7 +129,8 @@
   }
 
   /* bring a rendered workflow to life: steps, playback, component selection. Returns { destroy, step, stop }.
-     o adds: isActive() (playback stops when false), onStep(k), onNode(id) */
+     o adds: isActive() (playback stops when false), onStep(k), onNode(id), autoplay (start playing
+     once mounted; not with reduced motion, where the visitor steps through it) */
   function mount(root, A, o) {
     const wrap = root.querySelector('.ix-ad'), stage = root.querySelector('.ix-ad-stage'); if (!wrap || !stage) return null;
     let k = Math.min(o.step || 0, A.steps.length - 1), node = o.node || null, playing = false, timer = 0, ro = null;
@@ -179,6 +180,7 @@
       setStep(+s);
     }
     root.addEventListener('click', onClick);
+    if (o.autoplay && !reduced()) setPlaying(true);
     return { step: setStep, stop: () => setPlaying(false), destroy() { setPlaying(false); if (ro) ro.disconnect(); root.removeEventListener('click', onClick); } };
   }
 

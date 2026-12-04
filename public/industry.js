@@ -216,7 +216,7 @@
   function mountFlow() {
     if (flow) { flow.destroy(); flow = null; }
     const c = content(S.id), p = bound && bound.querySelector('#ixPanel');
-    if (c && p && S.tab === 'architecture') flow = window.EP_FLOW.mount(p, c.architecture, flowOpts(c.architecture));
+    if (c && p && S.tab === 'architecture') flow = window.EP_FLOW.mount(p, c.architecture, { ...flowOpts(c.architecture), autoplay: true }); // plays on its own when the tab opens
   }
   function legendHTML() {
     return `<div class="ix-legend-box"><small>${esc(U('archLegend'))}</small>${['source', 'app', 'compute', 'everpure', 'portworx', 'protect', 'human'].map(k => `<span class="lg k-${k}"><i></i>${esc(L(D.ui.layer[k]))}</span>`).join('')}</div>`;

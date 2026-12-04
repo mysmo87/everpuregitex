@@ -2,7 +2,7 @@
 
 An interactive, industry-focused technology advisory experience. It shows how Everpure's technology portfolio supports different industries, business challenges and mission-critical workloads. It is not a storage product catalogue.
 
-**Status: Phase 5 (AI Copilot MVP).** The Everpure visual identity, the approved home design (Concept D), Explore Industries (eight industries, the Content Master's 63 use cases, interactive scenario architectures, published customer stories and a three-horizon outlook) and Explore Learning Paths (four interactive paths, 16 modules) are in place in English and Arabic. The AI Copilot answers through the Claude API, grounded in this content and aware of the page the visitor is on; without an API key it runs as a clearly labelled offline guide.
+**Status: Phase 5 (AI Copilot MVP).** The Everpure visual identity, the approved home design (Concept D), Explore Industries (eight industries, the Content Master's 63 use cases, interactive scenario architectures that play on their own when opened, published customer stories and a three-horizon outlook) and Explore Learning Paths (four interactive paths, 16 modules) are in place in English and Arabic. The AI Copilot answers through the Claude API, grounded in this content and aware of the page the visitor is on; without an API key it runs as a clearly labelled offline guide.
 
 ## Landing page
 
