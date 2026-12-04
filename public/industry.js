@@ -78,7 +78,7 @@
             <span class="ix-card-foot">${ready ? `<span>${esc(fill(U('useCasesN'), { n: m.useCases }))}</span><span class="ix-card-go">${esc(U('explore'))} ${ic('arrow')}</span>` : `<span class="ix-prep">${esc(U('preparing'))}</span>`}</span>
           </span>
         </button>`; }).join('')}</div>
-      <p class="ix-credits">${icon('camera')} <span>${esc(U('photos'))}: ${D.industries.filter(m => m.image).map(m => esc(`${L(m.title)}: ${credit(m.image)}`)).join(' · ')} · Wikimedia Commons</span></p>
+      <p class="ix-credits">${icon('camera')} <span>${esc(U('photos'))}: ${D.industries.filter(m => m.image).map(m => `<span class="ix-credit-item">${esc(L(m.title))}: <bdi dir="ltr">${esc(credit(m.image))}</bdi></span>`).join(' · ')} · <bdi dir="ltr">Wikimedia Commons</bdi></span></p>
     </div>`;
   }
 
@@ -113,7 +113,7 @@
           <p class="ix-intro">${esc(L(c.intro))}</p>
         </div>
         ${c.stats.length ? `<div class="ix-stats n-${c.stats.length}">${kindTag('context', 'ix-stats-kind')}${c.stats.map(statHTML).join('')}</div>` : ''}
-        ${im ? `<span class="ix-credit">${icon('camera')} ${esc(credit(m.image))}</span>` : ''}
+        ${im ? `<span class="ix-credit">${icon('camera')} <bdi dir="ltr">${esc(credit(m.image))}</bdi></span>` : ''}
       </header>
       <div class="ix-tabs" role="tablist" aria-label="${esc(U('sections'))}">${TABS.map(t => `<button class="ix-tab${S.tab === t ? ' on' : ''}" role="tab" id="ixt-${t}" aria-controls="ixPanel" aria-selected="${S.tab === t}" data-ix-tab="${t}">${icon(TAB_ICON[t])}<span>${esc(L(D.ui.tabs[t]))}</span></button>`).join('')}</div>
       <section class="ix-panel" id="ixPanel" role="tabpanel" aria-labelledby="ixt-${S.tab}">${panelHTML(m, c)}</section>

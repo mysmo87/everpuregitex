@@ -77,6 +77,7 @@ html[dir="rtl"] .ix-card:not(.is-prep):hover .ix-card-go .ic{transform:scaleX(-1
 .ix-card.is-prep .ix-card-title{color:var(--text-2)}
 .ix-credits{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:.7rem;color:var(--text-3)}
 .ix-credits .ic{width:.9rem;height:.9rem;flex:none}
+.ix-credit-item{white-space:nowrap}
 html[lang="ar"] .ix-card-title{line-height:1.4}
 html[lang="ar"] .ix-card-num,html[lang="ar"] .ix-hero-kicker b{letter-spacing:.14em!important}
 
