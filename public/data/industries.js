@@ -117,9 +117,13 @@
     energy: { src: 'assets/industries/energy.jpg', alt: { en: 'An offshore oil and gas platform beside a fjord', ar: 'منصة بحرية للنفط والغاز بجوار أحد المضايق' },
       credit: { author: 'W. Bulach', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:00_3783_Oil_and_gas_platform_in_Norway.jpg' } },
     healthcare: { src: 'assets/industries/healthcare.jpg', alt: { en: 'An MRI scanner in a hospital imaging room', ar: 'جهاز تصوير بالرنين المغناطيسي في غرفة الأشعة بأحد المستشفيات' },
-      credit: { author: 'Walter Davies', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:An_MRI_scanner.JPG' } }
-    /* law enforcement, telecommunications and manufacturing: licensed photography still to be supplied
-       (the cards show a branded pattern until then) */
+      credit: { author: 'Walter Davies', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:An_MRI_scanner.JPG' } },
+    'law-enforcement': { src: 'assets/industries/law-enforcement.jpg', alt: { en: 'A police patrol car with its lights on at night', ar: 'سيارة دورية للشرطة بأضوائها المضاءة ليلاً' },
+      credit: { author: 'Michael Coghlan', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0', page: 'https://commons.wikimedia.org/wiki/File:Kyoto_Prefectural_Police_car_at_night.jpg' } },
+    telecom: { src: 'assets/industries/telecom.jpg', alt: { en: 'A mobile network tower against a sunset sky', ar: 'برج لشبكة الاتصالات المتنقلة في سماء الغروب' },
+      credit: { author: 'Corey Coyle', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', page: 'https://commons.wikimedia.org/wiki/File:Cell_Tower_Near_Tomahawk_-_panoramio.jpg' } },
+    manufacturing: { src: 'assets/industries/manufacturing.jpg', alt: { en: 'Industrial robots on a car assembly line', ar: 'روبوتات صناعية على خط تجميع للسيارات' },
+      credit: { author: 'Steve Jurvetson', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', page: 'https://commons.wikimedia.org/wiki/File:Tesla_Motors_Assembly_Line_(6858583426).jpg' } }
   };
 
   /* the eight industries, in the agreed display order (Energy and Healthcare first, then the
@@ -135,7 +139,7 @@
     { id: 'immigration', num: '03', icon: 'passport', accent: '#FF7023', image: 'immigration', useCases: 8,
       title: { en: 'Immigration & Border Management', ar: 'الهجرة وإدارة الحدود' },
       tagline: { en: 'Intelligent borders. Uninterrupted operations.', ar: 'حدود ذكية، وعمليات لا تتوقف.' } },
-    { id: 'law-enforcement', cm: 'police', num: '04', icon: 'badge', accent: '#DEA193', image: null, useCases: 7,
+    { id: 'law-enforcement', cm: 'police', num: '04', icon: 'badge', accent: '#DEA193', image: 'law-enforcement', useCases: 7,
       title: { en: 'Law Enforcement & Public Safety', ar: 'إنفاذ القانون والسلامة العامة' },
       tagline: { en: 'Protect the mission. Power the intelligence.', ar: 'حماية للمهمة، وقوة للمعلومات.' } },
     { id: 'government', num: '05', icon: 'building', accent: '#FFB891', image: 'government', useCases: 8,
@@ -144,10 +148,10 @@
     { id: 'aviation', num: '06', icon: 'plane', accent: '#FF8848', image: 'aviation', useCases: 8,
       title: { en: 'Aviation & Transportation', ar: 'الطيران والنقل' },
       tagline: { en: 'Keeping the world moving. Powered by data.', ar: 'عالم في حركة دائمة، تدعمه البيانات.' } },
-    { id: 'telecom', num: '07', icon: 'antenna', accent: '#8FA596', image: null, useCases: 8,
+    { id: 'telecom', num: '07', icon: 'antenna', accent: '#8FA596', image: 'telecom', useCases: 8,
       title: { en: 'Telecommunications', ar: 'الاتصالات' },
       tagline: { en: 'Beyond connectivity. Built for what’s next.', ar: 'أبعد من الاتصال، وجاهزية لما هو قادم.' } },
-    { id: 'manufacturing', num: '08', icon: 'factory', accent: '#D55D1D', image: null, useCases: 8,
+    { id: 'manufacturing', num: '08', icon: 'factory', accent: '#D55D1D', image: 'manufacturing', useCases: 8,
       title: { en: 'Manufacturing & Industrial', ar: 'التصنيع والصناعة' },
       tagline: { en: 'Smarter factories. Stronger foundations.', ar: 'مصانع أذكى، وأسس أمتن.' } }
   ];
