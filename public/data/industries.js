@@ -118,27 +118,28 @@
        (the cards show a branded pattern until then) */
   };
 
-  /* the eight industries, in the agreed order; `useCases` is the agreed count (63 in all);
+  /* the eight industries, in the agreed display order (Energy and Healthcare first, then the
+     Content Master's order); `useCases` is the agreed count (63 in all);
      `cm` is the industry's id in the Content Master and `tagline` its headline there */
   const INDUSTRIES = [
-    { id: 'immigration', num: '01', icon: 'passport', accent: '#FF7023', image: 'immigration', useCases: 8,
-      title: { en: 'Immigration & Border Management', ar: 'الهجرة وإدارة الحدود' },
-      tagline: { en: 'Intelligent borders. Uninterrupted operations.', ar: 'حدود ذكية، وعمليات لا تتوقف.' } },
-    { id: 'law-enforcement', cm: 'police', num: '02', icon: 'badge', accent: '#DEA193', image: null, useCases: 7,
-      title: { en: 'Law Enforcement & Public Safety', ar: 'إنفاذ القانون والسلامة العامة' },
-      tagline: { en: 'Protect the mission. Power the intelligence.', ar: 'حماية للمهمة، وقوة للمعلومات.' } },
-    { id: 'government', num: '03', icon: 'building', accent: '#FFB891', image: 'government', useCases: 8,
-      title: { en: 'Government & Public Sector', ar: 'الحكومة والقطاع العام' },
-      tagline: { en: 'Empowering governments. Enabling better public services.', ar: 'تمكين للحكومات، وخدمات عامة أفضل.' } },
-    { id: 'healthcare', num: '04', icon: 'pulse', accent: '#F0C9A8', image: null, useCases: 8,
-      title: { en: 'Healthcare & Life Sciences', ar: 'الرعاية الصحية وعلوم الحياة' },
-      tagline: { en: 'Powering the data behind better patient care.', ar: 'بيانات تدعم رعاية أفضل للمرضى.' } },
-    { id: 'aviation', num: '05', icon: 'plane', accent: '#FF8848', image: 'aviation', useCases: 8,
-      title: { en: 'Aviation & Transportation', ar: 'الطيران والنقل' },
-      tagline: { en: 'Keeping the world moving. Powered by data.', ar: 'عالم في حركة دائمة، تدعمه البيانات.' } },
-    { id: 'energy', num: '06', icon: 'flame', accent: '#E9B36E', image: null, useCases: 8,
+    { id: 'energy', num: '01', icon: 'flame', accent: '#E9B36E', image: null, useCases: 8,
       title: { en: 'Energy, Oil & Gas', ar: 'الطاقة والنفط والغاز' },
       tagline: { en: 'Powering energy. Enabling intelligence.', ar: 'دعم لقطاع الطاقة، وتمكين للذكاء.' } },
+    { id: 'healthcare', num: '02', icon: 'pulse', accent: '#F0C9A8', image: null, useCases: 8,
+      title: { en: 'Healthcare & Life Sciences', ar: 'الرعاية الصحية وعلوم الحياة' },
+      tagline: { en: 'Powering the data behind better patient care.', ar: 'بيانات تدعم رعاية أفضل للمرضى.' } },
+    { id: 'immigration', num: '03', icon: 'passport', accent: '#FF7023', image: 'immigration', useCases: 8,
+      title: { en: 'Immigration & Border Management', ar: 'الهجرة وإدارة الحدود' },
+      tagline: { en: 'Intelligent borders. Uninterrupted operations.', ar: 'حدود ذكية، وعمليات لا تتوقف.' } },
+    { id: 'law-enforcement', cm: 'police', num: '04', icon: 'badge', accent: '#DEA193', image: null, useCases: 7,
+      title: { en: 'Law Enforcement & Public Safety', ar: 'إنفاذ القانون والسلامة العامة' },
+      tagline: { en: 'Protect the mission. Power the intelligence.', ar: 'حماية للمهمة، وقوة للمعلومات.' } },
+    { id: 'government', num: '05', icon: 'building', accent: '#FFB891', image: 'government', useCases: 8,
+      title: { en: 'Government & Public Sector', ar: 'الحكومة والقطاع العام' },
+      tagline: { en: 'Empowering governments. Enabling better public services.', ar: 'تمكين للحكومات، وخدمات عامة أفضل.' } },
+    { id: 'aviation', num: '06', icon: 'plane', accent: '#FF8848', image: 'aviation', useCases: 8,
+      title: { en: 'Aviation & Transportation', ar: 'الطيران والنقل' },
+      tagline: { en: 'Keeping the world moving. Powered by data.', ar: 'عالم في حركة دائمة، تدعمه البيانات.' } },
     { id: 'telecom', num: '07', icon: 'antenna', accent: '#8FA596', image: null, useCases: 8,
       title: { en: 'Telecommunications', ar: 'الاتصالات' },
       tagline: { en: 'Beyond connectivity. Built for what’s next.', ar: 'أبعد من الاتصال، وجاهزية لما هو قادم.' } },

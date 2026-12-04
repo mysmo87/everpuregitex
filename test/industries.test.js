@@ -36,8 +36,9 @@ function bilingual(node, where, out = []) {
 const texts = (node, out = []) => { if (typeof node === 'string') out.push(node); else if (node && typeof node === 'object') Object.values(node).forEach(v => texts(v, out)); return out; };
 
 test('exactly eight industries in the agreed order, 63 use cases in all, nothing out of scope', () => {
-  assert.deepStrictEqual(D.industries.map(i => i.title.en), ['Immigration & Border Management', 'Law Enforcement & Public Safety', 'Government & Public Sector', 'Healthcare & Life Sciences', 'Aviation & Transportation', 'Energy, Oil & Gas', 'Telecommunications', 'Manufacturing & Industrial']);
-  assert.deepStrictEqual(D.industries.map(i => i.useCases), [8, 7, 8, 8, 8, 8, 8, 8]);
+  assert.deepStrictEqual(D.industries.map(i => i.title.en), ['Energy, Oil & Gas', 'Healthcare & Life Sciences', 'Immigration & Border Management', 'Law Enforcement & Public Safety', 'Government & Public Sector', 'Aviation & Transportation', 'Telecommunications', 'Manufacturing & Industrial']);
+  assert.deepStrictEqual(D.industries.map(i => i.num), ['01', '02', '03', '04', '05', '06', '07', '08']);
+  assert.deepStrictEqual(D.industries.map(i => i.useCases), [8, 8, 8, 7, 8, 8, 8, 8]);
   assert.strictEqual(D.industries.reduce((n, i) => n + i.useCases, 0), 63);
   const all = [D, ...Object.values(CONTENT)].map(x => JSON.stringify(x)).join(' ');
   assert.doesNotMatch(all, /\bbanking\b|\bretail\b|child protection|exploitation/i);
