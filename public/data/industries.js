@@ -120,8 +120,8 @@
       credit: { author: 'Walter Davies', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:An_MRI_scanner.JPG' } },
     'law-enforcement': { src: 'assets/industries/law-enforcement.jpg', alt: { en: 'A police patrol car with its lights on at night', ar: 'سيارة دورية للشرطة بأضوائها المضاءة ليلاً' },
       credit: { author: 'Michael Coghlan', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0', page: 'https://commons.wikimedia.org/wiki/File:Kyoto_Prefectural_Police_car_at_night.jpg' } },
-    telecom: { src: 'assets/industries/telecom.jpg', alt: { en: 'A mobile network tower against a sunset sky', ar: 'برج لشبكة الاتصالات المتنقلة في سماء الغروب' },
-      credit: { author: 'Corey Coyle', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0', page: 'https://commons.wikimedia.org/wiki/File:Cell_Tower_Near_Tomahawk_-_panoramio.jpg' } },
+    telecom: { src: 'assets/industries/telecom.jpg', alt: { en: 'A mobile network tower fitted with antenna panels', ar: 'برج لشبكة الاتصالات المتنقلة مزوّد بألواح هوائيات' },
+      credit: { author: 'David Ratledge', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0', page: 'https://commons.wikimedia.org/wiki/File:Cellular_Telephone_Tower_-_Knoxville,_Tennessee_-_May_26,_2014.jpg' } },
     manufacturing: { src: 'assets/industries/manufacturing.jpg', alt: { en: 'Industrial robots on a car assembly line', ar: 'روبوتات صناعية على خط تجميع للسيارات' },
       credit: { author: 'Steve Jurvetson', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', page: 'https://commons.wikimedia.org/wiki/File:Tesla_Motors_Assembly_Line_(6858583426).jpg' } }
   };
