@@ -113,8 +113,12 @@
     government: { src: 'assets/industries/government.jpg', alt: { en: 'A city skyline at night', ar: 'أفق مدينة ليلاً' },
       credit: { author: 'Khanshahab06', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline_93.jpg' } },
     aviation: { src: 'assets/industries/aviation.jpg', alt: { en: 'An airport seen from the air at night', ar: 'مطار كما يبدو من الجو ليلاً' },
-      credit: { author: 'Mike McBey', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', page: 'https://commons.wikimedia.org/wiki/File:Barcelona_Airport_by_night_(46021906535).jpg' } }
-    /* law enforcement, healthcare, energy, telecommunications and manufacturing: licensed photography still to be supplied
+      credit: { author: 'Mike McBey', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', page: 'https://commons.wikimedia.org/wiki/File:Barcelona_Airport_by_night_(46021906535).jpg' } },
+    energy: { src: 'assets/industries/energy.jpg', alt: { en: 'An offshore oil and gas platform beside a fjord', ar: 'منصة بحرية للنفط والغاز بجوار أحد المضايق' },
+      credit: { author: 'W. Bulach', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:00_3783_Oil_and_gas_platform_in_Norway.jpg' } },
+    healthcare: { src: 'assets/industries/healthcare.jpg', alt: { en: 'An MRI scanner in a hospital imaging room', ar: 'جهاز تصوير بالرنين المغناطيسي في غرفة الأشعة بأحد المستشفيات' },
+      credit: { author: 'Walter Davies', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:An_MRI_scanner.JPG' } }
+    /* law enforcement, telecommunications and manufacturing: licensed photography still to be supplied
        (the cards show a branded pattern until then) */
   };
 
@@ -122,10 +126,10 @@
      Content Master's order); `useCases` is the agreed count (63 in all);
      `cm` is the industry's id in the Content Master and `tagline` its headline there */
   const INDUSTRIES = [
-    { id: 'energy', num: '01', icon: 'flame', accent: '#E9B36E', image: null, useCases: 8,
+    { id: 'energy', num: '01', icon: 'flame', accent: '#E9B36E', image: 'energy', useCases: 8,
       title: { en: 'Energy, Oil & Gas', ar: 'الطاقة والنفط والغاز' },
       tagline: { en: 'Powering energy. Enabling intelligence.', ar: 'دعم لقطاع الطاقة، وتمكين للذكاء.' } },
-    { id: 'healthcare', num: '02', icon: 'pulse', accent: '#F0C9A8', image: null, useCases: 8,
+    { id: 'healthcare', num: '02', icon: 'pulse', accent: '#F0C9A8', image: 'healthcare', useCases: 8,
       title: { en: 'Healthcare & Life Sciences', ar: 'الرعاية الصحية وعلوم الحياة' },
       tagline: { en: 'Powering the data behind better patient care.', ar: 'بيانات تدعم رعاية أفضل للمرضى.' } },
     { id: 'immigration', num: '03', icon: 'passport', accent: '#FF7023', image: 'immigration', useCases: 8,
